@@ -158,7 +158,7 @@ export default function HipotecaPageEn() {
               taxes and floor clauses.
             </li>
             <li>
-              The default Euribor (3.29%) is the November 2026 monthly average. Enter the
+              The default Euribor (3.31%) is the November 2026 monthly average. Enter the
               current value for an accurate estimate.
             </li>
           </ul>

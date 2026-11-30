@@ -43,10 +43,10 @@ function monthlyPayment(principal: number, annualRatePercent: number, months: nu
 const DEFAULTS = {
   principal: "150000",
   years: "25",
-  euribor: "3.29",
+  euribor: "3.31",
   differential: "1",
   fixedRate: "3.5",
-  newEuribor: "3.29",
+  newEuribor: "3.31",
 };
 
 export default function MortgageCalculator() {
@@ -122,7 +122,7 @@ export default function MortgageCalculator() {
             "With a variable mortgage, the payment is recalculated at each reset using the current Euribor plus your spread.",
           noteTitle: "Note",
           note:
-            "This calculator uses the French amortization system and ignores fees, insurance, taxes and floor clauses. The default Euribor (3.29%) is the November 2026 monthly average — enter the current value for an accurate estimate.",
+            "This calculator uses the French amortization system and ignores fees, insurance, taxes and floor clauses. The default Euribor (3.31%) is the November 2026 monthly average — enter the current value for an accurate estimate.",
         }
       : {
           title: "Calculadora de",
@@ -157,7 +157,7 @@ export default function MortgageCalculator() {
             "Con una hipoteca variable, la cuota se recalcula en cada revisión con el euríbor vigente más tu diferencial.",
           noteTitle: "Nota",
           note:
-            "Esta calculadora usa el sistema de amortización francés e ignora comisiones, seguros, impuestos y cláusulas suelo. El euríbor por defecto (3,29 %) es la media de noviembre de 2026: introduce el valor actual para una estimación precisa.",
+            "Esta calculadora usa el sistema de amortización francés e ignora comisiones, seguros, impuestos y cláusulas suelo. El euríbor por defecto (3,31 %) es la media de noviembre de 2026: introduce el valor actual para una estimación precisa.",
         };
 
   useEffect(() => {
