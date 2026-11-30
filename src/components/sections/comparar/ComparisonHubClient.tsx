@@ -78,15 +78,15 @@ const SAVINGS_RANKING: RankedBank[] = [
     productType: { es: "Efectivo en bróker-banco", en: "Cash at broker-bank" },
   },
   {
-    slug: "freedom24",
-    rate: "2.42%",
-    rateNote: { es: "Cuenta D, variable según euríbor", en: "D Account, variable with EURIBOR" },
+    slug: "trading-212",
+    rate: "2.50%",
+    rateNote: { es: "Variable; 4% en GBP", en: "Variable; 4% in GBP" },
     productType: { es: "Efectivo en bróker", en: "Cash at broker" },
   },
   {
-    slug: "trading-212",
-    rate: "2.30%",
-    rateNote: { es: "Variable; 4% en GBP", en: "Variable; 4% in GBP" },
+    slug: "freedom24",
+    rate: "2.42%",
+    rateNote: { es: "Cuenta D, variable según euríbor", en: "D Account, variable with EURIBOR" },
     productType: { es: "Efectivo en bróker", en: "Cash at broker" },
   },
   {

@@ -806,7 +806,7 @@ export const BANK_EN_OVERRIDES: Record<string, BankEnOverride> = {
   "trading-212": {
     tagline: "Account with daily interest on cash and commission-free investing",
     description:
-      "British and European investment platform licensed by the FCA, CySEC and BaFin. Daily interest on uninvested cash (2.3% APR in EUR, 4% in GBP; variable) and a Mastercard debit card with no FX fee.",
+      "British and European investment platform licensed by the FCA, CySEC and BaFin. Daily interest on uninvested cash (2.5% APR in EUR, 4% in GBP; variable) and a Mastercard debit card with no FX fee.",
     country: "United Kingdom / Cyprus",
     headquarters: "London",
     ibanCountry: "Not applicable",
