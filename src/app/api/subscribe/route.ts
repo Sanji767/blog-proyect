@@ -2,8 +2,11 @@
 //
 // Newsletter subscription endpoint (audit finding A16).
 //
-// Stores the subscriber in a Resend Audience via the Resend Contacts REST
-// API (POST /audiences/{audience_id}/contacts). The repo does NOT install
+// Stores the subscriber as a global Resend Contact and adds it to the
+// newsletter Segment via the Resend Contacts REST API (POST /contacts with
+// `segments: [{ id }]`). Resend replaced Audiences with Segments in Nov 2025
+// and deprecated the legacy POST /audiences/{audience_id}/contacts endpoint;
+// RESEND_AUDIENCE_ID now holds the Segment ID. The repo does NOT install
 // the `resend` SDK, so — like /api/lead and /api/contact — this route calls
 // the REST API directly with fetch.
 //
@@ -71,22 +74,28 @@ async function addToAudience(
   audienceId: string,
   email: string,
 ): Promise<{ ok: boolean; duplicate: boolean }> {
-  const response = await fetch(
-    `${RESEND_API_BASE}/audiences/${encodeURIComponent(audienceId)}/contacts`,
-    {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${resendApiKey}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email, unsubscribed: false }),
+  // Current Resend Contacts API: create a global contact and attach it to
+  // the newsletter segment in the same call. `audienceId` is the Segment ID
+  // (env var name kept for continuity with the Vercel configuration).
+  const response = await fetch(`${RESEND_API_BASE}/contacts`, {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${resendApiKey}`,
+      "Content-Type": "application/json",
     },
-  );
+    body: JSON.stringify({
+      email,
+      unsubscribed: false,
+      segments: [{ id: audienceId }],
+    }),
+  });
 
   if (response.ok) return { ok: true, duplicate: false };
 
   const body = (await response.json().catch(() => null)) as unknown;
-  if (isDuplicateContactError(body)) return { ok: true, duplicate: true };
+  if (response.status === 409 || isDuplicateContactError(body)) {
+    return { ok: true, duplicate: true };
+  }
 
   console.error(
     "Resend contacts error:",
