@@ -23,6 +23,7 @@ import EditorialPostRow from "@/components/blog/EditorialPostRow";
 import PortableTextRenderer from "@/components/blog/PortableTextRenderer";
 import LeadCaptureInline from "@/components/leads/LeadCaptureInline";
 import { getAllPostPreviews, getAllPostSlugs, getPostBySlug } from "@/lib/blog";
+import { AUTHOR_NAME, AUTHOR_PATH_ES, AUTHOR_SAME_AS } from "@/lib/author";
 import { extractFaqFromMarkdown } from "@/lib/blog/extractFaq";
 import { stripLeadingMarkdownH1 } from "@/lib/blog/markdown";
 import {
@@ -132,7 +133,7 @@ export default async function BlogPostPage(
   if (!post) notFound();
 
   const canonicalUrl = `${SITE_URL}/blog/${post.slug}`;
-  const authorLabel = (post.author ?? "").trim() || "Equipo editorial";
+  const authorLabel = (post.author ?? "").trim() || AUTHOR_NAME;
 
   const publishedDate = new Date(post.date);
   const formattedPublished = publishedDate.toLocaleDateString("es-ES", {
@@ -218,6 +219,9 @@ export default async function BlogPostPage(
       ? {
           "@type": "Person",
           name: post.author,
+          ...(post.author === AUTHOR_NAME
+            ? { url: `${SITE_URL}${AUTHOR_PATH_ES}`, sameAs: AUTHOR_SAME_AS }
+            : {}),
         }
       : {
           "@type": "Organization",
@@ -350,7 +354,7 @@ export default async function BlogPostPage(
               ) : null}
 
               <Link
-                href="/sobre"
+                href={AUTHOR_PATH_ES}
                 className="inline-flex items-center rounded-full border border-secondary-foreground/10 bg-secondary-foreground/5 px-3 py-1 font-semibold text-secondary-foreground/80 transition-colors hover:border-secondary-foreground/20 hover:text-secondary-foreground"
               >
                 {authorLabel}

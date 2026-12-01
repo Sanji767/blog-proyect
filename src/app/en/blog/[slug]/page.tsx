@@ -21,6 +21,7 @@ import TableOfContents from "@/components/blog/TableOfContents";
 import PortableTextRenderer from "@/components/blog/PortableTextRenderer";
 import LeadCaptureInline from "@/components/leads/LeadCaptureInline";
 import { getAllPostSlugs, getPostBySlug } from "@/lib/blog";
+import { AUTHOR_NAME, AUTHOR_PATH_EN, AUTHOR_SAME_AS } from "@/lib/author";
 import { extractFaqFromMarkdown } from "@/lib/blog/extractFaq";
 import { stripLeadingMarkdownH1 } from "@/lib/blog/markdown";
 import {
@@ -158,7 +159,7 @@ export default async function BlogPostPageEn(props: { params: Promise<{ slug: st
     Boolean(formattedReviewed) &&
     reviewedDate !== null &&
     reviewedDate.getTime() !== publishedDate.getTime();
-  const authorLabel = (post.author ?? "").trim() || "FinanzasEU Team";
+  const authorLabel = (post.author ?? "").trim() || AUTHOR_NAME;
 
   const markdownContent =
     typeof post.content === "string" ? stripLeadingMarkdownH1(post.content) : null;
@@ -227,6 +228,9 @@ export default async function BlogPostPageEn(props: { params: Promise<{ slug: st
       ? {
           "@type": "Person",
           name: post.author,
+          ...(post.author === AUTHOR_NAME
+            ? { url: `${SITE_URL}${AUTHOR_PATH_EN}`, sameAs: AUTHOR_SAME_AS }
+            : {}),
         }
       : {
           "@type": "Organization",
@@ -303,7 +307,7 @@ export default async function BlogPostPageEn(props: { params: Promise<{ slug: st
           <p className="text-sm text-muted-foreground">
             By{" "}
             <Link
-              href="/en/sobre"
+              href={AUTHOR_PATH_EN}
               className="font-semibold text-foreground underline-offset-4 hover:underline"
             >
               {authorLabel}

@@ -33,6 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/ebooks",
     "/vlogs",
     "/sobre",
+    "/autor/mohamed-elabyad",
     "/terminos",
     "/privacidad",
     "/cookies",
