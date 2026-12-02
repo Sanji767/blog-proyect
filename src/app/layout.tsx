@@ -79,23 +79,9 @@ export const metadata: Metadata = {
     "p:domain_verify": "6091eac9d53861e533bbe985c2e6ca7b",
   },
 
-  icons: {
-    icon: [
-      { url: "/favicon.svg", type: "image/svg+xml" },
-      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
-    ],
-    shortcut: "/favicon.svg",
-    apple: [
-      { url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
-    ],
-    other: [
-      {
-        rel: "icon",
-        url: "/favicon.svg",
-        type: "image/svg+xml",
-      },
-    ],
-  },
+  // Icons: file conventions in src/app (favicon.ico, icon.png,
+  // apple-icon.png) — the F€ brand mark. The old /favicon.svg +
+  // /favicon.png metadata block was removed 2026-12-02.
 };
 
 export default function RootLayout({
