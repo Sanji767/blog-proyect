@@ -10,6 +10,7 @@ import CurrencyComparison from "@/components/sections/home/CurrencyComparison";
 import Features from "@/components/sections/home/Features";
 import Hero from "@/components/sections/home/Hero";
 import HomeBanksPreview from "@/components/sections/home/HomeBanksPreview";
+import HomeSavingsRates from "@/components/sections/home/HomeSavingsRates";
 import HomeFaqPreview from "@/components/sections/home/HomeFaqPreview";
 import HomeHowItWorks from "@/components/sections/home/HomeHowItWorks";
 import HomeVlogsPreview from "@/components/sections/home/HomeVlogsPreview";
@@ -76,10 +77,21 @@ export default function HomePage() {
   return (
     <>
       {/* 1. Impacto inicial */}
-      <Hero />
+      <Hero
+        trustLine={{
+          banksCount: trustStats.banks,
+          updatedLabel: lastUpdatedLabel,
+          methodologyHref: "/sobre#metodologia",
+        }}
+      />
 
       {/* 2. Autoridad inmediata */}
       <TrustStrip stats={trustStats} />
+
+      {/* 2.1 Datos en vivo: mejores tasas de ahorro */}
+      <Reveal>
+        <HomeSavingsRates />
+      </Reveal>
 
       {/* 3. Características y segmentación */}
       <Reveal>

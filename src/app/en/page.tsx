@@ -10,6 +10,8 @@ import CurrencyComparison from "@/components/sections/home/CurrencyComparison";
 import Features from "@/components/sections/home/Features";
 import Hero from "@/components/sections/home/Hero";
 import HomeBanksPreview from "@/components/sections/home/HomeBanksPreview";
+import HomeSavingsRates from "@/components/sections/home/HomeSavingsRates";
+import HomeUkFeatured from "@/components/sections/home/HomeUkFeatured";
 import HomeFaqPreview from "@/components/sections/home/HomeFaqPreview";
 import HomeHowItWorks from "@/components/sections/home/HomeHowItWorks";
 import HomeVlogsPreview from "@/components/sections/home/HomeVlogsPreview";
@@ -79,10 +81,26 @@ export default function HomePageEn() {
   return (
     <>
       {/* 1. First impression */}
-      <Hero />
+      <Hero
+        trustLine={{
+          banksCount: trustStats.banks,
+          updatedLabel: lastUpdatedLabel,
+          methodologyHref: "/en/sobre#metodologia",
+        }}
+      />
 
       {/* 2. Trust / authority */}
       <TrustStrip locale={locale} stats={trustStats} />
+
+      {/* 2.1 Live data: best savings rates */}
+      <Reveal>
+        <HomeSavingsRates locale={locale} />
+      </Reveal>
+
+      {/* 2.2 UK-first featured guides */}
+      <Reveal>
+        <HomeUkFeatured />
+      </Reveal>
 
       {/* 3. Features + segmentation */}
       <Reveal>

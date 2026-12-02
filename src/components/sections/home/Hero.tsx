@@ -9,7 +9,6 @@ import LocalizedLink from "@/components/i18n/LocalizedLink";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-
 const fadeUp = {
   initial: { opacity: 0, y: 14 },
   animate: { opacity: 1, y: 0 },
@@ -24,6 +23,10 @@ const COPY = {
     desc: "Comparativas claras de bancos digitales (Revolut, N26, Wise…). Datos, fuentes y recomendaciones directas para decidir sin prisa.",
     ctaPrimary: "Ver ranking",
     ctaSecondary: "Ver bancos",
+    trustBanks: (count: number) => `${count} bancos comparados`,
+    trustVerified: "datos verificados en fuentes oficiales",
+    trustUpdated: (date: string) => `actualizado el ${date}`,
+    trustMethodology: "Nuestra metodología",
     footer: "IBAN Scanner, guías y comparativas sin humo.",
     asideKicker: "En 3 minutos",
     asideTitle: "Qué hace FinanzasEU (y por qué te ahorra tiempo)",
@@ -42,6 +45,10 @@ const COPY = {
     desc: "Clear comparisons of digital banks (Revolut, N26, Wise…). Data, sources and direct recommendations to decide without stress.",
     ctaPrimary: "See ranking",
     ctaSecondary: "Browse banks",
+    trustBanks: (count: number) => `${count} banks compared`,
+    trustVerified: "data verified against official sources",
+    trustUpdated: (date: string) => `updated ${date}`,
+    trustMethodology: "Our methodology",
     footer: "IBAN Scanner, guides and comparisons without fluff.",
     asideKicker: "In 3 minutes",
     asideTitle: "What FinanzasEU does (and how it saves you time)",
@@ -55,7 +62,16 @@ const COPY = {
   },
 } as const;
 
-export default function Hero() {
+export type HeroTrustLine = {
+  /** Banks in src/lib/banks.ts (counted server-side, never invented). */
+  banksCount: number;
+  /** Formatted latest bank-data update date, when available. */
+  updatedLabel?: string;
+  /** Locale-correct methodology URL (e.g. "/sobre#metodologia"). */
+  methodologyHref: string;
+};
+
+export default function Hero({ trustLine }: { trustLine?: HeroTrustLine }) {
   const { locale } = useLocale();
   const copy = COPY[locale];
 
@@ -88,6 +104,31 @@ export default function Hero() {
           >
             {copy.desc}
           </motion.p>
+
+          {trustLine ? (
+            <motion.p
+              variants={fadeUp}
+              className="flex max-w-xl flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-muted-foreground"
+            >
+              <ShieldCheck className="h-4 w-4 shrink-0 text-primary-text" />
+              <span>{copy.trustBanks(trustLine.banksCount)}</span>
+              <span aria-hidden="true">·</span>
+              <span>{copy.trustVerified}</span>
+              {trustLine.updatedLabel ? (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span>{copy.trustUpdated(trustLine.updatedLabel)}</span>
+                </>
+              ) : null}
+              <span aria-hidden="true">·</span>
+              <a
+                href={trustLine.methodologyHref}
+                className="font-semibold text-primary-text underline decoration-1 underline-offset-4 hover:decoration-2"
+              >
+                {copy.trustMethodology}
+              </a>
+            </motion.p>
+          ) : null}
 
           <motion.div variants={fadeUp} className="flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="gap-2">
@@ -139,7 +180,7 @@ export default function Hero() {
             </ul>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="sm" className="w-full flex-1 gap-2">
+              <Button asChild size="sm" className="w-full flex-1 gap-2 bg-white text-secondary hover:bg-primary-light">
                 <LocalizedLink href="/iban">
                   {copy.asidePrimary}
                   <ArrowRight className="h-4 w-4" />

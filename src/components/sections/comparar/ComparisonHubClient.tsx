@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import LocalizedLink from "@/components/i18n/LocalizedLink";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { banks } from "@/lib/banks";
+import { SAVINGS_RANKING } from "@/lib/savingsRates";
 import type { Locale } from "@/lib/i18n";
 
 type Duel = {
@@ -56,70 +57,9 @@ const POPULAR_DUELS: Duel[] = [
   },
 ];
 
-// Savings-rate ranking (F-08/W6). Rates are the STANDARD (non-promo) EUR
-// rates exactly as stated in src/lib/banks.ts. No scores are invented:
-// banks that state no rate in banks.ts cannot appear here. `productType`
-// distinguishes bank savings accounts from broker / money-market cash,
-// because the protection regime differs — keep it honest.
-// Trustpilot is read live from bank.rating at render (never hardcoded),
-// so the table stays in sync with the profiles.
-type RankedBank = {
-  slug: string;
-  rate: string;
-  rateNote: Record<Locale, string>;
-  productType: Record<Locale, string>;
-};
-
-const SAVINGS_RANKING: RankedBank[] = [
-  {
-    slug: "trade-republic",
-    rate: "2.50%",
-    rateNote: { es: "Promo: 4% nuevos clientes hasta 20.000 €, hasta 1 mar 2027", en: "Promo: 4% for new clients up to €20,000 until 1 Mar 2027" },
-    productType: { es: "Efectivo en bróker-banco", en: "Cash at broker-bank" },
-  },
-  {
-    slug: "trading-212",
-    rate: "2.50%",
-    rateNote: { es: "Variable; 4% en GBP", en: "Variable; 4% in GBP" },
-    productType: { es: "Efectivo en bróker", en: "Cash at broker" },
-  },
-  {
-    slug: "freedom24",
-    rate: "2.42%",
-    rateNote: { es: "Cuenta D, variable según euríbor", en: "D Account, variable with EURIBOR" },
-    productType: { es: "Efectivo en bróker", en: "Cash at broker" },
-  },
-  {
-    slug: "wise",
-    rate: "~2.30%",
-    rateNote: { es: "Wise Interest, variable, capital en riesgo", en: "Wise Interest, variable, capital at risk" },
-    productType: { es: "Fondo monetario (EMI)", en: "Money-market fund (EMI)" },
-  },
-  {
-    slug: "klarna",
-    rate: "2.22%",
-    rateNote: { es: "Cuenta Flex, variable", en: "Flex account, variable" },
-    productType: { es: "Cuenta de ahorro bancaria", en: "Bank savings account" },
-  },
-  {
-    slug: "revolut",
-    rate: "1.15%",
-    rateNote: { es: "Plan Estándar en España; planes superiores pagan más", en: "Standard plan in Spain; higher plans pay more" },
-    productType: { es: "Cuenta de ahorro bancaria", en: "Bank savings account" },
-  },
-  {
-    slug: "plum",
-    rate: "1.12%",
-    rateNote: { es: "Hasta 1,12% en el plan gratuito, variable", en: "Up to 1.12% on the free plan, variable" },
-    productType: { es: "Fondo monetario (EMI)", en: "Money-market fund (EMI)" },
-  },
-  {
-    slug: "n26",
-    rate: "0.50%",
-    rateNote: { es: "Plan Estándar; 1,30% con Metal", en: "Standard plan; 1.30% with Metal" },
-    productType: { es: "Cuenta de ahorro bancaria", en: "Bank savings account" },
-  },
-];
+// Savings-rate ranking lives in src/lib/savingsRates.ts (shared with the
+// homepage rates block). Trustpilot is read live from bank.rating at render
+// (never hardcoded), so the table stays in sync with the profiles.
 
 const UI_COPY: Record<Locale, {
   badge: string;
