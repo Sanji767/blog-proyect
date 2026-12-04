@@ -102,7 +102,7 @@ export default function Logo({
           {showTagline ? (
             <p
               className={cn(
-                "mt-1 text-[9px] md:text-[10px] font-semibold uppercase tracking-[0.22em] transition-colors",
+                "mt-1 whitespace-nowrap text-[9px] md:text-[10px] font-semibold uppercase tracking-[0.18em] transition-colors",
                 isInverse ? "text-primary-light/90" : "text-muted-foreground"
               )}
             >

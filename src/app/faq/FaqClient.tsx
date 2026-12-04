@@ -97,7 +97,7 @@ const faqGroups: FaqGroup[] = [
       {
         question: "¿Ganas dinero si abro cuenta desde tus enlaces?",
         answer:
-          "En algunos casos sí: si abres cuenta desde nuestros enlaces podemos recibir una comisión sin coste extra para ti. Siempre indicamos cuando un enlace es de afiliado y eso no determina el análisis. Te recomendamos comprobar condiciones en la web oficial.",
+          "Todavía no: hoy no tenemos acuerdos de afiliación activos. Cuando los haya, lo indicaremos aquí y en cada enlace de afiliado, sin coste extra para ti, y eso no determinará el análisis. Te recomendamos comprobar condiciones en la web oficial.",
       },
       {
         question: "¿Me cobras algo por la web o por ayudarte?",

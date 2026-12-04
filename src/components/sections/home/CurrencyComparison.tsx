@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRightLeft, Info, Landmark } from "lucide-react";
+import { ArrowRightLeft, Info } from "lucide-react";
 import React, { useMemo, useState } from "react";
 
 import Container from "@/components/layout/Container";
@@ -10,78 +10,87 @@ import { useLocale } from "@/components/i18n/LocaleProvider";
 type ComparisonItem = {
   name: string;
   feePercent: number;
-  fixedFee: number;
-  isBank: boolean;
+  /** The exact condition behind the percentage, as stated in the bank's
+   *  FinanzasEU profile (src/lib/banks.ts) — never an invented average. */
+  condition: string;
   icon?: React.ReactNode;
 };
 
+// FX fees exactly as stated in each provider's profile in src/lib/banks.ts
+// (verified 2026-11-20): Revolut Standard = interbank rate, free up to
+// €1,000/month Mon–Fri, +1% at weekends; Trading 212 = 0.15%; bunq = real
+// Mastercard rate + 0.5%. The slider is capped at €1,000 because that is
+// Revolut's free monthly allowance — above it the cost depends on each
+// provider's current terms, so we do not model it with an invented number.
 const COMPARISON_DATA_BY_LOCALE: Record<"es" | "en", ComparisonItem[]> = {
   es: [
     {
-      name: "Banca tradicional (media)",
-      feePercent: 3.5,
-      fixedFee: 5.0,
-      isBank: true,
-      icon: <Landmark className="h-5 w-5" />,
+      name: "Revolut (Standard) · lun–vie",
+      feePercent: 0,
+      condition: "0% hasta 1.000 €/mes",
     },
     {
-      name: "Revolut (Standard)",
+      name: "Trading 212",
+      feePercent: 0.15,
+      condition: "0,15% en cambio de divisa",
+    },
+    {
+      name: "bunq",
       feePercent: 0.5,
-      fixedFee: 0,
-      isBank: false,
+      condition: "Tipo Mastercard real + 0,5%",
     },
     {
-      name: "Wise",
-      feePercent: 0.41,
-      fixedFee: 0,
-      isBank: false,
+      name: "Revolut (Standard) · fin de semana",
+      feePercent: 1,
+      condition: "+1% en fin de semana",
     },
   ],
   en: [
     {
-      name: "Traditional bank (average)",
-      feePercent: 3.5,
-      fixedFee: 5.0,
-      isBank: true,
-      icon: <Landmark className="h-5 w-5" />,
+      name: "Revolut (Standard) · Mon–Fri",
+      feePercent: 0,
+      condition: "0% up to €1,000/month",
     },
     {
-      name: "Revolut (Standard)",
+      name: "Trading 212",
+      feePercent: 0.15,
+      condition: "0.15% FX fee",
+    },
+    {
+      name: "bunq",
       feePercent: 0.5,
-      fixedFee: 0,
-      isBank: false,
+      condition: "Real Mastercard rate + 0.5%",
     },
     {
-      name: "Wise",
-      feePercent: 0.41,
-      fixedFee: 0,
-      isBank: false,
+      name: "Revolut (Standard) · weekend",
+      feePercent: 1,
+      condition: "+1% at weekends",
     },
   ],
 };
 
 const COPY = {
   es: {
-    kicker: "Calculadora de ahorro",
+    kicker: "Calculadora de divisas",
     titlePrefix: "No dejes que las comisiones",
     titleHighlight: "se coman tu dinero",
     desc: "Mueve el selector para ver cuánto dinero llega realmente al destino cuando envías dinero al extranjero o pagas en otra divisa.",
     amountLabel: "Cantidad a enviar",
-    estimatedFee: "Comisión estimada",
+    feeSource: "Según su ficha",
     lostFeesSuffix: "en comisiones",
     best: "Mejor opción",
-    note: "Ejemplo orientativo: las comisiones varían según entidad, plan, divisa y método de pago. En banca tradicional, el coste total puede incluir comisión + margen en el tipo de cambio.",
+    note: "Comisiones según las fichas de FinanzasEU, verificadas el 20 de noviembre de 2026. Revolut Standard cambia gratis hasta 1.000 €/mes de lunes a viernes y aplica +1% en fin de semana; por encima del límite mensual, el coste depende de las condiciones vigentes de cada entidad. Verifica siempre la tarifa actual en la web oficial.",
   },
   en: {
-    kicker: "Savings calculator",
+    kicker: "FX fee calculator",
     titlePrefix: "Don’t let fees",
     titleHighlight: "eat your money",
     desc: "Move the slider to see how much money actually arrives when you send money abroad or pay in another currency.",
     amountLabel: "Amount to send",
-    estimatedFee: "Estimated fee",
+    feeSource: "Per its profile",
     lostFeesSuffix: "in fees",
     best: "Best option",
-    note: "Illustrative example: fees vary by provider, plan, currency and payment method. With traditional banks, total cost can include a fee plus a margin on the FX rate.",
+    note: "Fees per the FinanzasEU bank profiles, verified on 20 November 2026. Revolut Standard exchanges free of charge up to €1,000/month Monday to Friday and adds 1% at weekends; above the monthly limit, the cost depends on each provider’s current terms. Always check the current fee on the official website.",
   },
 } as const;
 
@@ -93,14 +102,12 @@ export default function CurrencyComparison() {
 
   const [amount, setAmount] = useState(1000);
 
-  const calculateTotal = (val: number, feeP: number, fixed: number) => {
-    return val - (val * (feeP / 100) + fixed);
+  const calculateTotal = (val: number, feeP: number) => {
+    return val - val * (feeP / 100);
   };
 
   const bestTotal = useMemo(() => {
-    const totals = data.map((item) =>
-      calculateTotal(amount, item.feePercent, item.fixedFee)
-    );
+    const totals = data.map((item) => calculateTotal(amount, item.feePercent));
     return Math.max(...totals);
   }, [amount, data]);
 
@@ -116,10 +123,7 @@ export default function CurrencyComparison() {
 
             <h2 className="text-balance text-3xl font-black tracking-tight md:text-4xl">
               {copy.titlePrefix}{" "}
-              <span className="inline-block border border-secondary bg-background px-3 py-2 text-foreground">
-                {copy.titleHighlight}
-              </span>
-              .
+              <span className="text-primary-text">{copy.titleHighlight}</span>.
             </h2>
 
             <p className="max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
@@ -140,8 +144,8 @@ export default function CurrencyComparison() {
                 <input
                   type="range"
                   min="100"
-                  max="10000"
-                  step="100"
+                  max="1000"
+                  step="50"
                   value={amount}
                   onChange={(e) => setAmount(Number(e.target.value))}
                   className="h-2 w-full cursor-pointer appearance-none rounded-lg bg-muted accent-primary"
@@ -149,8 +153,8 @@ export default function CurrencyComparison() {
 
                 <div className="flex justify-between text-[10px] font-mono uppercase text-muted-foreground">
                   <span>100 €</span>
-                  <span>{(5000).toLocaleString(numberLocale)} €</span>
-                  <span>{(10000).toLocaleString(numberLocale)} €</span>
+                  <span>{(500).toLocaleString(numberLocale)} €</span>
+                  <span>{(1000).toLocaleString(numberLocale)} €</span>
                 </div>
               </div>
             </div>
@@ -159,9 +163,9 @@ export default function CurrencyComparison() {
           <div className="space-y-4">
             <AnimatePresence mode="popLayout">
               {data.map((item) => {
-                const total = calculateTotal(amount, item.feePercent, item.fixedFee);
+                const total = calculateTotal(amount, item.feePercent);
                 const lost = amount - total;
-                const isWinner = !item.isBank && total === bestTotal;
+                const isWinner = total === bestTotal;
 
                 return (
                   <motion.div
@@ -189,8 +193,7 @@ export default function CurrencyComparison() {
                             {item.name}
                           </h3>
                           <p className="mt-1 text-[11px] text-secondary-foreground/75">
-                            {copy.estimatedFee}: {item.feePercent}%{" "}
-                            {item.fixedFee > 0 ? `+ ${item.fixedFee}€` : ""}
+                            {copy.feeSource}: {item.condition}
                           </p>
                         </div>
                       </div>

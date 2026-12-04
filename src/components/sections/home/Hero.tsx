@@ -20,15 +20,15 @@ const COPY = {
     badge: "Guía 2026 · Europa",
     h1Prefix: "Comparativa de bancos en Europa para elegir con",
     h1Highlight: "criterio",
-    desc: "Comparativas claras de bancos digitales (Revolut, N26, Wise…). Datos, fuentes y recomendaciones directas para decidir sin prisa.",
+    desc: "Comparativas claras de bancos digitales (Revolut, N26, Wise…). Datos, fuentes y recomendaciones directas para decidir con la cabeza fría.",
     ctaPrimary: "Ver ranking",
     ctaSecondary: "Ver bancos",
     trustBanks: (count: number) => `${count} bancos comparados`,
     trustVerified: "datos verificados en fuentes oficiales",
-    trustUpdated: (date: string) => `actualizado el ${date}`,
+    trustUpdated: (date: string) => `datos de bancos verificados el ${date}`,
     trustMethodology: "Nuestra metodología",
     footer: "IBAN Scanner, guías y comparativas sin humo.",
-    asideKicker: "En 3 minutos",
+    asideKicker: "En resumen",
     asideTitle: "Qué hace FinanzasEU (y por qué te ahorra tiempo)",
     asideItems: [
       "Licencia, IBAN y comisiones explicadas en lenguaje humano.",
@@ -40,17 +40,17 @@ const COPY = {
   },
   en: {
     badge: "Guide 2026 · Europe",
-    h1Prefix: "Bank comparison in Europe to choose with",
-    h1Highlight: "clarity",
+    h1Prefix: "Bank comparison in Europe to choose",
+    h1Highlight: "wisely",
     desc: "Clear comparisons of digital banks (Revolut, N26, Wise…). Data, sources and direct recommendations to decide without stress.",
     ctaPrimary: "See ranking",
     ctaSecondary: "Browse banks",
     trustBanks: (count: number) => `${count} banks compared`,
     trustVerified: "data verified against official sources",
-    trustUpdated: (date: string) => `updated ${date}`,
+    trustUpdated: (date: string) => `bank data verified ${date}`,
     trustMethodology: "Our methodology",
     footer: "IBAN Scanner, guides and comparisons without fluff.",
-    asideKicker: "In 3 minutes",
+    asideKicker: "In short",
     asideTitle: "What FinanzasEU does (and how it saves you time)",
     asideItems: [
       "License, IBAN and fees explained in plain language.",
@@ -93,9 +93,8 @@ export default function Hero({ trustLine }: { trustLine?: HeroTrustLine }) {
           >
             {copy.h1Prefix}{" "}
             <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-              {copy.h1Highlight}
+              {copy.h1Highlight}.
             </span>
-            .
           </motion.h1>
 
           <motion.p

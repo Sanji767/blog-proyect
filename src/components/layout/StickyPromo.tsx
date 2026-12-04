@@ -18,6 +18,7 @@ const COPY = {
     desc:
       "Comparativa con criterios claros (IBAN, comisiones y requisitos) para elegir con calma.",
     cta: "Ver la guía",
+    href: "/blog/los-mejores-bancos-digitales-en-europa-en-2026",
     footnote: "Sin registro. Lectura rápida y directa.",
   },
   en: {
@@ -28,6 +29,7 @@ const COPY = {
     desc:
       "A comparison with clear criteria (IBAN, fees, and requirements) to choose calmly.",
     cta: "Read the guide",
+    href: "/blog/best-digital-banks-europe-2026",
     footnote: "No signup. Quick, direct read.",
   },
 } as const;
@@ -108,7 +110,7 @@ export default function StickyPromo() {
                   </div>
 
                   <LocalizedLink
-                    href="/blog/los-mejores-bancos-digitales-en-europa-en-2026"
+                    href={copy.href}
                     onClick={closePromo}
                     className="flex w-full items-center justify-center gap-2 rounded-xl bg-accent py-3 text-xs font-black uppercase tracking-widest text-accent-foreground transition-transform"
                   >

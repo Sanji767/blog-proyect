@@ -7,7 +7,7 @@ import { Scale, ArrowRight, Trophy, Zap, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LocalizedLink from "@/components/i18n/LocalizedLink";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { banks } from "@/lib/banks";
+import { banks, PUBLISHED_BANK_COUNT } from "@/lib/banks";
 import { SAVINGS_RANKING } from "@/lib/savingsRates";
 import type { Locale } from "@/lib/i18n";
 
@@ -79,7 +79,7 @@ const UI_COPY: Record<Locale, {
   rankingTitle: string;
   rankingIntro1: string;
   rankingIntro2: string;
-  rankingIntro3: string;
+  rankingIntro3: (total: number, ranked: number) => string;
   rankingTableTitle: string;
   colRank: string;
   colBank: string;
@@ -90,7 +90,7 @@ const UI_COPY: Record<Locale, {
   rateAsOf: string;
   rateFootnote: string;
   freePlansTitle: string;
-  freePlansIntro: string;
+  freePlansIntro: (total: number, free: number) => string;
   methodologyNote: string;
 }> = {
   es: {
@@ -111,7 +111,7 @@ const UI_COPY: Record<Locale, {
     rankingTitle: "Cuentas que más pagan por tus ahorros (2026)",
     rankingIntro1: "Ordenamos las cuentas por el tipo estándar que pagan por el dinero en efectivo, en euros y sin promociones. El tipo promocional, cuando existe, aparece aparte y nunca decide el orden: lo que importa es lo que cobras después de que caduca la oferta.",
     rankingIntro2: "No todos los intereses son iguales. Algunos bancos pagan por el saldo de una cuenta de ahorro normal, con garantía de depósitos hasta 100.000 €. Otros —brókers y apps de ahorro— remuneran el efectivo a través de fondos monetarios o cuentas ómnibus: el tipo puede ser más alto, pero el dinero no tiene la misma protección. La columna «Tipo de producto» lo deja claro en cada fila; el detalle está en la ficha de cada entidad.",
-    rankingIntro3: "Solo 8 de los 42 bancos de nuestro directorio indican un tipo de ahorro en su ficha, así que solo esos 8 pueden entrar en este ranking. Que un banco no aparezca no es una mala nota: es que no publica un tipo comparable. Los tipos son variables y cambian con el BCE; verifica siempre el tipo vigente en la web oficial antes de mover tu dinero.",
+    rankingIntro3: (total, ranked) => `Solo ${ranked} de los ${total} bancos de nuestro directorio indican un tipo de ahorro en su ficha, así que solo esos ${ranked} pueden entrar en este ranking. Que un banco no aparezca no es una mala nota: es que no publica un tipo comparable. Los tipos son variables y cambian con el BCE; verifica siempre el tipo vigente en la web oficial antes de mover tu dinero.`,
     rankingTableTitle: "Ranking por tipo estándar en euros",
     colRank: "#",
     colBank: "Entidad",
@@ -122,7 +122,7 @@ const UI_COPY: Record<Locale, {
     rateAsOf: "Tipos según las fichas de FinanzasEU (datos actualizados el 20 de noviembre de 2026). Los tipos son variables.",
     rateFootnote: "Revolut: 1,15 % TAE es el tipo Estándar en España según nuestra ficha; en Países Bajos el mismo plan paga 1,25 %. Los tipos varían por país de residencia.",
     freePlansTitle: "Cuentas sin cuota mensual",
-    freePlansIntro: "Estas entidades tienen un plan explícitamente gratuito en su ficha — sin cuota mensual en el plan básico. Son 11 de 42; el resto indica «desde 0 € según condiciones» o no detalla la cuota.",
+    freePlansIntro: (total, free) => `Estas entidades tienen un plan explícitamente gratuito en su ficha — sin cuota mensual en el plan básico. Son ${free} de ${total}; el resto indica «desde 0 € según condiciones» o no detalla la cuota.`,
     methodologyNote: "Cómo ordenamos: por tipo estándar en euros, sin promociones; en caso de empate, primero el tipo exacto frente al aproximado. Sin puntuaciones inventadas: solo datos de nuestras fichas. Metodología completa en ",
   },
   en: {
@@ -143,7 +143,7 @@ const UI_COPY: Record<Locale, {
     rankingTitle: "Accounts that pay the most on your savings (2026)",
     rankingIntro1: "We rank accounts by the standard rate they pay on cash, in euros and excluding promotions. A promo rate, where one exists, is shown separately and never decides the order: what matters is what you earn after the offer ends.",
     rankingIntro2: "Not all interest is equal. Some banks pay interest on an ordinary savings account, covered by deposit protection up to €100,000. Others — brokers and savings apps — pay interest on cash held through money-market funds or omnibus accounts: the rate can be higher, but the money does not carry the same protection. The “Product type” column makes this clear in each row; the detail is on each bank's profile.",
-    rankingIntro3: "Only 8 of the 42 banks in our directory state a savings rate in their profile, so only those 8 can enter this ranking. A bank missing from the table is not a bad grade — it simply publishes no comparable rate. Rates are variable and move with the ECB; always check the current rate on the official website before moving your money.",
+    rankingIntro3: (total, ranked) => `Only ${ranked} of the ${total} banks in our directory state a savings rate in their profile, so only those ${ranked} can enter this ranking. A bank missing from the table is not a bad grade — it simply publishes no comparable rate. Rates are variable and move with the ECB; always check the current rate on the official website before moving your money.`,
     rankingTableTitle: "Ranked by standard euro rate",
     colRank: "#",
     colBank: "Provider",
@@ -154,7 +154,7 @@ const UI_COPY: Record<Locale, {
     rateAsOf: "Rates as stated in the FinanzasEU bank profiles (data updated 20 November 2026). Rates are variable.",
     rateFootnote: "Revolut: 1.15% APR is the Standard rate in Spain per our profile; in the Netherlands the same plan pays 1.25%. Rates vary by country of residence.",
     freePlansTitle: "Accounts with no monthly fee",
-    freePlansIntro: "These providers have an explicitly free plan in their profile — no monthly fee on the basic plan. That's 11 of 42; the rest state “from €0 depending on terms” or give no fee detail.",
+    freePlansIntro: (total, free) => `These providers have an explicitly free plan in their profile — no monthly fee on the basic plan. That's ${free} of ${total}; the rest state “from €0 depending on terms” or give no fee detail.`,
     methodologyNote: "How we rank: by standard euro rate, excluding promotions; on a tie, an exact rate ranks ahead of an approximate one. No invented scores — only data from our profiles. Full methodology in ",
   },
 };
@@ -336,7 +336,7 @@ export default function ComparisonHubClient() {
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">{copy.rankingIntro1}</p>
           <p className="text-sm leading-relaxed text-muted-foreground">{copy.rankingIntro2}</p>
-          <p className="text-sm leading-relaxed text-muted-foreground">{copy.rankingIntro3}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">{copy.rankingIntro3(PUBLISHED_BANK_COUNT, SAVINGS_RANKING.length)}</p>
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-border">
@@ -407,7 +407,7 @@ export default function ComparisonHubClient() {
           <h3 className="text-lg font-black tracking-tight text-foreground">
             {copy.freePlansTitle}
           </h3>
-          <p className="text-sm leading-relaxed text-muted-foreground">{copy.freePlansIntro}</p>
+          <p className="text-sm leading-relaxed text-muted-foreground">{copy.freePlansIntro(PUBLISHED_BANK_COUNT, freePlanBanks.length)}</p>
           <ul className="flex flex-wrap gap-2">
             {freePlanBanks.map((bank) => (
               <li key={bank.slug}>

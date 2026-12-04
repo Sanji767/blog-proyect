@@ -14,9 +14,9 @@ import { formatIsoYmdToEnDate, formatIsoYmdToEsDate } from "@/lib/seo";
 
 const COPY = {
   es: {
-    kicker: "Datos en vivo",
-    title: "Mejores tasas de ahorro hoy",
-    desc: "Tipos estándar en euros (sin promos) de las fichas de FinanzasEU. Los tipos son variables: verifica siempre el tipo vigente en la web oficial de cada entidad.",
+    kicker: "Datos verificados",
+    title: "Mejores tasas de ahorro",
+    desc: "Tipos estándar en euros (las promos van en la nota de cada entidad) de las fichas de FinanzasEU. Los tipos son variables: verifica siempre el tipo vigente en la web oficial de cada entidad.",
     verified: (date: string) => `Verificado el ${date}`,
     colBank: "Entidad",
     colRate: "Tipo estándar (EUR)",
@@ -25,9 +25,9 @@ const COPY = {
     fullRanking: "Ver ranking completo",
   },
   en: {
-    kicker: "Live data",
-    title: "Best savings rates today",
-    desc: "Standard euro rates (excluding promos) from the FinanzasEU bank profiles. Rates are variable: always check the current rate on each provider's official website.",
+    kicker: "Verified data",
+    title: "Best savings rates",
+    desc: "Standard euro rates (promos are noted per provider) from the FinanzasEU bank profiles. Rates are variable: always check the current rate on each provider's official website.",
     verified: (date: string) => `Verified ${date}`,
     colBank: "Provider",
     colRate: "Standard rate (EUR)",

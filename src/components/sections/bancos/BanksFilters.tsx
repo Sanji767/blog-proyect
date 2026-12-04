@@ -3,7 +3,7 @@
 
 import { useMemo, useState } from "react";
 import { Search, XCircle, Globe2, Filter } from "lucide-react";
-import { banks, type Bank, type BankFeatureTag } from "@/lib/banks";
+import { publishedBanks, type Bank, type BankFeatureTag } from "@/lib/banks";
 import BankCard from "@/components/bancos/BankCard";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -35,7 +35,7 @@ export default function BanksFilters() {
   const filteredBanks = useMemo(() => {
     const query = search.toLowerCase().trim();
 
-    const list = [...banks].sort((a, b) => {
+    const list = [...publishedBanks].sort((a, b) => {
       const aAff = a.affiliateUrl ? 1 : 0;
       const bAff = b.affiliateUrl ? 1 : 0;
       if (aAff !== bAff) return bAff - aAff;
@@ -59,7 +59,7 @@ export default function BanksFilters() {
     });
   }, [search, category, nonResidentsOnly, tagFilter]);
 
-  const total = banks.length;
+  const total = publishedBanks.length;
   const current = filteredBanks.length;
 
   const handleClear = () => {

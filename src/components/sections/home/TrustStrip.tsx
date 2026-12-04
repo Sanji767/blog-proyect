@@ -19,13 +19,13 @@ export type TrustStats = {
 const SIGNALS_BY_LOCALE = {
   es: [
     { name: "Licencia y supervisión", icon: Landmark },
-    { name: "Garantía de depósitos", icon: ShieldCheck },
+    { name: "Protección según entidad", icon: ShieldCheck },
     { name: "Comisiones claras", icon: Gavel },
     { name: "IBAN / SEPA", icon: Globe },
   ],
   en: [
     { name: "License & regulation", icon: Landmark },
-    { name: "Deposit protection", icon: ShieldCheck },
+    { name: "Cover varies by provider", icon: ShieldCheck },
     { name: "Clear fees", icon: Gavel },
     { name: "IBAN / SEPA", icon: Globe },
   ],

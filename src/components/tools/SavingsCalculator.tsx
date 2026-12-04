@@ -41,11 +41,11 @@ const INTEREST_RATES: YieldItem[] = [
   {
     slug: "revolut",
     name: "Revolut",
-    rate: 1.25,
+    rate: 1.15,
     color: "bg-primary/40",
     note: {
-      es: "Países Bajos, plan Standard: 2,50% hasta 2.500 € y 1,25% por encima. En España el plan Standard paga 1,15% TAE.",
-      en: "Netherlands, Standard plan: 2.50% up to €2,500, 1.25% above. In Spain the Standard plan pays 1.15% APR.",
+      es: "Plan Standard en España: 1,15% TAE. En Países Bajos: 2,50% hasta 2.500 € y 1,25% por encima. Los planes superiores pagan más.",
+      en: "Standard plan in Spain: 1.15% APR. In the Netherlands: 2.50% up to €2,500 and 1.25% above. Higher plans pay more.",
     },
   },
   {
@@ -92,7 +92,7 @@ const UI_COPY: Record<Locale, {
 }> = {
   es: {
     title: "Calculadora de Rentabilidad de Ahorro",
-    subtitle: "Descubre cuánto dinero estás perdiendo al dejar tus ahorros al 0% en tu banco de siempre.",
+    subtitle: "Descubre cuánto dinero estás perdiendo al dejar tus ahorros al 0,05% en tu banco de siempre.",
     savingsLabel: "Tus ahorros acumulados",
     timeframeLabel: "Plazo de tiempo",
     oneYear: "1 Año",
@@ -113,7 +113,7 @@ const UI_COPY: Record<Locale, {
   },
   en: {
     title: "Savings Yield Calculator",
-    subtitle: "See how much interest you are missing out on by keeping cash in traditional 0% accounts.",
+    subtitle: "See how much interest you are missing out on by keeping cash in traditional accounts at 0.05%.",
     savingsLabel: "Your total savings",
     timeframeLabel: "Time horizon",
     oneYear: "1 Year",
@@ -291,7 +291,11 @@ export default function SavingsCalculator() {
                     <div className="flex items-center gap-2.5">
                       <span className="font-black text-sm text-foreground">{item.name}</span>
                       <span className="rounded-full bg-muted border border-border px-2 py-0.5 text-[11px] font-bold text-muted-foreground">
-                        {item.rate}% APY
+                        {item.rate.toLocaleString(intlLocale, {
+                          minimumFractionDigits: 2,
+                          maximumFractionDigits: 2,
+                        })}
+                        % {locale === "en" ? "APY" : "TAE"}
                       </span>
                       {item.highlight ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 text-[10px] font-black uppercase text-primary-foreground shadow-sm">

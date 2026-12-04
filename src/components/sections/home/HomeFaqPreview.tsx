@@ -29,7 +29,7 @@ const COPY = {
       {
         question: "¿Ganas dinero si abro cuenta con tus enlaces?",
         answer:
-          "En algunos casos sí, pero eso no cambia lo que recomendamos. Si un banco no compensa, lo decimos igual de claro.",
+          "Todavía no: hoy no tenemos acuerdos de afiliación activos. Cuando los haya, lo diremos aquí y no cambiará lo que recomendamos. Si un banco no compensa, lo decimos igual de claro.",
       },
     ],
   },
@@ -54,7 +54,7 @@ const COPY = {
       {
         question: "Do you earn money if I open an account through your links?",
         answer:
-          "Sometimes yes — but it doesn’t change what we recommend. If a bank isn’t worth it, we’ll say it clearly.",
+          "Not yet: we have no active affiliate deals today. When we do, we’ll say so here — and it won’t change what we recommend. If a bank isn’t worth it, we’ll say it clearly.",
       },
     ],
   },

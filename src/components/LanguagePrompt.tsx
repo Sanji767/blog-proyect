@@ -6,6 +6,11 @@ import { X } from "lucide-react";
 
 import type { Locale } from "@/lib/i18n";
 import { getLocaleFromPathname, switchLocalePathname } from "@/lib/i18n";
+import {
+  COOKIE_ANALYTICS_CONSENT_KEY,
+  COOKIE_CONSENT_EVENT,
+  readAnalyticsConsent,
+} from "@/lib/cookieConsent";
 
 const CHOICE_COOKIE = "feu-locale-choice";
 const SUGGEST_COOKIE = "feu-suggest";
@@ -39,26 +44,50 @@ export default function LanguagePrompt() {
   useEffect(() => {
     // Decide once, on the landing page. Client-side navigation after entry
     // must not re-trigger the prompt.
-    if (checkedRef.current) return;
-    checkedRef.current = true;
+    const evaluate = () => {
+      if (checkedRef.current) return;
+      checkedRef.current = true;
 
-    // A recorded choice suppresses the prompt forever.
-    if (readCookie(CHOICE_COOKIE)) return;
+      // A recorded choice suppresses the prompt forever.
+      if (readCookie(CHOICE_COOKIE)) return;
 
-    // Direct entry only: same-origin referrer means internal navigation.
-    if (document.referrer.startsWith(window.location.origin)) return;
+      // Direct entry only: same-origin referrer means internal navigation.
+      if (document.referrer.startsWith(window.location.origin)) return;
 
-    const currentLocale = getLocaleFromPathname(pathname);
-    const cookieSuggest = readCookie(SUGGEST_COOKIE);
-    const suggested: Locale =
-      cookieSuggest === "es" || cookieSuggest === "en"
-        ? cookieSuggest
-        : navigator.language.toLowerCase().startsWith("es")
-          ? "es"
-          : "en";
+      const currentLocale = getLocaleFromPathname(pathname);
+      const cookieSuggest = readCookie(SUGGEST_COOKIE);
+      const suggested: Locale =
+        cookieSuggest === "es" || cookieSuggest === "en"
+          ? cookieSuggest
+          : navigator.language.toLowerCase().startsWith("es")
+            ? "es"
+            : "en";
 
-    if (suggested === currentLocale) return;
-    setSuggestion(suggested);
+      if (suggested === currentLocale) return;
+      setSuggestion(suggested);
+    };
+
+    // Sequence the first-visit popups: the cookie banner goes first and
+    // this prompt only appears after consent is resolved, so the two
+    // never overlap (on mobile the prompt used to cover the hero CTA).
+    if (readAnalyticsConsent() !== null) {
+      evaluate();
+      return;
+    }
+
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onConsent = () => {
+      window.removeEventListener(COOKIE_CONSENT_EVENT, onConsent);
+      window.removeEventListener(COOKIE_ANALYTICS_CONSENT_KEY, onConsent);
+      timer = setTimeout(evaluate, 600);
+    };
+    window.addEventListener(COOKIE_CONSENT_EVENT, onConsent);
+    window.addEventListener(COOKIE_ANALYTICS_CONSENT_KEY, onConsent);
+    return () => {
+      window.removeEventListener(COOKIE_CONSENT_EVENT, onConsent);
+      window.removeEventListener(COOKIE_ANALYTICS_CONSENT_KEY, onConsent);
+      if (timer) clearTimeout(timer);
+    };
   }, [pathname]);
 
   const choose = (locale: Locale) => {

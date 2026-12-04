@@ -27,7 +27,7 @@ const FEATURES_BY_LOCALE: Record<Locale, Feature[]> = {
     {
       title: "Pensado para casos reales",
       description:
-        "Nómina, freelance, multidivisa o mudanza: te decimos qué encaja contigo y por qué, sin humo.",
+        "Nómina, freelance, multidivisa o mudanza: te decimos qué encaja contigo y por qué.",
       icon: <MessageCircleMore className="h-5 w-5" />,
     },
   ],
@@ -47,7 +47,7 @@ const FEATURES_BY_LOCALE: Record<Locale, Feature[]> = {
     {
       title: "Built for real cases",
       description:
-        "Salary, freelance, multi-currency or moving abroad: we tell you what fits and why, without fluff.",
+        "Salary, freelance, multi-currency or moving abroad: we tell you what fits and why.",
       icon: <MessageCircleMore className="h-5 w-5" />,
     },
   ],
@@ -58,13 +58,11 @@ const COPY = {
     titlePrefix: "Qué hace diferente a",
     titleHighlight: "FinanzasEU",
     desc: "No somos un banco ni una agencia. Somos una guía editorial para que tomes mejores decisiones con tu dinero en Europa.",
-    kicker: "Guía",
   },
   en: {
     titlePrefix: "What makes",
     titleHighlight: "FinanzasEU",
     desc: "We’re not a bank or an agency. We’re an editorial guide to help you make better decisions with your money in Europe.",
-    kicker: "Guide",
   },
 } as const;
 
@@ -77,9 +75,7 @@ export default function Features({ locale = "es" }: { locale?: Locale }) {
         <header className="mx-auto mb-10 max-w-3xl space-y-4 text-center">
           <h2 className="text-balance text-3xl font-black leading-tight md:text-4xl">
             {copy.titlePrefix}{" "}
-            <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-              {copy.titleHighlight}
-            </span>
+            <span className="text-primary-text">{copy.titleHighlight}</span>
           </h2>
           <p className="text-pretty text-base leading-relaxed text-muted-foreground">
             {copy.desc}
@@ -92,11 +88,7 @@ export default function Features({ locale = "es" }: { locale?: Locale }) {
               key={item.title}
               className="rounded-2xl bg-secondary p-7 text-secondary-foreground shadow-soft"
             >
-              <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary-light">
-                {copy.kicker}
-              </p>
-
-              <div className="mt-5 flex items-start gap-4">
+              <div className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-secondary-foreground/12 bg-secondary-foreground/5 text-accent">
                   {item.icon}
                 </div>

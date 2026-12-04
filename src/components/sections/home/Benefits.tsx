@@ -12,7 +12,7 @@ const COPY = {
     kicker: "Por qué importa",
     titlePrefix: "Menos comisiones.",
     titleHighlight: "Más control.",
-    desc: "Una experiencia premium no es “más diseño”: es quitar fricción y dejar solo lo que te ayuda a decidir mejor.",
+    desc: "Elegir bien no es complicado: es quitar el ruido y quedarte con los datos que importan.",
     items: [
       {
         icon: ShieldCheck,
@@ -44,13 +44,13 @@ const COPY = {
     kicker: "Why it matters",
     titlePrefix: "Fewer fees.",
     titleHighlight: "More control.",
-    desc: "A premium experience isn’t “more design”: it’s removing friction and keeping only what helps you decide better.",
+    desc: "Choosing well isn’t complicated: it’s removing the noise and keeping the data that matters.",
     items: [
       {
         icon: ShieldCheck,
         title: "Security & regulation",
         description:
-          "Cards with license, supervision and guarantees (when applicable) so you know what you’re opening.",
+          "Bank profiles with licence, supervision and guarantees (where applicable) so you know what you’re opening.",
       },
       {
         icon: Globe2,
@@ -94,9 +94,7 @@ export default function Benefits() {
             className="text-balance text-3xl font-black leading-tight md:text-5xl"
           >
             {copy.titlePrefix}{" "}
-            <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-              {copy.titleHighlight}
-            </span>
+            <span className="text-primary-text">{copy.titleHighlight}</span>
           </motion.h2>
 
           <p className="text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">

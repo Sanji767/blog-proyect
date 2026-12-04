@@ -1632,3 +1632,16 @@ export const banks: Bank[] = [
     _priority: 28,
   }),
 ];
+
+/**
+ * Banks actually published on the site (drafts excluded — e.g. EVO, absorbed
+ * by Bankinter in April 2025, stays in the dataset as a draft for its
+ * profile notice but must never be counted as a comparable bank).
+ * Use PUBLISHED_BANK_COUNT for every displayed bank count so the number
+ * stays correct when banks are added, removed or drafted.
+ */
+export const publishedBanks: Bank[] = banks.filter(
+  (b) => b._status !== "draft",
+);
+
+export const PUBLISHED_BANK_COUNT = publishedBanks.length;

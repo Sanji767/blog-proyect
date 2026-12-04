@@ -23,14 +23,14 @@ import BankQuiz from "@/components/tools/BankQuiz";
 import NewsletterForm from "@/components/leads/NewsletterForm";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/ui/Reveal";
-import { banks } from "@/lib/banks";
+import { banks, PUBLISHED_BANK_COUNT } from "@/lib/banks";
 import { getLocalPostCount } from "@/lib/blog";
 import { TOOLS } from "@/lib/tools";
 import { withLocale } from "@/lib/i18n";
 import { formatIsoYmdToEnDate } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Digital bank comparison in Europe (2026) + IBAN validator",
+  title: "Bank comparison in Europe (2026) + IBAN validator",
   description:
     "Compare banks with clear criteria (IBAN, fees, requirements) and official links. Includes a SEPA IBAN validator to double-check details before sending money.",
   alternates: {
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Digital bank comparison in Europe (2026) + IBAN validator",
+    title: "Bank comparison in Europe (2026) + IBAN validator",
     description:
       "Fees, IBAN, requirements and official links to choose a bank with confidence. Includes a SEPA IBAN validator.",
     type: "website",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Digital bank comparison (2026)",
+    title: "Bank comparison in Europe (2026)",
     description:
       "Compare banks with clear criteria and validate SEPA IBANs in seconds.",
   },
@@ -70,7 +70,7 @@ export default function HomePageEn() {
   // banks in the dataset, free tools, and guides/articles rounded down
   // to the decade (shown with a "+" suffix).
   const trustStats = {
-    banks: banks.length,
+    banks: PUBLISHED_BANK_COUNT,
     tools: TOOLS.length,
     articlesBase:
       Math.floor(
@@ -132,9 +132,7 @@ export default function HomePageEn() {
 
                 <h2 className="text-balance text-3xl font-black tracking-tight md:text-4xl">
                   Validate an IBAN in{" "}
-                  <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-                    seconds
-                  </span>{" "}
+                  <span className="text-primary-light">seconds</span>{" "}
                   (country, SEPA, bank)
                 </h2>
 

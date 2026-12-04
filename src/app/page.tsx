@@ -22,7 +22,7 @@ import BankQuiz from "@/components/tools/BankQuiz";
 import NewsletterForm from "@/components/leads/NewsletterForm";
 import { Button } from "@/components/ui/button";
 import Reveal from "@/components/ui/Reveal";
-import { banks } from "@/lib/banks";
+import { banks, PUBLISHED_BANK_COUNT } from "@/lib/banks";
 import { getLocalPostCount } from "@/lib/blog";
 import { TOOLS } from "@/lib/tools";
 import { formatIsoYmdToEsDate } from "@/lib/seo";
@@ -66,7 +66,7 @@ export default function HomePage() {
   // banks in the dataset, free tools, and guides/articles rounded down
   // to the decade (shown with a "+" suffix).
   const trustStats = {
-    banks: banks.length,
+    banks: PUBLISHED_BANK_COUNT,
     tools: TOOLS.length,
     articlesBase:
       Math.floor(
@@ -123,9 +123,7 @@ export default function HomePage() {
 
                 <h2 className="text-balance text-3xl font-black tracking-tight md:text-4xl">
                   Valida un IBAN en{" "}
-                  <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-                    segundos
-                  </span>{" "}
+                  <span className="text-primary-light">segundos</span>{" "}
                   (país, SEPA y entidad)
                 </h2>
 

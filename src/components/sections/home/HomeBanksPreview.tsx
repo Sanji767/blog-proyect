@@ -19,8 +19,8 @@ const COPY = {
   es: {
     kicker: "Ranking 2026",
     titlePrefix: "Recomendaciones",
-    titleHighlight: "Top",
-    desc: "Bancos que suelen encajar para abrir cuenta online desde el extranjero, viajar o gestionar dinero en varias divisas.",
+    titleHighlight: "destacadas",
+    desc: "Los bancos que mejor encajan para abrir cuenta online desde el extranjero, viajar o gestionar dinero en varias divisas.",
     viewAll: "Ver todo el directorio",
     top: "Top",
     iban: "IBAN",
@@ -30,9 +30,9 @@ const COPY = {
     seeAlternatives: "Ver alternativas",
     filters: {
       todos: "Todos",
-      "iban-es": "🇪🇸 IBAN Español",
-      "sin-comisiones": "🆓 Sin comisiones",
-      multidivisa: "✈️ Multi-divisa",
+      "iban-es": "IBAN Español",
+      "sin-comisiones": "Sin comisiones",
+      multidivisa: "Multi-divisa",
     },
     noResults: "No hay bancos que coincidan con este filtro en la vista destacada.",
     filterLabel: "Filtrar:",
@@ -41,7 +41,7 @@ const COPY = {
     kicker: "Ranking 2026",
     titlePrefix: "Top",
     titleHighlight: "picks",
-    desc: "Banks that tend to fit for opening an account from abroad, travelling, or managing money in multiple currencies.",
+    desc: "The banks that best fit opening an account from abroad, travelling, or managing money in multiple currencies.",
     viewAll: "See full directory",
     top: "Top",
     iban: "IBAN",
@@ -51,9 +51,9 @@ const COPY = {
     seeAlternatives: "See alternatives",
     filters: {
       todos: "All",
-      "iban-es": "🇪🇸 Spanish IBAN",
-      "sin-comisiones": "🆓 No monthly fees",
-      multidivisa: "✈️ Multi-currency",
+      "iban-es": "Spanish IBAN",
+      "sin-comisiones": "No monthly fees",
+      multidivisa: "Multi-currency",
     },
     noResults: "No banks match this filter in the highlighted section.",
     filterLabel: "Filter:",
@@ -88,9 +88,7 @@ export default function HomeBanksPreview() {
             </p>
             <h2 className="text-balance text-3xl font-black tracking-tight md:text-5xl">
               {copy.titlePrefix}{" "}
-              <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-                {copy.titleHighlight}
-              </span>
+              <span className="text-primary-text">{copy.titleHighlight}</span>
             </h2>
             <p className="max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
               {copy.desc}
@@ -169,10 +167,6 @@ export default function HomeBanksPreview() {
                           </h3>
                         </div>
                       </div>
-
-                      <span className="inline-flex items-center rounded-full bg-accent px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.18em] text-accent-foreground">
-                        #{index + 1}
-                      </span>
                     </div>
 
                     <p className="relative mt-5 text-sm leading-relaxed text-secondary-foreground/80 line-clamp-3">

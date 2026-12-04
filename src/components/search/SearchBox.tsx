@@ -32,7 +32,7 @@ type Props = {
 
 const COPY = {
   es: {
-    placeholder: "Buscar guías, bancos…",
+    placeholder: "Buscar guías y bancos…",
     label: "Buscar en el sitio",
     clear: "Limpiar búsqueda",
     loading: "Cargando…",
@@ -41,7 +41,7 @@ const COPY = {
     results: "resultados",
   },
   en: {
-    placeholder: "Search guides, banks…",
+    placeholder: "Search guides and banks…",
     label: "Search the site",
     clear: "Clear search",
     loading: "Loading…",

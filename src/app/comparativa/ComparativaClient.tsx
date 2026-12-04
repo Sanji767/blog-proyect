@@ -7,6 +7,8 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   banks,
+  publishedBanks,
+  PUBLISHED_BANK_COUNT,
   ibanDisplayLabel,
   type Bank,
   type BankCategory,
@@ -176,7 +178,7 @@ export default function ComparativaPage() {
   };
 
   const filteredAndSorted = useMemo(() => {
-    const filtered = banks.filter((bank) => {
+    const filtered = publishedBanks.filter((bank) => {
       const query = search.toLowerCase();
       const matchesSearch =
         bank.name.toLowerCase().includes(query) ||
@@ -648,7 +650,7 @@ export default function ComparativaPage() {
           {/* Acciones */}
           <div className="mt-2 flex flex-wrap items-center gap-3 text-xs sm:text-sm">
             <span className="text-muted-foreground">
-              {filteredAndSorted.length} de {banks.length} bancos
+              {filteredAndSorted.length} de {PUBLISHED_BANK_COUNT} bancos
             </span>
 
             {compareIds.length > 0 && (

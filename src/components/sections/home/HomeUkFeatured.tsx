@@ -34,9 +34,7 @@ export default async function HomeUkFeatured() {
             </p>
             <h2 className="text-balance text-3xl font-black tracking-tight md:text-5xl">
               For readers in the{" "}
-              <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-                UK
-              </span>
+              <span className="text-primary-text">UK</span>
             </h2>
             <p className="max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
               Cash ISAs, first bank accounts at 16, and travel cards with no

@@ -100,7 +100,7 @@ export default function Header() {
               </LocalizedLink>
             );
           })}
-          <SearchBox className="w-52 xl:w-64" />
+          <SearchBox className="w-60 xl:w-72" />
           <Suspense fallback={null}>
             <LanguageSwitch />
           </Suspense>

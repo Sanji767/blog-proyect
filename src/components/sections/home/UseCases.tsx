@@ -82,7 +82,7 @@ const COPY = {
     titlePrefix: "Dime quién eres,",
     titleHighlight: "y te digo por dónde empezar",
     recommendation: "Recomendación",
-    bestFor: "Top para",
+    bestFor: "Ideal para:",
     iban: "IBAN",
     monthlyFee: "Cuota mensual",
     viewAnalysis: "Ver análisis",
@@ -134,10 +134,7 @@ export default function UseCases() {
             <div className="space-y-6 lg:col-span-5">
               <h2 className="text-balance text-3xl font-black leading-tight md:text-4xl">
                 {copy.titlePrefix}{" "}
-                <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-                  {copy.titleHighlight}
-                </span>
-                .
+                <span className="text-primary-text">{copy.titleHighlight}</span>.
               </h2>
 
               <div className="grid gap-3">
@@ -210,7 +207,7 @@ export default function UseCases() {
                     className="mt-4 space-y-6"
                   >
                     <p className="text-balance text-2xl font-black leading-tight md:text-3xl">
-                      “{currentCase.text}”
+                      {currentCase.text}
                     </p>
 
                     {recommended ? (

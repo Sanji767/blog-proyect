@@ -13,7 +13,7 @@ const COPY = {
     kicker: "Blog",
     titlePrefix: "Últimas",
     titleHighlight: "lecturas",
-    desc: "Guías y análisis sin humo para elegir banco, IBAN y comisiones con criterio.",
+    desc: "Guías y análisis directos para elegir banco, IBAN y comisiones con criterio.",
     cta: "Ver todo el blog",
   },
   en: {
@@ -40,9 +40,7 @@ export default async function HomeVlogsPreview({ locale = "es" }: { locale?: Loc
             </p>
             <h2 className="text-balance text-3xl font-black tracking-tight md:text-5xl">
               {copy.titlePrefix}{" "}
-              <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-                {copy.titleHighlight}
-              </span>
+              <span className="text-primary-text">{copy.titleHighlight}</span>
             </h2>
             <p className="max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
               {copy.desc}

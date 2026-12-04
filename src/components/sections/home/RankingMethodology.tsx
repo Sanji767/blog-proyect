@@ -59,7 +59,7 @@ const CRITERIA_BY_LOCALE = {
     {
       title: "Security & support",
       description:
-        "License, supervision, guarantees (when applicable) and support experience.",
+        "Licence, supervision, guarantees (when applicable) and support experience.",
       icon: ShieldCheck,
     },
   ],
@@ -102,9 +102,7 @@ export default function RankingMethodology({ lastUpdatedLabel, locale = "es" }: 
 
           <h2 className="text-balance text-3xl font-black tracking-tight md:text-5xl">
             {copy.titlePrefix}{" "}
-            <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-              {copy.titleHighlight}
-            </span>
+            <span className="text-primary-text">{copy.titleHighlight}</span>
           </h2>
 
           <p className="mx-auto max-w-2xl text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">

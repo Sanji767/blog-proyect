@@ -18,12 +18,12 @@ const COPY = {
       {
         step: "2",
         title: "Compara con criterios claros",
-        desc: "Comisiones, IBAN, requisitos y letra pequeña: fichas rápidas para entender pros y contras sin humo.",
+        desc: "Comisiones, IBAN, requisitos y letra pequeña: fichas claras con pros y contras, sin letra pequeña.",
       },
       {
         step: "3",
         title: "Decide y pasa a la acción",
-        desc: "Lee el análisis completo, valida tu IBAN si lo necesitas y abre la cuenta en la web oficial.",
+        desc: "Lee el análisis completo y abre la cuenta en la web oficial, en minutos.",
       },
     ],
   },
@@ -41,12 +41,12 @@ const COPY = {
       {
         step: "2",
         title: "Compare with clear criteria",
-        desc: "Fees, IBAN, requirements and fine print: quick cards to understand pros and cons without fluff.",
+        desc: "Fees, IBAN, requirements and fine print: clear bank profiles with pros and cons, no fine print.",
       },
       {
         step: "3",
         title: "Decide and take action",
-        desc: "Read the full analysis, validate your IBAN if needed, and open the account on the official website.",
+        desc: "Read the full analysis and open the account on the official website, in minutes.",
       },
     ],
   },
@@ -65,9 +65,7 @@ export default function HomeHowItWorks({ locale = "es" }: { locale?: Locale }) {
 
           <h2 className="text-balance text-3xl font-black tracking-tight md:text-5xl">
             {copy.titlePrefix}{" "}
-            <span className="inline-block bg-accent px-3 py-2 text-accent-foreground">
-              {copy.titleHighlight}
-            </span>
+            <span className="text-primary-text">{copy.titleHighlight}</span>
           </h2>
 
           <p className="text-pretty text-sm leading-relaxed text-muted-foreground md:text-base">
