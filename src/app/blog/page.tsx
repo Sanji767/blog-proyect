@@ -3,8 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import BlogExplore from "@/components/blog/BlogExplore";
-import LatestNewsRail from "@/components/blog/LatestNewsRail";
-import EditorialPostRow from "@/components/blog/EditorialPostRow";
+import BlogListing from "@/components/blog/BlogListing";
 import { getAllPostPreviews } from "@/lib/blog";
 import {
   DEFAULT_OG_IMAGE_URL,
@@ -73,9 +72,6 @@ export default async function BlogPage() {
     },
   };
 
-  const railPosts = allPosts.slice(0, 8);
-  const remainingPosts = allPosts.slice(8);
-
   return (
     <>
       <script
@@ -131,26 +127,7 @@ export default async function BlogPage() {
           Todavía no hay artículos publicados.
         </p>
       ) : (
-        <>
-          <LatestNewsRail
-            posts={railPosts}
-            title="Últimas noticias"
-            subtitle="Lecturas recientes, sin tarjetas genéricas ni ruido."
-          />
-
-          {remainingPosts.length > 0 ? (
-            <section className="mt-14">
-              <h2 className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-                Más artículos
-              </h2>
-              <ul className="mt-6 border-t border-border/50">
-                {remainingPosts.map((post, idx) => (
-                  <EditorialPostRow key={post.slug} post={post} index={idx} />
-                ))}
-              </ul>
-            </section>
-          ) : null}
-        </>
+        <BlogListing posts={allPosts} />
       )}
 
       <BlogExplore />
