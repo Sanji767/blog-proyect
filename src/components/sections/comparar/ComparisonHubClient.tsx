@@ -7,7 +7,7 @@ import { Scale, ArrowRight, Trophy, Zap, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import LocalizedLink from "@/components/i18n/LocalizedLink";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { banks, PUBLISHED_BANK_COUNT } from "@/lib/banks";
+import { publishedBanks, PUBLISHED_BANK_COUNT } from "@/lib/banks";
 import { SAVINGS_RANKING } from "@/lib/savingsRates";
 import type { Locale } from "@/lib/i18n";
 
@@ -165,7 +165,7 @@ export default function ComparisonHubClient() {
   const router = useRouter();
 
   // Sort all banks alphabetically by name for easy selection
-  const availableBanks = [...banks].sort((a, b) => a.name.localeCompare(b.name));
+  const availableBanks = [...publishedBanks].sort((a, b) => a.name.localeCompare(b.name));
 
   // Banks with an EXPLICITLY free monthly plan in banks.ts. The
   // createDraftBank() default "Desde 0 € (según condiciones)" is placeholder
