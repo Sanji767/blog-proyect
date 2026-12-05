@@ -213,14 +213,6 @@ export default async function BancoPageEn(
       price: isFree ? "0.00" : "0",
       priceCurrency: "EUR",
     },
-    aggregateRating: rating?.trustpilot
-      ? {
-          "@type": "AggregateRating",
-          ratingValue: rating.trustpilot.toFixed(1),
-          bestRating: "5",
-          ratingCount: rating.totalReviews || 2500,
-        }
-      : undefined,
   };
 
   const breadcrumbJsonLd = {
