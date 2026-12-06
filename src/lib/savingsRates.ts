@@ -8,7 +8,7 @@
 import type { Locale } from "@/lib/i18n";
 
 /** ISO date the rates below were last checked against official sources. */
-export const SAVINGS_RATES_AS_OF = "2026-11-20";
+export const SAVINGS_RATES_AS_OF = "2026-12-06";
 
 export type RankedBank = {
   slug: string;
@@ -19,16 +19,16 @@ export type RankedBank = {
 
 export const SAVINGS_RANKING: RankedBank[] = [
   {
+    slug: "trading-212",
+    rate: "2.80%",
+    rateNote: { es: "Trading 212 EU GmbH, hasta 100.000 € por cuenta; 2,50% en Trading 212 Markets Ltd", en: "Trading 212 EU GmbH, up to €100,000 per account; 2.50% at Trading 212 Markets Ltd" },
+    productType: { es: "Efectivo en bróker", en: "Cash at broker" },
+  },
+  {
     slug: "trade-republic",
     rate: "2.50%",
     rateNote: { es: "Promo: 4% nuevos clientes hasta 20.000 €, hasta 1 mar 2027", en: "Promo: 4% for new clients up to €20,000 until 1 Mar 2027" },
     productType: { es: "Efectivo en bróker-banco", en: "Cash at broker-bank" },
-  },
-  {
-    slug: "trading-212",
-    rate: "2.50%",
-    rateNote: { es: "Variable; 4% en GBP", en: "Variable; 4% in GBP" },
-    productType: { es: "Efectivo en bróker", en: "Cash at broker" },
   },
   {
     slug: "freedom24",

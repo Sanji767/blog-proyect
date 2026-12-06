@@ -1469,7 +1469,7 @@ export const banks: Bank[] = [
     shortName: "Trading 212",
     logo: "/logos/trading212.svg",
     tagline: "Cuenta con remuneración diaria en efectivo e inversión sin comisiones",
-    description: "Plataforma de inversión británica y europea con licencia FCA, CySEC y BaFin. Intereses diarios sobre el saldo no invertido (2,5% TAE en EUR, 4% en GBP; variable) y tarjeta de débito Mastercard sin comisión de cambio de divisa.",
+    description: "Plataforma de inversión británica y europea con licencia FCA, CySEC y BaFin. Intereses diarios sobre el saldo no invertido (2,80% anual en EUR en Trading 212 EU GmbH hasta 100.000 € por cuenta y 2,50% en Trading 212 Markets Ltd; variable) y tarjeta de débito Mastercard sin comisión de cambio de divisa.",
     country: "Reino Unido / Chipre",
     headquarters: "Londres",
     ibanCountry: "No aplica",
