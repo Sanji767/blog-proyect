@@ -155,8 +155,8 @@ export default function HipotecaPage() {
             <li>
               El euríbor por defecto (3,31 %) es la media de noviembre de 2026. Consulta el
               valor actual en nuestro{" "}
-              <Link href="/blog/euribor-noviembre-2026-revision-hipoteca-variable">
-                análisis del euríbor de noviembre
+              <Link href="/blog/euribor-cierra-noviembre-2026-3314-cuota-hipoteca">
+                análisis del cierre de noviembre del euríbor
               </Link>
               .
             </li>

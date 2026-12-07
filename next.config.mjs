@@ -188,6 +188,19 @@ const nextConfig = {
         destination: "/blog/tag/prestamos-personales",
         permanent: true,
       },
+      // Auditoría dominical 2026-12-06: slug MDX roto/duplicado renombrado
+      // (el post de Sanity con el slug correcto queda como está) y fusión
+      // del artículo de euríbor del 19 nov en el cierre del 1 dic.
+      {
+        source: "/blog/tarjetas-de-cr-dito-y-d-bito-ventajas-y-consejos",
+        destination: "/blog/tarjetas-credito-debito-ventajas-consejos-guia",
+        permanent: true,
+      },
+      {
+        source: "/blog/euribor-noviembre-2026-revision-hipoteca-variable",
+        destination: "/blog/euribor-cierra-noviembre-2026-3314-cuota-hipoteca",
+        permanent: true,
+      },
     ];
   },
 
