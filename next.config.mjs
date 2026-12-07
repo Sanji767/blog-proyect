@@ -176,7 +176,10 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/en/blog/tag/hacienda españa",
+        // Source in percent-encoded form: the literal "hacienda españa"
+        // does not match the encoded request path in next.config redirects
+        // (verified live 2026-12-07 — it stayed 404).
+        source: "/en/blog/tag/hacienda%20espa%C3%B1a",
         destination: "/blog/tag/hacienda-espana",
         permanent: true,
       },
