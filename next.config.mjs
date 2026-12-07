@@ -201,6 +201,14 @@ const nextConfig = {
         destination: "/blog/euribor-cierra-noviembre-2026-3314-cuota-hipoteca",
         permanent: true,
       },
+      // El MDX como-reclamar-gastos-hipoteca.mdx publica con slug
+      // frontmatter -espana; la URL sin sufijo (colas Flipboard/Mix,
+      // enlaces antiguos) daba 404.
+      {
+        source: "/blog/como-reclamar-gastos-hipoteca",
+        destination: "/blog/como-reclamar-gastos-hipoteca-espana",
+        permanent: true,
+      },
     ];
   },
 
