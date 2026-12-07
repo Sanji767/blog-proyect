@@ -12,6 +12,11 @@
 // finance, general, nasdaq...) only start redirecting once the category is
 // fixed in Sanity Studio: until then getCategories() keeps generating the
 // old slug, so the template never reaches the legacy lookup.
+//
+// 2026-12-07 (Search Console 404 drilldown): added the missing mappings
+// Google was still hitting — ES categories "cards"/"housing" (EN slugs
+// under /blog) and "estrategia financiera" (without the parenthetical),
+// ES tags "kids"/"ecb".
 
 import type { Locale } from "@/lib/i18n";
 
@@ -19,14 +24,17 @@ export const LEGACY_CATEGORIES: Record<Locale, Record<string, string>> = {
   es: {
     "analisis": "bancos",
     "autonomos": "fiscalidad",
+    "cards": "tarjetas",
     "cuentas bancarias": "cuentas",
     "cuentas de empresa": "cuentas",
     "cuentas familiares": "cuentas",
     "cuentas-bancarias": "cuentas",
     "derechos del consumidor": "finanzas",
     "educación financiera": "finanzas",
+    "estrategia financiera": "finanzas",
     "estrategia financiera (referencia a categoría)": "finanzas",
     "fiscalidad y guías": "fiscalidad",
+    "housing": "vivienda",
     "inversiones": "inversion",
     "inversión": "inversion",
     "inversión y ahorro": "inversion",
@@ -87,6 +95,7 @@ export const LEGACY_TAGS: Record<Locale, Record<string, string>> = {
     "declaración de la renta": "irpf",
     "deducciones fiscales": "fiscalidad",
     "diversificacion": "inversiones",
+    "ecb": "euribor",
     "educacion-financiera": "finanzas-personales",
     "finanzas personales": "finanzas-personales",
     "fondo de emergencia": "ahorro",
@@ -101,6 +110,7 @@ export const LEGACY_TAGS: Record<Locale, Record<string, string>> = {
     "inversion bolsa": "inversiones",
     "invertir en bolsa": "inversiones",
     "iva": "fiscalidad",
+    "kids": "adolescentes",
     "menores": "adolescentes",
     "mercado de valores": "inversiones",
     "modelo 130": "fiscalidad",

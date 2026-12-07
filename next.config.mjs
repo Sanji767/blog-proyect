@@ -157,6 +157,34 @@ const nextConfig = {
         destination: "/blog/guia-inversion-principiantes",
         permanent: true,
       },
+      // Search Console 404 drilldown 2026-12-07: artículos EN enlazados
+      // bajo /blog (sin /en) y etiquetas ES enlazadas bajo /en/blog/tag.
+      // Se redirigen a su equivalente vivo real.
+      {
+        source: "/blog/best-etf-brokers-europe-2026",
+        destination: "/en/blog/best-etf-brokers-europe-2026",
+        permanent: true,
+      },
+      {
+        source: "/blog/trade-republic-review-2026",
+        destination: "/en/blog/trade-republic-review-2026",
+        permanent: true,
+      },
+      {
+        source: "/en/blog/tag/irpf",
+        destination: "/blog/tag/irpf",
+        permanent: true,
+      },
+      {
+        source: "/en/blog/tag/hacienda españa",
+        destination: "/blog/tag/hacienda-espana",
+        permanent: true,
+      },
+      {
+        source: "/en/blog/tag/prestamos-personales",
+        destination: "/blog/tag/prestamos-personales",
+        permanent: true,
+      },
     ];
   },
 
