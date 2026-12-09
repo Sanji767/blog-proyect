@@ -22,9 +22,11 @@ type Props = {
   }>;
 };
 
-export const dynamic = "force-dynamic";
 export const dynamicParams = true;
-export const revalidate = 0;
+// ISR: cache blog pages for 5 minutes. Was force-dynamic/revalidate=0,
+// which rendered every visit and crawler hit on the server and burned
+// through the Vercel free-tier Fluid CPU (75% warning 2026-12-09).
+export const revalidate = 300;
 
 export async function generateStaticParams(): Promise<Array<{ tag: string }>> {
   const tags = await getTags("en");
