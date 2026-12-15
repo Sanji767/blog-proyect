@@ -226,7 +226,9 @@ const nextConfig = {
       "img-src 'self' data: https://cdn.sanity.io https://www.google-analytics.com",
       "font-src 'self'",
       "connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com",
-      "frame-src https://www.youtube-nocookie.com",
+      // 'self' permite la vista previa del widget IBAN (/embed/iban) en
+      // la landing /herramientas/widget-iban.
+      "frame-src 'self' https://www.youtube-nocookie.com",
       "object-src 'none'",
       "base-uri 'self'",
       "form-action 'self'",
