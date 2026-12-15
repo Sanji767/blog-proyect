@@ -2,9 +2,13 @@
 
 // "¿Qué banco me acepta?" / "Which bank will accept me?" assistant.
 // Filters the published banks by the visitor's real situation using the
-// verified acceptance data in src/lib/bankAcceptance.ts. Anything the
-// official sources do not state stays "unknown" and the bank lands in the
+// verified acceptance data and pure evaluation logic in
+// src/lib/bankAcceptance.ts (single source of truth — this component
+// only maps reason keys to localised copy). Anything the official
+// sources do not state stays "unknown" and the bank lands in the
 // "possible, unconfirmed" group instead of being promised as a match.
+// The headline never shows a bare zero: with no confirmed match it
+// surfaces the possible count, and with neither it explains why.
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
@@ -30,28 +34,21 @@ import {
 import {
   ACCEPTANCE_CHECKED_AT,
   BANK_ACCEPTANCE,
-  type BankAcceptance,
+  evaluateAcceptance,
+  type AcceptanceAnswers,
+  type AcceptanceReason,
+  type Age,
+  type AccountType,
+  type Doc,
+  type IbanNeed,
+  type Residence,
+  type YesNo,
 } from "@/lib/bankAcceptance";
 import type { Locale } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { useUrlSync } from "@/components/tools/toolShared";
 
-type Residence = "es" | "eu" | "uk" | "world";
-type Doc = "dni" | "nie" | "passport";
-type YesNo = "yes" | "no";
-type Age = "adult" | "minor";
-type IbanNeed = "es" | "any";
-type AccountType = "personal" | "business";
-
-type Answers = {
-  residence: Residence;
-  doc: Doc;
-  mobile: YesNo;
-  address: YesNo;
-  age: Age;
-  iban: IbanNeed;
-  type: AccountType;
-};
+type Answers = AcceptanceAnswers;
 
 const DEFAULTS: Answers = {
   residence: "es",
@@ -63,17 +60,25 @@ const DEFAULTS: Answers = {
   type: "personal",
 };
 
-// Banks that only open business/freelancer accounts in our dataset.
-const BUSINESS_ONLY = new Set(["qonto", "sumup"]);
-
 type Verdict = {
   bank: Bank;
   status: "match" | "possible" | "out" | "nodata";
-  chips: string[];
-  unknowns: string[];
-  blockers: string[];
+  chips: AcceptanceReason[];
+  unknowns: AcceptanceReason[];
+  blockers: AcceptanceReason[];
   note?: string;
 };
+
+type ReasonCopy = Record<
+  string,
+  string | ((reason: AcceptanceReason) => string)
+>;
+
+function reasonText(copy: ReasonCopy, reason: AcceptanceReason): string {
+  const entry = copy[reason.key];
+  if (!entry) return reason.key;
+  return typeof entry === "function" ? entry(reason) : entry;
+}
 
 const COPY: Record<
   Locale,
@@ -89,7 +94,10 @@ const COPY: Record<
     };
     options: Record<string, Record<string, string>>;
     matchTitle: (n: number) => string;
-    matchEmpty: string;
+    possibleHeadline: (n: number) => string;
+    emptyTitle: string;
+    guidance: Record<string, string>;
+    hints: Record<string, string>;
     possibleTitle: (n: number) => string;
     possibleIntro: string;
     nodataTitle: (n: number) => string;
@@ -101,9 +109,9 @@ const COPY: Record<
     copied: string;
     reset: string;
     disclaimer: (date: string) => string;
-    chips: Record<string, string>;
-    unknowns: Record<string, string>;
-    blockers: Record<string, string>;
+    chips: ReasonCopy;
+    unknowns: ReasonCopy;
+    blockers: ReasonCopy;
     ibanLabel: string;
     businessOnly: string;
   }
@@ -138,8 +146,27 @@ const COPY: Record<
     },
     matchTitle: (n) =>
       n === 1 ? "1 banco encaja con tu situación" : `${n} bancos encajan con tu situación`,
-    matchEmpty:
-      "Ningún banco confirmado encaja con todo lo que has marcado. Revisa los posibles sin confirmar o cambia alguna respuesta.",
+    possibleHeadline: (n) =>
+      n === 1
+        ? "1 banco podría aceptarte, con algún requisito sin confirmar"
+        : `${n} bancos podrían aceptarte, con algún requisito sin confirmar`,
+    emptyTitle: "Ningún banco confirmado encaja con esa combinación",
+    guidance: {
+      minorBusiness:
+        "Las cuentas de autónomo o empresa exigen mayoría de edad, y las cuentas jóvenes son personales. Cambia el tipo de cuenta a personal para ver las opciones para 16-17 años con un tutor.",
+      minor:
+        "Con 16-17 años la vía real son las cuentas jóvenes con un padre, madre o tutor legal. Revisa los bancos sin datos verificados y la guía de cuentas para adolescentes enlazada abajo.",
+      passport:
+        "Con solo pasaporte y sin NIE, la vía confirmada en webs oficiales es la oficina de algunos bancos tradicionales. Los neobancos suelen exigir NIE o TIE para completar el alta en España.",
+      generic:
+        "Prueba a cambiar alguna respuesta: residencia, documento o necesidad de IBAN español son los filtros que más bancos descartan.",
+    },
+    hints: {
+      docNonEs:
+        "Si abres en tu país de residencia, usarás tu documento local; el DNI/NIE solo importa para una cuenta española.",
+      mobileNonEs:
+        "Solo importa si abres una cuenta española como no residente; los bancos que abren en tu país usan tu móvil local.",
+    },
     possibleTitle: (n) => `Posibles, con algún requisito sin confirmar (${n})`,
     possibleIntro:
       "Estos bancos podrían aceptarte, pero su web oficial no confirma alguno de tus requisitos. Compruébalo antes de empezar el alta.",
@@ -159,7 +186,16 @@ const COPY: Record<
       noSpanishMobile: "No exige móvil español",
       noProofAddress: "No exige acreditar domicilio",
       spanishIban: "IBAN español",
-      nonResident: "Abre a no residentes",
+      nonResident: "Abre a no residentes (cuenta española)",
+      localAccount: "Abre en tu país de residencia, con documento y móvil locales",
+      localAccountWorld:
+        "Abre en tu país si está entre los admitidos, con documento y móvil locales",
+      youthAccount: (r) =>
+        r.minAge !== undefined
+          ? `Cuenta joven: ${r.productName ?? ""} (desde los ${r.minAge} años)`.trim()
+          : `Cuenta joven: ${r.productName ?? ""}`.trim(),
+      guardian: "La abre un padre, madre o tutor legal",
+      guardianCustomer: "La abre un padre, madre o tutor legal que sea cliente",
     },
     unknowns: {
       residence: "Residencia sin confirmar",
@@ -167,15 +203,18 @@ const COPY: Record<
       mobile: "Móvil español sin confirmar",
       address: "Domicilio sin confirmar",
       age: "Edad mínima sin confirmar",
+      guardian: "Requisito de tutor sin confirmar",
     },
     blockers: {
-      residence: "No abre a residentes de tu país",
+      residence: "No abre esta cuenta a residentes de tu país",
       docDni: "No acepta DNI para este alta",
       docNie: "No acepta NIE para este alta",
       docPassport: "Exige DNI o NIE (pasaporte solo no basta)",
       mobile: "Exige móvil español",
       address: "Exige acreditar domicilio",
-      age: "Edad mínima superior",
+      age18: "Cuentas desde los 18 años, sin cuenta joven verificada",
+      youthResidence: "Su cuenta joven no cubre tu país de residencia",
+      minorBusiness: "Cuenta de empresa solo desde los 18 años",
       iban: "No emite IBAN español",
       type: "Solo cuentas de empresa",
     },
@@ -212,8 +251,27 @@ const COPY: Record<
     },
     matchTitle: (n) =>
       n === 1 ? "1 bank fits your situation" : `${n} banks fit your situation`,
-    matchEmpty:
-      "No confirmed bank fits everything you selected. Check the unconfirmed possibilities or change an answer.",
+    possibleHeadline: (n) =>
+      n === 1
+        ? "1 bank might accept you, with an unconfirmed requirement"
+        : `${n} banks might accept you, with an unconfirmed requirement`,
+    emptyTitle: "No confirmed bank fits that combination",
+    guidance: {
+      minorBusiness:
+        "Freelancer and business accounts require legal age, and youth accounts are personal. Switch the account type to personal to see the options for 16-17 year olds with a guardian.",
+      minor:
+        "At 16-17 the real route is a youth account opened by a parent or legal guardian. Check the banks without verified data and the teen accounts guide linked below.",
+      passport:
+        "With passport only and no NIE, the route confirmed on official sites is a branch of some traditional banks. Neobanks usually require a NIE or TIE to complete sign-up in Spain.",
+      generic:
+        "Try changing an answer: residence, document and needing a Spanish IBAN are the filters that rule out the most banks.",
+    },
+    hints: {
+      docNonEs:
+        "If you open in your country of residence you will use your local ID; DNI/NIE only matters for a Spanish account.",
+      mobileNonEs:
+        "Only matters if you open a Spanish account as a non-resident; banks that open in your country use your local mobile.",
+    },
     possibleTitle: (n) => `Possible, with an unconfirmed requirement (${n})`,
     possibleIntro:
       "These banks might accept you, but their official site does not confirm one of your requirements. Check before you start the application.",
@@ -233,7 +291,16 @@ const COPY: Record<
       noSpanishMobile: "No Spanish mobile needed",
       noProofAddress: "No proof of address needed",
       spanishIban: "Spanish IBAN",
-      nonResident: "Opens for non-residents",
+      nonResident: "Opens for non-residents (Spanish account)",
+      localAccount: "Opens in your country of residence, with local ID and mobile",
+      localAccountWorld:
+        "Opens in your country if it is supported, with local ID and mobile",
+      youthAccount: (r) =>
+        r.minAge !== undefined
+          ? `Youth account: ${r.productName ?? ""} (from age ${r.minAge})`.trim()
+          : `Youth account: ${r.productName ?? ""}`.trim(),
+      guardian: "Opened by a parent or legal guardian",
+      guardianCustomer: "Opened by a parent or legal guardian who is a customer",
     },
     unknowns: {
       residence: "Residence unconfirmed",
@@ -241,15 +308,18 @@ const COPY: Record<
       mobile: "Spanish mobile unconfirmed",
       address: "Proof of address unconfirmed",
       age: "Minimum age unconfirmed",
+      guardian: "Guardian requirement unconfirmed",
     },
     blockers: {
-      residence: "Does not open for residents of your country",
+      residence: "Does not open this account for residents of your country",
       docDni: "Does not accept DNI for this account",
       docNie: "Does not accept NIE for this account",
       docPassport: "Requires DNI or NIE (passport alone is not enough)",
       mobile: "Requires a Spanish mobile",
       address: "Requires proof of address",
-      age: "Higher minimum age",
+      age18: "Accounts from age 18, no verified youth account",
+      youthResidence: "Its youth account does not cover your country of residence",
+      minorBusiness: "Business account from age 18 only",
       iban: "Does not issue a Spanish IBAN",
       type: "Business accounts only",
     },
@@ -258,95 +328,15 @@ const COPY: Record<
   },
 };
 
-function evaluate(
-  bank: Bank,
-  acc: BankAcceptance | undefined,
-  a: Answers,
-  copy: (typeof COPY)[Locale],
-  locale: Locale,
-): Verdict {
-  const chips: string[] = [];
-  const unknowns: string[] = [];
-  const blockers: string[] = [];
-  const prefixes = getIbanPrefixes(bank);
-  const hasSpanishIban = prefixes.includes("ES");
-
-  if (a.type === "personal" && BUSINESS_ONLY.has(bank.slug)) {
-    blockers.push(copy.blockers.type);
-  }
-  if (a.iban === "es" && !hasSpanishIban) {
-    blockers.push(copy.blockers.iban);
-  }
-  if (hasSpanishIban) chips.push(copy.chips.spanishIban);
-
-  if (!acc) {
-    return {
-      bank,
-      status: blockers.length ? "out" : "nodata",
-      chips,
-      unknowns,
-      blockers,
-    };
-  }
-
-  const residence = acc.residence[a.residence];
-  if (residence === "no") blockers.push(copy.blockers.residence);
-  else if (residence === "unknown") unknowns.push(copy.unknowns.residence);
-  if (a.residence !== "es" && residence === "yes") {
-    chips.push(copy.chips.nonResident);
-  }
-
-  const docValue =
-    a.doc === "dni" ? acc.id.dni : a.doc === "nie" ? acc.id.nie : acc.id.passportOnly;
-  if (docValue === "no") {
-    blockers.push(
-      a.doc === "dni"
-        ? copy.blockers.docDni
-        : a.doc === "nie"
-          ? copy.blockers.docNie
-          : copy.blockers.docPassport,
-    );
-  } else if (docValue === "unknown") {
-    unknowns.push(copy.unknowns.doc);
-  } else if (a.doc === "passport") {
-    chips.push(copy.chips.passportOnly);
-  }
-
-  if (a.mobile === "no") {
-    if (acc.spanishMobileRequired === "yes") blockers.push(copy.blockers.mobile);
-    else if (acc.spanishMobileRequired === "unknown") unknowns.push(copy.unknowns.mobile);
-    else chips.push(copy.chips.noSpanishMobile);
-  }
-
-  if (a.address === "no" && a.residence === "es") {
-    if (acc.proofOfAddressRequired === "yes") blockers.push(copy.blockers.address);
-    else if (acc.proofOfAddressRequired === "unknown") unknowns.push(copy.unknowns.address);
-    else chips.push(copy.chips.noProofAddress);
-  }
-
-  if (a.age === "minor") {
-    if (acc.minAge === null) unknowns.push(copy.unknowns.age);
-    else if (acc.minAge > 17) blockers.push(copy.blockers.age);
-  }
-
-  const status = blockers.length ? "out" : unknowns.length ? "possible" : "match";
-  return {
-    bank,
-    status,
-    chips,
-    unknowns,
-    blockers,
-    note: locale === "en" ? acc.noteEn : acc.noteEs,
-  };
-}
-
 function QuestionGroup<T extends string>({
   label,
+  hint,
   value,
   options,
   onChange,
 }: {
   label: string;
+  hint?: string;
   value: T;
   options: { value: T; label: string }[];
   onChange: (value: T) => void;
@@ -356,6 +346,11 @@ function QuestionGroup<T extends string>({
       <legend className="text-sm font-bold tracking-tight text-foreground">
         {label}
       </legend>
+      {hint ? (
+        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+          {hint}
+        </p>
+      ) : null}
       <div className="mt-2.5 flex flex-wrap gap-2">
         {options.map((option) => {
           const active = option.value === value;
@@ -409,7 +404,7 @@ function BankCard({
         ) : null}
       </div>
 
-      {BUSINESS_ONLY.has(bank.slug) ? (
+      {BANK_ACCEPTANCE[bank.slug]?.businessOnly ? (
         <p className="mt-1 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
           {copy.businessOnly}
         </p>
@@ -419,11 +414,11 @@ function BankCard({
         <ul className="mt-3 space-y-1.5">
           {verdict.chips.map((chip) => (
             <li
-              key={chip}
+              key={chip.key}
               className="flex items-center gap-2 text-sm font-semibold text-primary-text dark:text-primary-light"
             >
               <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {chip}
+              {reasonText(copy.chips, chip)}
             </li>
           ))}
         </ul>
@@ -433,11 +428,11 @@ function BankCard({
         <ul className="mt-3 space-y-1.5">
           {verdict.unknowns.map((unknown) => (
             <li
-              key={unknown}
+              key={unknown.key}
               className="flex items-center gap-2 text-sm font-medium text-muted-foreground"
             >
               <HelpCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-              {unknown}
+              {reasonText(copy.unknowns, unknown)}
             </li>
           ))}
         </ul>
@@ -505,9 +500,23 @@ export default function BankAcceptanceAssistant() {
   });
 
   const verdicts = useMemo(() => {
-    const all = publishedBanks.map((bank) =>
-      evaluate(bank, BANK_ACCEPTANCE[bank.slug], answers, copy, locale),
-    );
+    const all: Verdict[] = publishedBanks.map((bank) => {
+      const acc = BANK_ACCEPTANCE[bank.slug];
+      const verdict = evaluateAcceptance(
+        bank.slug,
+        getIbanPrefixes(bank).includes("ES"),
+        answers,
+      );
+      const note =
+        verdict.noteKind === "youth"
+          ? locale === "en"
+            ? (acc?.youth?.noteEn ?? acc?.noteEn)
+            : (acc?.youth?.noteEs ?? acc?.noteEs)
+          : locale === "en"
+            ? acc?.noteEn
+            : acc?.noteEs;
+      return { bank, ...verdict, note };
+    });
     const byName = (x: Verdict, y: Verdict) => x.bank.name.localeCompare(y.bank.name);
     const spanishFirst = (x: Verdict, y: Verdict) => {
       const xs = getIbanPrefixes(x.bank).includes("ES") ? 0 : 1;
@@ -520,7 +529,7 @@ export default function BankAcceptanceAssistant() {
       nodata: all.filter((v) => v.status === "nodata").sort(byName),
       out: all.filter((v) => v.status === "out").sort(byName),
     };
-  }, [answers, copy, locale]);
+  }, [answers, locale]);
 
   const set = <K extends keyof Answers>(key: K, value: Answers[K]) =>
     setAnswers((prev) => ({ ...prev, [key]: value }));
@@ -541,12 +550,12 @@ export default function BankAcceptanceAssistant() {
   );
 
   const group = <T extends string>(
-    key: keyof Answers,
+    key: string,
     options: T[],
   ): { value: T; label: string }[] =>
     options.map((value) => ({
       value,
-      label: copy.options[key][value],
+      label: copy.options[key][value as string],
     }));
 
   return (
@@ -561,12 +570,16 @@ export default function BankAcceptanceAssistant() {
           />
           <QuestionGroup
             label={copy.questions.doc}
+            hint={answers.residence !== "es" ? copy.hints.docNonEs : undefined}
             value={answers.doc}
             options={group<Doc>("doc", ["dni", "nie", "passport"])}
             onChange={(value) => set("doc", value)}
           />
           <QuestionGroup
             label={copy.questions.mobile}
+            hint={
+              answers.residence !== "es" ? copy.hints.mobileNonEs : undefined
+            }
             value={answers.mobile}
             options={group<YesNo>("mobile", ["yes", "no"])}
             onChange={(value) => set("mobile", value)}
@@ -622,11 +635,31 @@ export default function BankAcceptanceAssistant() {
       <section aria-live="polite">
         <h2 className="flex items-center gap-2.5 text-2xl font-black tracking-tight text-foreground md:text-3xl">
           <ShieldCheck
-            className="h-7 w-7 text-primary-text dark:text-primary-light"
+            className="h-7 w-7 shrink-0 text-primary-text dark:text-primary-light"
             aria-hidden="true"
           />
-          {copy.matchTitle(verdicts.matches.length)}
+          {verdicts.matches.length
+            ? copy.matchTitle(verdicts.matches.length)
+            : verdicts.possible.length
+              ? copy.possibleHeadline(verdicts.possible.length)
+              : copy.emptyTitle}
         </h2>
+        {!verdicts.matches.length && verdicts.possible.length ? (
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+            {copy.possibleIntro}
+          </p>
+        ) : null}
+        {!verdicts.matches.length && !verdicts.possible.length ? (
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
+            {answers.age === "minor" && answers.type === "business"
+              ? copy.guidance.minorBusiness
+              : answers.age === "minor"
+                ? copy.guidance.minor
+                : answers.doc === "passport"
+                  ? copy.guidance.passport
+                  : copy.guidance.generic}
+          </p>
+        ) : null}
         {verdicts.matches.length ? (
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {verdicts.matches.map((verdict) => (
@@ -639,14 +672,23 @@ export default function BankAcceptanceAssistant() {
               />
             ))}
           </div>
-        ) : (
-          <p className="mt-4 max-w-3xl text-base leading-relaxed text-muted-foreground">
-            {copy.matchEmpty}
-          </p>
-        )}
+        ) : null}
+        {!verdicts.matches.length && verdicts.possible.length ? (
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {verdicts.possible.map((verdict) => (
+              <BankCard
+                key={verdict.bank.slug}
+                verdict={verdict}
+                locale={locale}
+                copy={copy}
+                tone="possible"
+              />
+            ))}
+          </div>
+        ) : null}
       </section>
 
-      {verdicts.possible.length ? (
+      {verdicts.matches.length && verdicts.possible.length ? (
         <section>
           <h2 className="text-xl font-black tracking-tight text-foreground md:text-2xl">
             {copy.possibleTitle(verdicts.possible.length)}
@@ -717,7 +759,9 @@ export default function BankAcceptanceAssistant() {
                   {verdict.bank.name}
                 </Link>
                 <span className="text-muted-foreground">
-                  {verdict.blockers.join(" · ")}
+                  {verdict.blockers
+                    .map((blocker) => reasonText(copy.blockers, blocker))
+                    .join(" · ")}
                 </span>
               </li>
             ))}

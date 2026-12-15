@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "¿Puedo abrir una cuenta bancaria en España sin NIE?",
-    a: "Depende del banco. Algunos neobancos aceptan abrir solo con pasaporte mientras tramitas el NIE; la mayoría de bancos tradicionales exigen DNI o NIE para el alta online, aunque algunos permiten abrir en oficina con pasaporte. Este asistente marca qué bancos confirman en su web oficial que aceptan pasaporte sin NIE y cuáles lo dejan sin confirmar.",
+    a: "Depende del banco, y la respuesta oficial es más estricta de lo que suele contarse: la mayoría de neobancos exige NIE o TIE para completar el alta en España, así que el pasaporte solo no basta. La vía confirmada en webs oficiales es la oficina de algunos bancos tradicionales o sus cuentas de no residente. Este asistente marca qué bancos confirman cada vía y cuáles lo dejan sin confirmar.",
   },
   {
     q: "¿Necesito un número de móvil español para abrir una cuenta?",
@@ -45,6 +45,14 @@ const FAQ = [
   {
     q: "¿Tengo derecho a una cuenta bancaria básica en la UE?",
     a: "La normativa europea de cuentas de pago reconoce el derecho de los residentes legales en la UE a una cuenta de pago básica, con servicios esenciales como ingresos, retiradas y pagos. El banco puede pedir la documentación de identidad que exija la normativa de prevención del blanqueo, así que el documento sigue siendo la pieza clave.",
+  },
+  {
+    q: "¿Puede abrir una cuenta un menor de 16 o 17 años?",
+    a: "Sí, con un padre, madre o tutor legal. La mayoría de bancos españoles tienen cuenta joven para menores y algunos neobancos también; el tutor suele tener que ser cliente del banco y aportar su documento, el del menor y el Libro de Familia o certificado de nacimiento. Filtra con la opción de 16-17 años y verás las cuentas jóvenes verificadas con sus condiciones.",
+  },
+  {
+    q: "Vivo en otro país de la UE, ¿qué bancos me aceptan?",
+    a: "Los bancos paneuropeos te abren una cuenta local en tu país de residencia, con tu documento y tu móvil locales: el NIE y el móvil español no intervienen. Otra vía es la cuenta española de no residente de algunos bancos tradicionales, donde sí pueden pedirte pasaporte, prueba de domicilio y en algunos casos móvil español. El asistente distingue ambas vías.",
   },
   {
     q: "¿Por qué algunos bancos aparecen como «sin confirmar»?",
@@ -196,6 +204,13 @@ export default function QueBancoMeAceptaPage() {
               </Link>{" "}
               y comprueba cualquier IBAN que te den con nuestro{" "}
               <Link href="/iban">validador de IBAN</Link>.
+            </li>
+            <li>
+              Si la cuenta es para un menor, compara las{" "}
+              <Link href="/blog/cuentas-bancarias-adolescentes-2026">
+                cuentas bancarias para adolescentes
+              </Link>{" "}
+              y ten en cuenta que la abre un padre, madre o tutor legal.
             </li>
           </ul>
         </section>

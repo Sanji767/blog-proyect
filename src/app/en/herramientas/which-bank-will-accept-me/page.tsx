@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const FAQ = [
   {
     q: "Can I open a bank account in Spain without a NIE?",
-    a: "It depends on the bank. Some neobanks let you open with just a passport while your NIE is being processed; most traditional banks require a DNI or NIE for online opening, though some allow passport-only opening in a branch. This assistant marks which banks confirm passport-without-NIE opening on their official site and which leave it unconfirmed.",
+    a: "It depends on the bank, and the official answer is stricter than often claimed: most neobanks require a NIE or TIE to complete sign-up in Spain, so a passport alone is not enough. The route confirmed on official sites is a branch of some traditional banks, or their non-resident accounts. This assistant marks which banks confirm each route and which leave it unconfirmed.",
   },
   {
     q: "Do I need a Spanish mobile number to open an account?",
@@ -45,6 +45,14 @@ const FAQ = [
   {
     q: "Do I have a right to a basic bank account in the EU?",
     a: "EU payment-account rules recognise the right of legal residents in the EU to a basic payment account with essential services such as deposits, withdrawals and payments. The bank can still ask for the identity documents required by anti-money-laundering rules, so your document remains the key piece.",
+  },
+  {
+    q: "Can a 16 or 17 year old open a bank account?",
+    a: "Yes, with a parent or legal guardian. Most Spanish banks have a youth account for minors and some neobanks do too; the guardian usually has to be a customer of the bank and provide their own ID, the minor's ID and the Libro de Familia or birth certificate. Filter with the 16-17 option to see the verified youth accounts with their conditions.",
+  },
+  {
+    q: "I live in another EU country — which banks will accept me?",
+    a: "Pan-European banks open a local account in your country of residence, with your local ID and local mobile: NIE and Spanish mobile do not come into it. The other route is a Spanish non-resident account at some traditional banks, where they may ask for a passport, proof of address and in some cases a Spanish mobile. The assistant distinguishes both routes.",
   },
   {
     q: "Why do some banks show as 'unconfirmed'?",
@@ -198,6 +206,13 @@ export default function WhichBankWillAcceptMePage() {
               </Link>{" "}
               and validate any IBAN you are given with our{" "}
               <Link href="/en/iban">IBAN validator</Link>.
+            </li>
+            <li>
+              If the account is for a minor, compare the{" "}
+              <Link href="/en/blog/best-bank-accounts-teens-kids-europe-2026">
+                bank accounts for teens and kids
+              </Link>{" "}
+              and remember a parent or legal guardian opens it.
             </li>
           </ul>
         </section>
