@@ -30,6 +30,14 @@ export const TOOLS: Tool[] = [
     featured: true,
   },
   {
+    href: "/herramientas/que-banco-me-acepta",
+    label: "¿Qué banco me acepta?",
+    meta: "Sin NIE, sin móvil español, sin empadronamiento",
+    desc: "Responde 7 preguntas sobre tu situación y descubre qué bancos te aceptan, con requisitos comprobados en sus webs oficiales.",
+    category: "Banca",
+    featured: true,
+  },
+  {
     href: "/herramientas/tae",
     label: "Calculadora TAE",
     meta: "Desde TIN + capitalización",

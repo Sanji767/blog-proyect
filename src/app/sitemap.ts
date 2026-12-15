@@ -63,6 +63,27 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   }
 
+  // Pages whose slug differs per language (cannot go through staticPaths,
+  // which mirrors the same slug under /en).
+  const localizedSlugPaths: { es: string; en: string }[] = [
+    {
+      es: "/herramientas/que-banco-me-acepta",
+      en: "/en/herramientas/which-bank-will-accept-me",
+    },
+  ];
+
+  for (const pair of localizedSlugPaths) {
+    const alternates = {
+      languages: {
+        es: toUrl(pair.es),
+        en: toUrl(pair.en),
+      },
+    } satisfies NonNullable<MetadataRoute.Sitemap[number]["alternates"]>;
+
+    urls.push({ url: toUrl(pair.es), lastModified: now, alternates });
+    urls.push({ url: toUrl(pair.en), lastModified: now, alternates });
+  }
+
   const postsEs = await getAllPostPreviews("es");
   const postsEn = await getAllPostPreviews("en");
   const postSlugsEs = new Set(postsEs.map((p) => p.slug));

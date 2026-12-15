@@ -56,6 +56,14 @@ const tools: Tool[] = [
     featured: true,
   },
   {
+    href: "/herramientas/which-bank-will-accept-me",
+    label: "Which bank will accept me?",
+    meta: "No NIE, no Spanish mobile, no proof of address",
+    desc: "Answer 7 questions about your situation and see which banks will accept you, with requirements checked on their official sites.",
+    category: "Banking",
+    featured: true,
+  },
+  {
     href: "/herramientas/tae",
     label: "APR/APY calculator",
     meta: "From nominal rate + compounding",
