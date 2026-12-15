@@ -5,8 +5,6 @@ import { BarChart3, Copy, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { cn } from "@/lib/utils";
 import {
@@ -14,6 +12,10 @@ import {
   ToolChart,
   bestTrackedRate,
   useUrlSync,
+  SliderField,
+  StickyResultBar,
+  VerdictNote,
+  ToolExport,
 } from "@/components/tools/toolShared";
 
 type ContributionTiming = "start" | "end";
@@ -344,70 +346,15 @@ export default function CompoundInterestCalculator() {
 
           <div className="rounded-2xl border border-secondary-foreground/12 bg-secondary-foreground/5 p-6">
             <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="principal" className="text-xs text-secondary-foreground/70">
-                  {copy.principalLabel}
-                </Label>
-                <Input
-                  id="principal"
-                  inputMode="decimal"
-                  value={principal}
-                  onChange={(e) => setPrincipal(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="principal" label={copy.principalLabel} value={principal} onChange={setPrincipal} min={0} max={100000} step={500} presets={[{ label: "0 €", value: "0" }, { label: "1.000 €", value: "1000" }, { label: "5.000 €", value: "5000" }, { label: "10.000 €", value: "10000" }, { label: "25.000 €", value: "25000" }]} />
 
-              <div className="space-y-2">
-                <Label htmlFor="monthly" className="text-xs text-secondary-foreground/70">
-                  {copy.monthlyLabel}
-                </Label>
-                <Input
-                  id="monthly"
-                  inputMode="decimal"
-                  value={monthlyContribution}
-                  onChange={(e) => setMonthlyContribution(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="monthly" label={copy.monthlyLabel} value={monthlyContribution} onChange={setMonthlyContribution} min={0} max={2000} step={25} presets={[{ label: "50 €", value: "50" }, { label: "100 €", value: "100" }, { label: "200 €", value: "200" }, { label: "500 €", value: "500" }]} />
 
-              <div className="space-y-2">
-                <Label htmlFor="return" className="text-xs text-secondary-foreground/70">
-                  {copy.returnLabel}
-                </Label>
-                <Input
-                  id="return"
-                  inputMode="decimal"
-                  value={annualReturn}
-                  onChange={(e) => setAnnualReturn(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="return" label={copy.returnLabel} value={annualReturn} onChange={setAnnualReturn} min={0} max={12} step={0.1} presets={[{ label: "2.8 %", value: "2.8" }, { label: "4 %", value: "4" }, { label: "7 %", value: "7" }, { label: "10 %", value: "10" }]} />
 
-              <div className="space-y-2">
-                <Label htmlFor="years" className="text-xs text-secondary-foreground/70">
-                  {copy.yearsLabel}
-                </Label>
-                <Input
-                  id="years"
-                  inputMode="numeric"
-                  value={years}
-                  onChange={(e) => setYears(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="years" label={copy.yearsLabel} value={years} onChange={setYears} min={1} max={40} step={1} presets={[{ label: "10", value: "10" }, { label: "20", value: "20" }, { label: "30", value: "30" }, { label: "40", value: "40" }]} />
 
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="inflation" className="text-xs text-secondary-foreground/70">
-                  {copy.inflationLabel}
-                </Label>
-                <Input
-                  id="inflation"
-                  inputMode="decimal"
-                  value={inflation}
-                  onChange={(e) => setInflation(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="inflation" label={copy.inflationLabel} value={inflation} onChange={setInflation} min={0} max={8} step={0.1} presets={[{ label: "2 %", value: "2" }, { label: "2.5 %", value: "2.5" }, { label: "3 %", value: "3" }, { label: "4 %", value: "4" }]} className="sm:col-span-2" />
 
               <div className="sm:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary-foreground/70">
@@ -554,6 +501,32 @@ export default function CompoundInterestCalculator() {
           </table>
         </div>
       </Card>
+
+      <VerdictNote>
+        {locale === "en"
+          ? `Contributing ${formatCurrency(computed.monthlyValue)} a month for ${computed.yearsValue} years at ${formatPercent(computed.annualReturnValue)} grows to ${formatCurrency(computed.finalBalance)}: you put in ${formatCurrency(computed.totalContributed)} and compound interest adds ${formatCurrency(computed.totalInterest)}.`
+          : `Aportando ${formatCurrency(computed.monthlyValue)} al mes durante ${computed.yearsValue} años al ${formatPercent(computed.annualReturnValue)} llegas a ${formatCurrency(computed.finalBalance)}: pones ${formatCurrency(computed.totalContributed)} y el interés compuesto añade ${formatCurrency(computed.totalInterest)}.`}
+      </VerdictNote>
+
+      <ToolExport
+        locale={locale}
+        csvFilename="finanzaseu-interes-compuesto.csv"
+        csvRows={[
+          [copy.year, copy.contributed, copy.balance, copy.interest],
+          ...computed.schedule.map((p) => [p.year, p.contributed.toFixed(2), p.balance.toFixed(2), (p.balance - p.contributed).toFixed(2)]),
+        ]}
+        copyText={
+          locale === "en"
+            ? `Compound interest: ${formatCurrency(computed.principalValue)} + ${formatCurrency(computed.monthlyValue)}/month for ${computed.yearsValue} years at ${formatPercent(computed.annualReturnValue)} = ${formatCurrency(computed.finalBalance)}. Calculated at finanzaseu.com`
+            : `Interés compuesto: ${formatCurrency(computed.principalValue)} + ${formatCurrency(computed.monthlyValue)}/mes durante ${computed.yearsValue} años al ${formatPercent(computed.annualReturnValue)} = ${formatCurrency(computed.finalBalance)}. Calculado en finanzaseu.com`
+        }
+      />
+
+      <StickyResultBar
+        label={copy.nominalResult}
+        value={formatCurrency(computed.finalBalance)}
+        detail={`${copy.contributed}: ${formatCurrency(computed.totalContributed)}`}
+      />
     </div>
   );
 }

@@ -5,10 +5,17 @@ import { Calculator, Copy, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { ToolChart, useUrlSync } from "@/components/tools/toolShared";
+import {
+  ToolChart,
+  useUrlSync,
+  ScenarioTable,
+  ScheduleToggle,
+  SliderField,
+  StickyResultBar,
+  VerdictNote,
+  ToolExport,
+} from "@/components/tools/toolShared";
 
 type RateType = "variable" | "fixed";
 
@@ -336,89 +343,20 @@ export default function MortgageCalculator() {
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="principal" className="text-xs text-secondary-foreground/70">
-                  {copy.principal}
-                </Label>
-                <Input
-                  id="principal"
-                  inputMode="decimal"
-                  value={principal}
-                  onChange={(e) => setPrincipal(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="principal" label={copy.principal} value={principal} onChange={setPrincipal} min={10000} max={600000} step={5000} presets={[{ label: "100.000 €", value: "100000" }, { label: "150.000 €", value: "150000" }, { label: "200.000 €", value: "200000" }, { label: "300.000 €", value: "300000" }]} />
 
-              <div className="space-y-2">
-                <Label htmlFor="years" className="text-xs text-secondary-foreground/70">
-                  {copy.years}
-                </Label>
-                <Input
-                  id="years"
-                  inputMode="decimal"
-                  value={years}
-                  onChange={(e) => setYears(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="years" label={copy.years} value={years} onChange={setYears} min={5} max={40} step={1} presets={[{ label: "15", value: "15" }, { label: "20", value: "20" }, { label: "25", value: "25" }, { label: "30", value: "30" }]} />
 
               {rateType === "variable" ? (
                 <>
-                  <div className="space-y-2">
-                    <Label htmlFor="euribor" className="text-xs text-secondary-foreground/70">
-                      {copy.euribor}
-                    </Label>
-                    <Input
-                      id="euribor"
-                      inputMode="decimal"
-                      value={euribor}
-                      onChange={(e) => setEuribor(e.target.value)}
-                      className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                    />
-                  </div>
+                  <SliderField id="euribor" label={copy.euribor} value={euribor} onChange={setEuribor} min={-1} max={8} step={0.01} presets={[{ label: "2 %", value: "2" }, { label: "3.31 %", value: "3.31" }, { label: "4 %", value: "4" }]} />
 
-                  <div className="space-y-2">
-                    <Label htmlFor="differential" className="text-xs text-secondary-foreground/70">
-                      {copy.differential}
-                    </Label>
-                    <Input
-                      id="differential"
-                      inputMode="decimal"
-                      value={differential}
-                      onChange={(e) => setDifferential(e.target.value)}
-                      className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                    />
-                  </div>
+                  <SliderField id="differential" label={copy.differential} value={differential} onChange={setDifferential} min={0} max={3} step={0.05} presets={[{ label: "0.5 %", value: "0.5" }, { label: "0.8 %", value: "0.8" }, { label: "1 %", value: "1" }, { label: "1.5 %", value: "1.5" }]} />
 
-                  <div className="space-y-2 sm:col-span-2">
-                    <Label htmlFor="newEuribor" className="text-xs text-secondary-foreground/70">
-                      {copy.newEuribor}
-                    </Label>
-                    <Input
-                      id="newEuribor"
-                      inputMode="decimal"
-                      value={newEuribor}
-                      onChange={(e) => setNewEuribor(e.target.value)}
-                      className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                    />
-                    <p className="text-xs leading-relaxed text-secondary-foreground/60">
-                      {copy.newEuriborHint}
-                    </p>
-                  </div>
+                  <SliderField id="newEuribor" label={copy.newEuribor} value={newEuribor} onChange={setNewEuribor} min={-1} max={8} step={0.01} presets={[{ label: "2 %", value: "2" }, { label: "3.31 %", value: "3.31" }, { label: "4 %", value: "4" }, { label: "5 %", value: "5" }]} hint={copy.newEuriborHint} className="sm:col-span-2" />
                 </>
               ) : (
-                <div className="space-y-2 sm:col-span-2">
-                  <Label htmlFor="fixedRate" className="text-xs text-secondary-foreground/70">
-                    {copy.fixedRate}
-                  </Label>
-                  <Input
-                    id="fixedRate"
-                    inputMode="decimal"
-                    value={fixedRate}
-                    onChange={(e) => setFixedRate(e.target.value)}
-                    className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                  />
-                </div>
+                <SliderField id="fixedRate" label={copy.fixedRate} value={fixedRate} onChange={setFixedRate} min={0} max={8} step={0.05} presets={[{ label: "2.5 %", value: "2.5" }, { label: "3 %", value: "3" }, { label: "3.5 %", value: "3.5" }, { label: "4 %", value: "4" }]} className="sm:col-span-2" />
               )}
             </div>
           </div>
@@ -494,6 +432,19 @@ export default function MortgageCalculator() {
           {locale === "en" ? "How the loan amortises" : "Cómo se amortiza el préstamo"}
         </p>
         <div className="mt-4">
+          <ScheduleToggle
+            locale={locale}
+            headers={[
+              locale === "en" ? "Year" : "Año",
+              locale === "en" ? "Remaining balance" : "Capital pendiente",
+              locale === "en" ? "Interest paid" : "Intereses pagados",
+            ]}
+            rows={computed.schedule.map((p) => [
+              String(p.year),
+              formatCurrency(p.remaining),
+              formatCurrency(p.interestPaid),
+            ])}
+          >
           <ToolChart
             ariaLabel={
               locale === "en"
@@ -523,6 +474,7 @@ export default function MortgageCalculator() {
               },
             ]}
           />
+          </ScheduleToggle>
         </div>
         <p className="mt-2 text-xs text-muted-foreground">
           {locale === "en"
@@ -537,6 +489,55 @@ export default function MortgageCalculator() {
         </p>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{copy.note}</p>
       </Card>
+
+      <VerdictNote>
+        {locale === "en"
+          ? `You would pay ${formatCurrency(computed.payment)} a month for ${computed.yearsValue} years at ${formatPercent(computed.annualRate)}: ${formatCurrency(computed.totalInterest)} of interest on top of the ${formatCurrency(computed.principalValue)} borrowed.`
+          : `Pagarías ${formatCurrency(computed.payment)} al mes durante ${computed.yearsValue} años al ${formatPercent(computed.annualRate)}: ${formatCurrency(computed.totalInterest)} de intereses sobre los ${formatCurrency(computed.principalValue)} prestados.`}
+      </VerdictNote>
+
+      <ScenarioTable
+        title={locale === "en" ? "Scenario A/B: rate one point lower or higher" : "Escenario A/B: tipo un punto menor o mayor"}
+        colA={`${formatPercent(Math.max(0, computed.annualRate - 1))}`}
+        colB={`${formatPercent(computed.annualRate + 1)}`}
+        rows={[
+          {
+            label: copy.monthlyPayment,
+            a: formatCurrency(monthlyPayment(computed.principalValue, Math.max(0, computed.annualRate - 1), computed.months)),
+            b: formatCurrency(monthlyPayment(computed.principalValue, computed.annualRate + 1, computed.months)),
+          },
+          {
+            label: copy.totalInterest,
+            a: formatCurrency(Math.max(0, monthlyPayment(computed.principalValue, Math.max(0, computed.annualRate - 1), computed.months) * computed.months - computed.principalValue)),
+            b: formatCurrency(Math.max(0, monthlyPayment(computed.principalValue, computed.annualRate + 1, computed.months) * computed.months - computed.principalValue)),
+          },
+        ]}
+        verdict={
+          locale === "en"
+            ? `One point of rate moves your payment by about ${formatCurrency(Math.abs(monthlyPayment(computed.principalValue, computed.annualRate + 1, computed.months) - computed.payment))} a month. That is the number to watch at each reset.`
+            : `Un punto de tipo mueve tu cuota unos ${formatCurrency(Math.abs(monthlyPayment(computed.principalValue, computed.annualRate + 1, computed.months) - computed.payment))} al mes. Es la cifra a vigilar en cada revisión.`
+        }
+      />
+
+      <ToolExport
+        locale={locale}
+        csvFilename="finanzaseu-hipoteca.csv"
+        csvRows={[
+          [locale === "en" ? "Year" : "Año", locale === "en" ? "Remaining balance" : "Capital pendiente", locale === "en" ? "Interest paid" : "Intereses pagados"],
+          ...computed.schedule.map((p) => [p.year, p.remaining.toFixed(2), p.interestPaid.toFixed(2)]),
+        ]}
+        copyText={
+          locale === "en"
+            ? `Mortgage: ${formatCurrency(computed.principalValue)} over ${computed.yearsValue} years at ${formatPercent(computed.annualRate)} = ${formatCurrency(computed.payment)}/month, ${formatCurrency(computed.totalInterest)} total interest. Calculated at finanzaseu.com`
+            : `Hipoteca: ${formatCurrency(computed.principalValue)} a ${computed.yearsValue} años al ${formatPercent(computed.annualRate)} = ${formatCurrency(computed.payment)}/mes, ${formatCurrency(computed.totalInterest)} de intereses totales. Calculado en finanzaseu.com`
+        }
+      />
+
+      <StickyResultBar
+        label={copy.monthlyPayment}
+        value={formatCurrency(computed.payment)}
+        detail={`${copy.currentRate}: ${formatPercent(computed.annualRate)}`}
+      />
     </div>
   );
 }

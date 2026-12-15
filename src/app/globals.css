@@ -479,3 +479,15 @@ details > summary::-webkit-details-marker {
 .prose blockquote p::after {
   content: none;
 }
+
+/* Print/PDF export for calculator tools (P3): keep the result, drop chrome. */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff !important;
+  }
+}

@@ -5,10 +5,15 @@ import { Copy, Flame, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { ToolChart, useUrlSync } from "@/components/tools/toolShared";
+import {
+  ToolChart,
+  useUrlSync,
+  SliderField,
+  StickyResultBar,
+  VerdictNote,
+  ToolExport,
+} from "@/components/tools/toolShared";
 
 function clampNumber(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min;
@@ -197,31 +202,9 @@ export default function FourPercentRuleCalculator() {
 
           <div className="rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/5 p-6 backdrop-blur">
             <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="monthly" className="text-xs text-secondary-foreground/70">
-                  {copy.monthly}
-                </Label>
-                <Input
-                  id="monthly"
-                  inputMode="decimal"
-                  value={monthly}
-                  onChange={(e) => setMonthly(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="monthly" label={copy.monthly} value={monthly} onChange={setMonthly} min={500} max={6000} step={50} presets={[{ label: "1.000 €", value: "1000" }, { label: "1.500 €", value: "1500" }, { label: "2.000 €", value: "2000" }, { label: "3.000 €", value: "3000" }]} className="sm:col-span-2" />
 
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="swr" className="text-xs text-secondary-foreground/70">
-                  {copy.swr}
-                </Label>
-                <Input
-                  id="swr"
-                  inputMode="decimal"
-                  value={swr}
-                  onChange={(e) => setSwr(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="swr" label={copy.swr} value={swr} onChange={setSwr} min={2} max={7} step={0.1} presets={[{ label: "3 %", value: "3" }, { label: "3.5 %", value: "3.5" }, { label: "4 %", value: "4" }, { label: "5 %", value: "5" }]} className="sm:col-span-2" />
             </div>
           </div>
         </div>
@@ -310,6 +293,37 @@ export default function FourPercentRuleCalculator() {
             : "Retirando la misma cantidad cada año: un punto de rentabilidad por encima o por debajo de tu tasa de retirada lo cambia todo en 30 años. Ilustrativo, no es una previsión."}
         </p>
       </Card>
+
+      <VerdictNote>
+        {locale === "en"
+          ? `Spending ${formatCurrency(computed.monthlyValue)} a month (${formatCurrency(computed.annual)} a year) at a ${formatPercent(computed.swrValue)} withdrawal rate needs a portfolio of about ${formatCurrency(computed.requiredCapital)}. It is a rule of thumb, not a guarantee.`
+          : `Gastar ${formatCurrency(computed.monthlyValue)} al mes (${formatCurrency(computed.annual)} al año) con una tasa de retirada del ${formatPercent(computed.swrValue)} necesita una cartera de unos ${formatCurrency(computed.requiredCapital)}. Es una regla orientativa, no una garantía.`}
+      </VerdictNote>
+
+      <ToolExport
+        locale={locale}
+        csvFilename="finanzaseu-regla-4.csv"
+        csvRows={[
+          [locale === "en" ? "Year" : "Año", `${locale === "en" ? "Return" : "Rentabilidad"} ${formatPercent(Math.max(0, computed.swrValue - 1))}`, `${locale === "en" ? "Return" : "Rentabilidad"} ${formatPercent(computed.swrValue)}`, `${locale === "en" ? "Return" : "Rentabilidad"} ${formatPercent(computed.swrValue + 1)}`],
+          ...portfolioPath(computed.swrValue).map((v, i) => [
+            i,
+            portfolioPath(Math.max(0, computed.swrValue - 1))[i].toFixed(2),
+            v.toFixed(2),
+            portfolioPath(computed.swrValue + 1)[i].toFixed(2),
+          ]),
+        ]}
+        copyText={
+          locale === "en"
+            ? `4% rule: spending ${formatCurrency(computed.monthlyValue)}/month at a ${formatPercent(computed.swrValue)} withdrawal rate needs about ${formatCurrency(computed.requiredCapital)}. Calculated at finanzaseu.com`
+            : `Regla del 4 %: gastar ${formatCurrency(computed.monthlyValue)}/mes con una tasa de retirada del ${formatPercent(computed.swrValue)} necesita unos ${formatCurrency(computed.requiredCapital)}. Calculado en finanzaseu.com`
+        }
+      />
+
+      <StickyResultBar
+        label={copy.estimatedCapital}
+        value={Number.isFinite(computed.requiredCapital) ? formatCurrency(computed.requiredCapital) : "—"}
+        detail={`${formatCurrency(computed.monthlyValue)} ${copy.perMonth}`}
+      />
     </div>
   );
 }

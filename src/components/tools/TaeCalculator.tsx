@@ -5,14 +5,16 @@ import { Calculator, Copy, RotateCcw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import {
   BestRateNote,
   ToolBars,
   bestTrackedRate,
   useUrlSync,
+  SliderField,
+  StickyResultBar,
+  VerdictNote,
+  ToolExport,
 } from "@/components/tools/toolShared";
 
 type Compounding = "monthly" | "quarterly" | "yearly";
@@ -240,18 +242,7 @@ export default function TaeCalculator() {
 
           <div className="rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/5 p-6 backdrop-blur">
             <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="tin" className="text-xs text-secondary-foreground/70">
-                  TIN (%)
-                </Label>
-                <Input
-                  id="tin"
-                  inputMode="decimal"
-                  value={tin}
-                  onChange={(e) => setTin(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="tin" label="TIN (%)" value={tin} onChange={setTin} min={0} max={10} step={0.05} presets={[{ label: "1 %", value: "1" }, { label: "2.5 %", value: "2.5" }, { label: "3.5 %", value: "3.5" }, { label: "5 %", value: "5" }]} className="sm:col-span-2" />
 
               <div className="space-y-2 sm:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary-foreground/70">
@@ -282,31 +273,9 @@ export default function TaeCalculator() {
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="amount" className="text-xs text-secondary-foreground/70">
-                  {copy.principal}
-                </Label>
-                <Input
-                  id="amount"
-                  inputMode="decimal"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="amount" label={copy.principal} value={amount} onChange={setAmount} min={100} max={100000} step={100} presets={[{ label: "1.000 €", value: "1000" }, { label: "10.000 €", value: "10000" }, { label: "25.000 €", value: "25000" }, { label: "50.000 €", value: "50000" }]} />
 
-              <div className="space-y-2">
-                <Label htmlFor="annualFee" className="text-xs text-secondary-foreground/70">
-                  {copy.annualFee}
-                </Label>
-                <Input
-                  id="annualFee"
-                  inputMode="decimal"
-                  value={annualFee}
-                  onChange={(e) => setAnnualFee(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="annualFee" label={copy.annualFee} value={annualFee} onChange={setAnnualFee} min={0} max={500} step={5} presets={[{ label: "0 €", value: "0" }, { label: "25 €", value: "25" }, { label: "50 €", value: "50" }, { label: "100 €", value: "100" }]} />
             </div>
           </div>
         </div>
@@ -387,6 +356,36 @@ export default function TaeCalculator() {
           {copy.note}
         </p>
       </Card>
+
+      <VerdictNote>
+        {locale === "en"
+          ? `A TIN of ${formatPercent(computed.tinValue)} with this compounding is an AER of ${formatPercent(computed.tae)}: on ${formatCurrency(computed.amountValue)} that is ${formatCurrency(computed.netInterest)} net interest in a year after fees.`
+          : `Un TIN del ${formatPercent(computed.tinValue)} con esta capitalización es una TAE del ${formatPercent(computed.tae)}: sobre ${formatCurrency(computed.amountValue)} son ${formatCurrency(computed.netInterest)} de intereses netos en un año, tras comisiones.`}
+      </VerdictNote>
+
+      <ToolExport
+        locale={locale}
+        csvFilename="finanzaseu-tae.csv"
+        csvRows={[
+          [locale === "en" ? "Metric" : "Métrica", locale === "en" ? "Value" : "Valor"],
+          ["TIN", computed.tinValue.toFixed(4)],
+          ["TAE/AER", computed.tae.toFixed(4)],
+          [locale === "en" ? "Amount" : "Importe", computed.amountValue.toFixed(2)],
+          [locale === "en" ? "Gross interest" : "Intereses brutos", computed.grossInterest.toFixed(2)],
+          [locale === "en" ? "Net interest" : "Intereses netos", computed.netInterest.toFixed(2)],
+        ]}
+        copyText={
+          locale === "en"
+            ? `TIN ${formatPercent(computed.tinValue)} = AER ${formatPercent(computed.tae)}; on ${formatCurrency(computed.amountValue)} that is ${formatCurrency(computed.netInterest)} net in a year. Calculated at finanzaseu.com`
+            : `TIN ${formatPercent(computed.tinValue)} = TAE ${formatPercent(computed.tae)}; sobre ${formatCurrency(computed.amountValue)} son ${formatCurrency(computed.netInterest)} netos en un año. Calculado en finanzaseu.com`
+        }
+      />
+
+      <StickyResultBar
+        label="TAE"
+        value={formatPercent(computed.tae)}
+        detail={`${locale === "en" ? "Net interest" : "Intereses netos"}: ${formatCurrency(computed.netInterest)}`}
+      />
     </div>
   );
 }

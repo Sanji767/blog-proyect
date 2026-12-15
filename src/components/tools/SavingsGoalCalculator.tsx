@@ -5,8 +5,6 @@ import { Copy, RotateCcw, Target } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { cn } from "@/lib/utils";
 import {
@@ -14,6 +12,10 @@ import {
   ToolChart,
   bestTrackedRate,
   useUrlSync,
+  SliderField,
+  StickyResultBar,
+  VerdictNote,
+  ToolExport,
 } from "@/components/tools/toolShared";
 
 type ContributionTiming = "start" | "end";
@@ -324,60 +326,13 @@ export default function SavingsGoalCalculator() {
 
           <div className="rounded-2xl border border-secondary-foreground/10 bg-secondary-foreground/5 p-6 backdrop-blur">
             <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="target" className="text-xs text-secondary-foreground/70">
-                  {copy.target}
-                </Label>
-                <Input
-                  id="target"
-                  inputMode="decimal"
-                  value={target}
-                  onChange={(e) => setTarget(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="target" label={copy.target} value={target} onChange={setTarget} min={1000} max={500000} step={1000} presets={[{ label: "10.000 €", value: "10000" }, { label: "25.000 €", value: "25000" }, { label: "50.000 €", value: "50000" }, { label: "100.000 €", value: "100000" }]} className="sm:col-span-2" />
 
-              <div className="space-y-2">
-                <Label htmlFor="principal" className="text-xs text-secondary-foreground/70">
-                  {copy.principal}
-                </Label>
-                <Input
-                  id="principal"
-                  inputMode="decimal"
-                  value={principal}
-                  onChange={(e) => setPrincipal(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="principal" label={copy.principal} value={principal} onChange={setPrincipal} min={0} max={100000} step={500} presets={[{ label: "0 €", value: "0" }, { label: "1.000 €", value: "1000" }, { label: "5.000 €", value: "5000" }, { label: "10.000 €", value: "10000" }]} />
 
-              <div className="space-y-2">
-                <Label htmlFor="years" className="text-xs text-secondary-foreground/70">
-                  {copy.years}
-                </Label>
-                <Input
-                  id="years"
-                  inputMode="numeric"
-                  value={years}
-                  onChange={(e) => setYears(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="years" label={copy.years} value={years} onChange={setYears} min={1} max={40} step={1} presets={[{ label: "5", value: "5" }, { label: "10", value: "10" }, { label: "20", value: "20" }, { label: "30", value: "30" }]} />
 
-              <div className="space-y-2 sm:col-span-2">
-                <Label
-                  htmlFor="annualReturn"
-                  className="text-xs text-secondary-foreground/70"
-                >
-                  {copy.annualReturn}
-                </Label>
-                <Input
-                  id="annualReturn"
-                  inputMode="decimal"
-                  value={annualReturn}
-                  onChange={(e) => setAnnualReturn(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="annualReturn" label={copy.annualReturn} value={annualReturn} onChange={setAnnualReturn} min={0} max={12} step={0.1} presets={[{ label: "2.8 %", value: "2.8" }, { label: "4 %", value: "4" }, { label: "6 %", value: "6" }, { label: "8 %", value: "8" }]} className="sm:col-span-2" />
 
               <div className="sm:col-span-2">
                 <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary-foreground/70">
@@ -551,6 +506,32 @@ export default function SavingsGoalCalculator() {
           </table>
         </div>
       </Card>
+
+      <VerdictNote>
+        {locale === "en"
+          ? `To reach ${formatCurrency(computed.targetValue)} in ${computed.yearsValue} years at ${formatPercent(computed.annualReturnValue)}, save ${formatCurrency(computed.monthlyNeeded)} a month. Interest would add ${formatCurrency(computed.totalInterest)} of the goal.`
+          : `Para llegar a ${formatCurrency(computed.targetValue)} en ${computed.yearsValue} años al ${formatPercent(computed.annualReturnValue)}, ahorra ${formatCurrency(computed.monthlyNeeded)} al mes. Los intereses aportarían ${formatCurrency(computed.totalInterest)} del objetivo.`}
+      </VerdictNote>
+
+      <ToolExport
+        locale={locale}
+        csvFilename="finanzaseu-objetivo-ahorro.csv"
+        csvRows={[
+          [locale === "en" ? "Year" : "Año", locale === "en" ? "Contributed" : "Aportado", locale === "en" ? "Balance" : "Balance"],
+          ...computed.schedule.map((p) => [p.year, p.contributed.toFixed(2), p.balance.toFixed(2)]),
+        ]}
+        copyText={
+          locale === "en"
+            ? `Savings goal: ${formatCurrency(computed.targetValue)} in ${computed.yearsValue} years at ${formatPercent(computed.annualReturnValue)} needs ${formatCurrency(computed.monthlyNeeded)}/month. Calculated at finanzaseu.com`
+            : `Objetivo de ahorro: ${formatCurrency(computed.targetValue)} en ${computed.yearsValue} años al ${formatPercent(computed.annualReturnValue)} necesita ${formatCurrency(computed.monthlyNeeded)}/mes. Calculado en finanzaseu.com`
+        }
+      />
+
+      <StickyResultBar
+        label={copy.monthlyNeeded}
+        value={formatCurrency(computed.monthlyNeeded)}
+        detail={`${locale === "en" ? "Goal" : "Objetivo"}: ${formatCurrency(computed.targetValue)}`}
+      />
     </div>
   );
 }

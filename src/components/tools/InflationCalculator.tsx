@@ -5,10 +5,15 @@ import { Copy, TrendingDown, TrendingUp } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
-import { ToolChart, useUrlSync } from "@/components/tools/toolShared";
+import {
+  ToolChart,
+  useUrlSync,
+  SliderField,
+  StickyResultBar,
+  VerdictNote,
+  ToolExport,
+} from "@/components/tools/toolShared";
 
 function clampNumber(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min;
@@ -213,44 +218,11 @@ export default function InflationCalculator() {
 
           <div className="rounded-2xl border border-secondary-foreground/12 bg-secondary-foreground/5 p-6">
             <div className="grid gap-5 sm:grid-cols-2">
-              <div className="space-y-2">
-                <Label htmlFor="amount" className="text-xs text-secondary-foreground/70">
-                  {copy.amount}
-                </Label>
-                <Input
-                  id="amount"
-                  inputMode="decimal"
-                  value={amount}
-                  onChange={(e) => setAmount(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="amount" label={copy.amount} value={amount} onChange={setAmount} min={100} max={100000} step={100} presets={[{ label: "1.000 €", value: "1000" }, { label: "5.000 €", value: "5000" }, { label: "10.000 €", value: "10000" }, { label: "50.000 €", value: "50000" }]} />
 
-              <div className="space-y-2">
-                <Label htmlFor="years" className="text-xs text-secondary-foreground/70">
-                  {copy.years}
-                </Label>
-                <Input
-                  id="years"
-                  inputMode="numeric"
-                  value={years}
-                  onChange={(e) => setYears(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="years" label={copy.years} value={years} onChange={setYears} min={1} max={40} step={1} presets={[{ label: "5", value: "5" }, { label: "10", value: "10" }, { label: "20", value: "20" }, { label: "30", value: "30" }]} />
 
-              <div className="space-y-2 sm:col-span-2">
-                <Label htmlFor="inflation" className="text-xs text-secondary-foreground/70">
-                  {copy.inflation}
-                </Label>
-                <Input
-                  id="inflation"
-                  inputMode="decimal"
-                  value={inflation}
-                  onChange={(e) => setInflation(e.target.value)}
-                  className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
-                />
-              </div>
+              <SliderField id="inflation" label={copy.inflation} value={inflation} onChange={setInflation} min={0} max={10} step={0.1} presets={[{ label: "2 %", value: "2" }, { label: "3 %", value: "3" }, { label: "4 %", value: "4" }, { label: "6 %", value: "6" }]} className="sm:col-span-2" />
             </div>
           </div>
         </div>
@@ -368,6 +340,32 @@ export default function InflationCalculator() {
           </table>
         </div>
       </Card>
+
+      <VerdictNote>
+        {locale === "en"
+          ? `At ${formatPercent(computed.inflationValue)} inflation, ${formatCurrency(computed.amountValue)} today buys in ${computed.yearsValue} years what ${formatCurrency(computed.futureRealValue)} buys now. To keep the same purchasing power you would need ${formatCurrency(computed.futureNeeded)}.`
+          : `Con una inflación del ${formatPercent(computed.inflationValue)}, ${formatCurrency(computed.amountValue)} de hoy comprarán dentro de ${computed.yearsValue} años lo que hoy compran ${formatCurrency(computed.futureRealValue)}. Para mantener el mismo poder adquisitivo necesitarías ${formatCurrency(computed.futureNeeded)}.`}
+      </VerdictNote>
+
+      <ToolExport
+        locale={locale}
+        csvFilename="finanzaseu-inflacion.csv"
+        csvRows={[
+          [locale === "en" ? "Year" : "Año", locale === "en" ? "Needed to keep purchasing power" : "Necesario para mantener poder adquisitivo", locale === "en" ? "Real value" : "Valor real"],
+          ...computed.timeline.map((p) => [p.year, p.future.toFixed(2), p.real.toFixed(2)]),
+        ]}
+        copyText={
+          locale === "en"
+            ? `Inflation: ${formatCurrency(computed.amountValue)} at ${formatPercent(computed.inflationValue)} for ${computed.yearsValue} years = ${formatCurrency(computed.futureRealValue)} of today's purchasing power. Calculated at finanzaseu.com`
+            : `Inflación: ${formatCurrency(computed.amountValue)} al ${formatPercent(computed.inflationValue)} durante ${computed.yearsValue} años = ${formatCurrency(computed.futureRealValue)} de poder adquisitivo de hoy. Calculado en finanzaseu.com`
+        }
+      />
+
+      <StickyResultBar
+        label={locale === "en" ? "Real value" : "Valor real"}
+        value={formatCurrency(computed.futureRealValue)}
+        detail={`${locale === "en" ? "in" : "en"} ${computed.yearsValue} ${locale === "en" ? "years" : "años"}`}
+      />
     </div>
   );
 }

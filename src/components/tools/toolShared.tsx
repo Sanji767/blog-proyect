@@ -4,11 +4,14 @@
 // shareable URL sync, an elegant hand-rolled SVG chart, a bar comparison
 // and the "best rate we track" note fed by src/lib/savingsRates.ts.
 
-import { useEffect, useId, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Copy, Download, Printer, Sparkles } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { SAVINGS_RANKING, SAVINGS_RATES_AS_OF } from "@/lib/savingsRates";
 import type { Locale } from "@/lib/i18n";
 
@@ -294,5 +297,336 @@ export function BestRateNote({
         <ArrowRight className="h-4 w-4" />
       </Link>
     </Card>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* P1–P3 upgrade round (2026-12-15, competitor plan): slider+input     */
+/* pairs with preset chips, sticky mobile result bar, interpretation   */
+/* verdict, A/B scenario table, CSV/copy/print export, schedule table. */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Slider + numeric input pair with preset chips, styled for the dark
+ * calculator card. The slider is for play, the input for precision;
+ * typed values outside the slider range are kept (slider clamps).
+ */
+export function SliderField({
+  id,
+  label,
+  value,
+  onChange,
+  min,
+  max,
+  step,
+  presets,
+  hint,
+  className = "",
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  min: number;
+  max: number;
+  step: number;
+  presets?: { label: string; value: string }[];
+  hint?: string;
+  className?: string;
+}) {
+  const numeric = Number(value.replace(",", "."));
+  const sliderValue = Number.isFinite(numeric)
+    ? Math.min(max, Math.max(min, numeric))
+    : min;
+  return (
+    <div className={`space-y-2 ${className}`}>
+      <Label htmlFor={id} className="text-xs text-secondary-foreground/70">
+        {label}
+      </Label>
+      <Input
+        id={id}
+        inputMode="decimal"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-12 rounded-xl border border-secondary-foreground/12 bg-transparent font-mono text-secondary-foreground placeholder:text-secondary-foreground/40"
+      />
+      <input
+        type="range"
+        aria-label={label}
+        min={min}
+        max={max}
+        step={step}
+        value={sliderValue}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full accent-[rgb(var(--primary-light))]"
+      />
+      {presets && presets.length > 0 ? (
+        <div className="flex flex-wrap gap-1.5">
+          {presets.map((preset) => (
+            <button
+              key={preset.label}
+              type="button"
+              onClick={() => onChange(preset.value)}
+              className={[
+                "rounded-full border px-3 py-1 text-[11px] font-semibold transition-colors",
+                value === preset.value
+                  ? "border-accent bg-accent text-accent-foreground"
+                  : "border-secondary-foreground/15 bg-secondary-foreground/5 text-secondary-foreground hover:border-secondary-foreground/30",
+              ].join(" ")}
+            >
+              {preset.label}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      {hint ? (
+        <p className="text-xs leading-relaxed text-secondary-foreground/60">{hint}</p>
+      ) : null}
+    </div>
+  );
+}
+
+/**
+ * Sticky result bar for mobile: the headline answer stays visible while
+ * the user drags sliders. Hidden on lg screens (results are in view).
+ */
+export function StickyResultBar({
+  label,
+  value,
+  detail,
+}: {
+  label: string;
+  value: string;
+  detail?: string;
+}) {
+  return (
+    <div className="no-print sticky bottom-3 z-40 lg:hidden">
+      <div className="flex items-baseline justify-between gap-3 rounded-2xl bg-secondary px-5 py-3.5 text-secondary-foreground shadow-card">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-primary-light">
+          {label}
+        </span>
+        <span className="text-right">
+          <span className="block text-xl font-black tracking-tight">{value}</span>
+          {detail ? (
+            <span className="block text-[11px] text-secondary-foreground/70">
+              {detail}
+            </span>
+          ) : null}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+/** Plain-language verdict sentence under the headline result (P2). */
+export function VerdictNote({ children }: { children: ReactNode }) {
+  return (
+    <p className="rounded-2xl border border-primary/25 bg-primary/5 px-5 py-4 text-sm leading-relaxed text-foreground dark:bg-primary/10 md:text-base">
+      {children}
+    </p>
+  );
+}
+
+/**
+ * Scenario A/B comparison table with a delta row (P2, Bankrate pattern).
+ * Rows are pre-formatted strings; the calculator owns the maths.
+ */
+export function ScenarioTable({
+  title,
+  colA,
+  colB,
+  rows,
+  verdict,
+}: {
+  title: string;
+  colA: string;
+  colB: string;
+  rows: { label: string; a: string; b: string }[];
+  verdict?: string;
+}) {
+  return (
+    <Card className="p-7">
+      <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+        {title}
+      </p>
+      <div className="mt-4 overflow-x-auto">
+        <table className="w-full min-w-[320px] text-sm">
+          <thead>
+            <tr className="border-b border-border text-left">
+              <th className="py-2 pr-3 font-semibold text-muted-foreground" />
+              <th className="py-2 pr-3 font-black tracking-tight">{colA}</th>
+              <th className="py-2 font-black tracking-tight">{colB}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.label} className="border-b border-border/60 last:border-0">
+                <td className="py-2.5 pr-3 font-semibold text-muted-foreground">
+                  {row.label}
+                </td>
+                <td className="py-2.5 pr-3 font-mono">{row.a}</td>
+                <td className="py-2.5 font-mono">{row.b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {verdict ? (
+        <p className="mt-4 text-sm leading-relaxed text-foreground">{verdict}</p>
+      ) : null}
+    </Card>
+  );
+}
+
+function downloadCsv(filename: string, rows: (string | number)[][]) {
+  const escape = (cell: string | number) => {
+    const text = String(cell);
+    return /[",\n;]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
+  const csv = rows.map((row) => row.map(escape).join(";")).join("\n");
+  const blob = new Blob(["\ufeff" + csv], { type: "text/csv;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+/**
+ * Export row (P3): CSV schedule download, copy-result plain text and
+ * print/PDF. No email gate, ever. All generated client-side.
+ */
+export function ToolExport({
+  locale,
+  csvFilename,
+  csvRows,
+  copyText,
+}: {
+  locale: Locale;
+  csvFilename: string;
+  csvRows: (string | number)[][];
+  copyText: string;
+}) {
+  const [copied, setCopied] = useState(false);
+  const copyResult = async () => {
+    await navigator.clipboard.writeText(copyText);
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1800);
+  };
+  return (
+    <div className="no-print flex flex-wrap items-center gap-2">
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="gap-2"
+        onClick={() => downloadCsv(csvFilename, csvRows)}
+      >
+        <Download className="h-4 w-4" />
+        {locale === "en" ? "Download CSV" : "Descargar CSV"}
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="gap-2"
+        onClick={copyResult}
+      >
+        <Copy className="h-4 w-4" />
+        {copied
+          ? locale === "en"
+            ? "Copied"
+            : "Copiado"
+          : locale === "en"
+            ? "Copy result"
+            : "Copiar resultado"}
+      </Button>
+      <Button
+        type="button"
+        size="sm"
+        variant="outline"
+        className="gap-2"
+        onClick={() => window.print()}
+      >
+        <Printer className="h-4 w-4" />
+        {locale === "en" ? "Print / PDF" : "Imprimir / PDF"}
+      </Button>
+    </div>
+  );
+}
+
+/**
+ * Chart/table toggle with a schedule table (P3, Omni pattern). The chart
+ * is passed as children; rows are pre-formatted by the calculator.
+ */
+export function ScheduleToggle({
+  locale,
+  headers,
+  rows,
+  children,
+}: {
+  locale: Locale;
+  headers: string[];
+  rows: string[][];
+  children: ReactNode;
+}) {
+  const [view, setView] = useState<"chart" | "table">("chart");
+  return (
+    <div>
+      <div className="no-print mb-4 flex gap-2">
+        {(
+          [
+            { id: "chart", label: locale === "en" ? "Chart" : "Gráfico" },
+            { id: "table", label: locale === "en" ? "Table" : "Tabla" },
+          ] as const
+        ).map((opt) => (
+          <button
+            key={opt.id}
+            type="button"
+            onClick={() => setView(opt.id)}
+            className={[
+              "rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors",
+              view === opt.id
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-transparent text-muted-foreground hover:border-primary/40",
+            ].join(" ")}
+          >
+            {opt.label}
+          </button>
+        ))}
+      </div>
+      {view === "chart" ? (
+        children
+      ) : (
+        <div className="max-h-96 overflow-auto">
+          <table className="w-full min-w-[320px] text-sm">
+            <thead>
+              <tr className="border-b border-border text-left">
+                {headers.map((header) => (
+                  <th
+                    key={header}
+                    className="py-2 pr-3 font-semibold text-muted-foreground"
+                  >
+                    {header}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, i) => (
+                <tr key={i} className="border-b border-border/60 last:border-0">
+                  {row.map((cell, j) => (
+                    <td key={j} className="py-2 pr-3 font-mono">
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
   );
 }
