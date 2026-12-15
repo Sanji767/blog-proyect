@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: "¿Puede abrir una cuenta un menor de 16 o 17 años?",
-    a: "Sí, con un padre, madre o tutor legal. La mayoría de bancos españoles tienen cuenta joven para menores y algunos neobancos también; el tutor suele tener que ser cliente del banco y aportar su documento, el del menor y el Libro de Familia o certificado de nacimiento. Filtra con la opción de 16-17 años y verás las cuentas jóvenes verificadas con sus condiciones.",
+    a: "Sí, con un padre, madre o tutor legal. La mayoría de bancos españoles tienen cuenta joven para menores y algunos neobancos también; el tutor suele tener que ser cliente del banco y aportar su documento, el del menor y el Libro de Familia o certificado de nacimiento. Casi todas exigen que el menor resida en España o que el tutor tenga cuenta en el país de residencia, así que un menor que vive fuera de Europa con solo pasaporte tiene muy pocas opciones reales. Filtra con la opción de 16-17 años y verás las cuentas jóvenes verificadas con sus condiciones.",
   },
   {
     q: "Vivo en otro país de la UE, ¿qué bancos me aceptan?",
@@ -146,7 +146,7 @@ export default function QueBancoMeAceptaPage() {
             {[
               { href: "/", label: "Inicio" },
               { href: "/herramientas", label: "Herramientas" },
-              { href: "/bancos", label: "Bancos" },
+              { href: "/herramientas/que-banco-me-acepta", label: "¿Qué banco me acepta?" },
             ].map((item, idx, arr) => (
               <span key={item.href} className="inline-flex items-center gap-x-4">
                 <Link

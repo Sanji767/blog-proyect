@@ -48,7 +48,7 @@ const FAQ = [
   },
   {
     q: "Can a 16 or 17 year old open a bank account?",
-    a: "Yes, with a parent or legal guardian. Most Spanish banks have a youth account for minors and some neobanks do too; the guardian usually has to be a customer of the bank and provide their own ID, the minor's ID and the Libro de Familia or birth certificate. Filter with the 16-17 option to see the verified youth accounts with their conditions.",
+    a: "Yes, with a parent or legal guardian. Most Spanish banks have a youth account for minors and some neobanks do too; the guardian usually has to be a customer of the bank and provide their own ID, the minor's ID and the Libro de Familia or birth certificate. Almost all require the minor to reside in Spain, or the guardian to hold an account in the country of residence, so a minor living outside Europe with passport only has very few real options. Filter with the 16-17 option to see the verified youth accounts with their conditions.",
   },
   {
     q: "I live in another EU country — which banks will accept me?",
@@ -146,7 +146,7 @@ export default function WhichBankWillAcceptMePage() {
             {[
               { href: "/en", label: "Home" },
               { href: "/en/herramientas", label: "Tools" },
-              { href: "/en/bancos", label: "Banks" },
+              { href: "/en/herramientas/which-bank-will-accept-me", label: "Which bank will accept me?" },
             ].map((item, idx, arr) => (
               <span key={item.href} className="inline-flex items-center gap-x-4">
                 <Link

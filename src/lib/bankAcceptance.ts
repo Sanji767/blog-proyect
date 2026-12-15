@@ -108,11 +108,12 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       guardianMustBeCustomer: "yes",
       residence: { es: "yes", eu: "yes", uk: "yes", world: "unknown" },
       noteEs:
-        "Kids & Teens de 6 a 17 años: la abre el padre, madre o tutor legal, que debe tener cuenta en Revolut. Desde los 14 años el adolescente puede crearla con aprobación del tutor. Su página oficial no detalla el documento del menor.",
+        "Kids & Teens de 6 a 17 años: es una subcuenta del padre, madre o tutor legal, que debe tener cuenta en Revolut en el país de residencia. Está disponible en el EEE, Reino Unido, Suiza y, fuera de Europa, solo en Australia, Brasil, Japón, Nueva Zelanda, Singapur y EE. UU. según su ayuda oficial; en el resto de países no se puede abrir. Desde los 14 años el adolescente puede crearla con aprobación del tutor.",
       noteEn:
-        "Kids & Teens for ages 6-17: opened by a parent or legal guardian, who must hold a Revolut account. From age 14 the teenager can create it with guardian approval. Its official page does not detail the minor's ID document.",
+        "Kids & Teens for ages 6-17: a sub-account of the parent or legal guardian, who must hold a Revolut account in the country of residence. It is available across the EEA, the UK, Switzerland and, outside Europe, only in Australia, Brazil, Japan, New Zealand, Singapore and the US per its official help; it cannot be opened in other countries. From age 14 the teenager can create it with guardian approval.",
       sources: [
         "https://www.revolut.com/es-ES/revolut-kids-and-teens-parent-and-guardians/",
+        "https://help.revolut.com/help/profile-and-plan/revolut-junior/what-if-revolut-18-isn-t-available-in-my-new-country/",
       ],
     },
     noteEs:
@@ -159,10 +160,14 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       guardianMustBeCustomer: "yes",
       residence: { es: "no", eu: "no", uk: "yes", world: "unknown" },
       noteEs:
-        "Young Explorer de 6 a 17 años es una tarjeta controlada por el padre o tutor con cuenta Wise, pero sus condiciones oficiales lo limitan a Reino Unido y Suiza: no está disponible para residentes en España.",
+        "Young Explorer de 6 a 17 años es una tarjeta controlada por el padre o tutor con cuenta Wise, y ambos deben residir en el mismo país. Su ayuda oficial lo limita a Australia, Brasil, Canadá, Nueva Zelanda, Singapur, Suiza y Reino Unido: no está disponible en España ni en ningún país de la UE.",
       noteEn:
-        "Young Explorer for ages 6-17 is a card controlled by a parent or guardian with a Wise account, but its official terms limit it to the United Kingdom and Switzerland: it is not available to residents in Spain.",
-      sources: ["https://wise.com/gb/legal/young-explorer-terms-of-use"],
+        "Young Explorer for ages 6-17 is a card controlled by a parent or guardian with a Wise account, and both must reside in the same country. Its official help limits it to Australia, Brazil, Canada, New Zealand, Singapore, Switzerland and the UK: it is not available in Spain or any EU country.",
+      sources: [
+        "https://wise.com/help/articles/5C80ujZDqlyryoCgCVvWbq/how-young-explorer-works",
+        "https://wise.com/gb/legal/young-explorer-terms-of-use",
+        "https://wise.com/au/legal/young-explorer-terms-of-use",
+      ],
     },
     noteEs:
       "Con dirección en España: ciudadanos españoles solo con DNI; ciudadanos EEE con pasaporte o documento nacional; ciudadanos no EEE necesitan pasaporte y tarjeta de residencia (TIE). El pasaporte solo no basta sin NIE/TIE.",
@@ -219,12 +224,16 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       maxAge: 17,
       guardianRequired: "yes",
       guardianMustBeCustomer: "yes",
-      residence: { es: "yes", eu: "unknown", uk: "unknown", world: "unknown" },
+      residence: { es: "yes", eu: "unknown", uk: "no", world: "no" },
       noteEs:
-        "Cuenta Junior para menores gestionada por los padres o tutores, que deben tener su propia cuenta en Trade Republic y dar su consentimiento. Es ahorro e inversión a nombre del menor, no una cuenta de gasto para adolescentes; verifica la identidad del menor con certificado de nacimiento o documento oficial según la edad.",
+        "Cuenta Junior para menores gestionada por los padres o tutores, que deben tener su propia cuenta en Trade Republic y dar su consentimiento. Solo consta oficialmente en España, Alemania y Francia; Trade Republic no opera fuera de Europa ni en Reino Unido. Es ahorro e inversión a nombre del menor, no una cuenta de gasto; pide identificación y número de identificación fiscal del menor, así que el pasaporte solo no basta.",
       noteEn:
-        "Junior account for minors managed by parents or guardians, who must hold their own Trade Republic account and consent. It is savings and investing in the minor's name, not a teen spending account; the minor's identity is verified with a birth certificate or official ID depending on age.",
-      sources: ["https://traderepublic.com/es-es/child-savings-account"],
+        "Junior account for minors managed by parents or guardians, who must hold their own Trade Republic account and consent. It is officially evidenced only in Spain, Germany and France; Trade Republic does not operate outside Europe or in the UK. It is savings and investing in the minor's name, not a spending account; it requires the minor's ID and tax identification number, so a passport alone is not enough.",
+      sources: [
+        "https://traderepublic.com/es-es/child-savings-account",
+        "https://assets.traderepublic.com/assets/files/251002_Press_release_CSA_ES_EN.pdf",
+        "https://assets.traderepublic.com/assets/files/app_privacy_policy_en.pdf",
+      ],
     },
     noteEs:
       "Opera en España con IBAN español; para la oferta española pide el número de identificación fiscal (NIF). Su ayuda oficial no publica la lista exacta de documentos de alta.",
@@ -239,14 +248,15 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
     id: { dni: "unknown", nie: "unknown", passportOnly: "no" },
     spanishMobileRequired: "unknown",
     proofOfAddressRequired: "unknown",
-    minAge: null,
+    minAge: 18,
     noteEs:
-      "Acepta pasaporte como documento, pero el alta exige declarar la residencia fiscal e introducir el NIF español: sin identificación fiscal española no se completa el registro.",
+      "Solo mayores de 18 años, según sus condiciones oficiales. Acepta pasaporte como documento, pero el alta exige declarar la residencia fiscal e introducir el NIF español: sin identificación fiscal española no se completa el registro.",
     noteEn:
-      "Accepts a passport as ID, but sign-up requires declaring tax residence and entering the Spanish tax ID (NIF): without a Spanish tax ID registration cannot be completed.",
+      "18 or over only, per its official terms. It accepts a passport as ID, but sign-up requires declaring tax residence and entering the Spanish tax ID (NIF): without a Spanish tax ID registration cannot be completed.",
     sources: [
       "https://helpcentre.trading212.com/hc/en-us/articles/35746373810205-Confirming-your-identity-and-tax-details-during-account-setup",
       "https://helpcentre.trading212.com/hc/en-us/articles/19180493657245-How-do-I-verify-my-identity",
+      "https://www.trading212.com/legal-documentation/au/invest/Invest-Terms_EN.pdf",
     ],
     checkedAt: CHECKED,
   },
@@ -299,11 +309,13 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       residence: { es: "yes", eu: "unknown", uk: "unknown", world: "unknown" },
       id: { dni: "yes", nie: "yes", passportOnly: "yes" },
       noteEs:
-        "Cuenta Joven de 0 a 17 años: la abre el padre o la madre, ya cliente de Santander, desde la app o en oficina. Para el menor pide DNI, TIE o pasaporte y Libro de Familia o certificado de nacimiento; app, Bizum y tarjeta prepago desde los 12 años.",
+        "Cuenta Joven de 0 a 17 años: la abre el padre o la madre, ya cliente de Santander, desde la app o en oficina. Para el menor acepta DNI, TIE o pasaporte, más Libro de Familia o certificado de nacimiento. Si el tutor vive fuera de España, primero debe hacerse cliente: la cuenta de no residente online solo se contrata desde países concretos (entre ellos Reino Unido, Argentina, Brasil, Chile y Uruguay) y desde el resto, en oficina en España; Santander no confirma oficialmente que un menor residente fuera pueda abrirla. Bizum exige móvil español.",
       noteEn:
-        "Cuenta Joven for ages 0-17: opened by a parent who is already a Santander customer, in the app or a branch. For the minor it asks for DNI, TIE or passport plus Libro de Familia or birth certificate; app, Bizum and prepaid card from age 12.",
+        "Cuenta Joven for ages 0-17: opened by a parent who is already a Santander customer, in the app or a branch. For the minor it accepts DNI, TIE or passport, plus Libro de Familia or birth certificate. If the guardian lives outside Spain they must first become a customer: the online non-resident account can only be opened from listed countries (including the UK, Argentina, Brazil, Chile and Uruguay), and from elsewhere only in a branch in Spain; Santander does not officially confirm that a minor resident abroad can open it. Bizum requires a Spanish mobile.",
       sources: [
         "https://www.bancosantander.es/particulares/cuentas-bancarias/cuenta-menores",
+        "https://www.bancosantander.es/extranjeros",
+        "https://www.bancosantander.es/particulares/cuentas-bancarias/cuenta-online-con-pasaporte",
       ],
     },
     noteEs:
@@ -329,12 +341,12 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       maxAge: 17,
       guardianRequired: "yes",
       guardianMustBeCustomer: "unknown",
-      residence: { es: "yes", eu: "unknown", uk: "unknown", world: "unknown" },
-      id: { dni: "yes", nie: "yes", passportOnly: "unknown" },
+      residence: { es: "yes", eu: "no", uk: "no", world: "no" },
+      id: { dni: "yes", nie: "yes", passportOnly: "no" },
       noteEs:
-        "Cuenta Online para Menores de 0 a 17 años, abierta y supervisada por el representante legal. Pide DNI o TIE del menor y del representante, más Libro de Familia o certificado de nacimiento; tarjeta, app y Bizum de 12 a 17 años. Sus páginas oficiales se contradicen sobre si el representante debe abrir también su cuenta: confírmalo en el alta.",
+        "Cuenta Online para Menores de 0 a 17 años, abierta y supervisada por el representante legal. Pide DNI o TIE del menor y del representante, más Libro de Familia o certificado de nacimiento: el pasaporte solo no sirve, y el alta online del representante exige residir en España, así que no hay vía oficial para un menor residente fuera de España. Tarjeta, app y Bizum de 12 a 17 años.",
       noteEn:
-        "Cuenta Online para Menores for ages 0-17, opened and supervised by the legal representative. It asks for DNI or TIE for minor and representative, plus Libro de Familia or birth certificate; card, app and Bizum at 12-17. Its official pages contradict each other on whether the representative must also open their own account: confirm during sign-up.",
+        "Cuenta Online para Menores for ages 0-17, opened and supervised by the legal representative. It asks for DNI or TIE for minor and representative, plus Libro de Familia or birth certificate: a passport alone does not work, and the representative's online opening requires residing in Spain, so there is no official route for a minor resident outside Spain. Card, app and Bizum at 12-17.",
       sources: [
         "https://www.bbva.es/general/landings/captacion/cuenta-menores.html",
         "https://www.bbva.es/general/landings/captacion/cuenta-menores-cf.html",
@@ -363,12 +375,12 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       maxAge: 17,
       guardianRequired: "yes",
       guardianMustBeCustomer: "yes",
-      residence: { es: "yes", eu: "unknown", uk: "unknown", world: "unknown" },
-      id: { dni: "yes", nie: "unknown", passportOnly: "unknown" },
+      residence: { es: "yes", eu: "no", uk: "no", world: "no" },
+      id: { dni: "yes", nie: "unknown", passportOnly: "no" },
       noteEs:
-        "Cuenta imaginTeens de 12 a 17 años (CaixaBank): la abre el representante legal, cliente de CaixaBank, online o en oficina. Su web pide el DNI del menor —obligatorio desde los 14 años— y Libro de Familia o certificado de nacimiento; no menciona NIE ni pasaporte para menores extranjeros.",
+        "Cuenta imaginTeens de 12 a 17 años (CaixaBank): la abre el representante legal, cliente de CaixaBank, online o en oficina. Desde los 14 años el DNI del menor es obligatorio, junto al Libro de Familia o certificado de nacimiento; no hay alternativa oficial con pasaporte, así que un menor residente fuera de España con solo pasaporte no puede abrirla.",
       noteEn:
-        "imaginTeens account for ages 12-17 (CaixaBank): opened by the legal representative, a CaixaBank customer, online or in branch. Its site asks for the minor's DNI — mandatory from age 14 — plus Libro de Familia or birth certificate; it does not mention NIE or passport for foreign minors.",
+        "imaginTeens account for ages 12-17 (CaixaBank): opened by the legal representative, a CaixaBank customer, online or in branch. From age 14 the minor's DNI is mandatory, with Libro de Familia or birth certificate; there is no official passport alternative, so a minor resident outside Spain with passport only cannot open it.",
       sources: ["https://www.imagin.com/cuentas/cuenta-para-menores"],
     },
     noteEs:
@@ -393,12 +405,12 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       maxAge: 17,
       guardianRequired: "yes",
       guardianMustBeCustomer: "yes",
-      residence: { es: "yes", eu: "unknown", uk: "unknown", world: "unknown" },
-      id: { dni: "yes", nie: "yes", passportOnly: "unknown" },
+      residence: { es: "yes", eu: "no", uk: "no", world: "no" },
+      id: { dni: "yes", nie: "yes", passportOnly: "no" },
       noteEs:
-        "Cuenta de Ahorro Open Young para menores, asociada a la cuenta del representante legal en Openbank. Es solo de ahorro, sin medios de pago asociados. Para el menor pide DNI o TIE (menores UE: pasaporte o documento nacional más certificado de registro UE) y Libro de Familia o certificado de nacimiento.",
+        "Cuenta de Ahorro Open Young para menores, asociada a la cuenta del representante legal en Openbank, que debe ser residente fiscal en España y tener móvil español (+34). Es solo de ahorro, sin medios de pago. Para el menor pide DNI o TIE (menores UE residentes en España: pasaporte o documento nacional más certificado de registro UE) y Libro de Familia o certificado de nacimiento.",
       noteEn:
-        "Cuenta de Ahorro Open Young for minors, linked to the legal representative's Openbank account. Savings only, with no payment means attached. For the minor it asks for DNI or TIE (EU minors: passport or national ID plus EU registration certificate) and Libro de Familia or birth certificate.",
+        "Cuenta de Ahorro Open Young for minors, linked to the legal representative's Openbank account; the representative must be tax-resident in Spain with a Spanish mobile (+34). Savings only, with no payment means. For the minor it asks for DNI or TIE (EU minors resident in Spain: passport or national ID plus EU registration certificate) and Libro de Familia or birth certificate.",
       sources: ["https://www.openbank.es/cuenta-ahorro-open-young/"],
     },
     noteEs:
@@ -458,12 +470,12 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       maxAge: 17,
       guardianRequired: "yes",
       guardianMustBeCustomer: "yes",
-      residence: { es: "yes", eu: "unknown", uk: "unknown", world: "unknown" },
-      id: { dni: "yes", nie: "unknown", passportOnly: "unknown" },
+      residence: { es: "yes", eu: "no", uk: "no", world: "no" },
+      id: { dni: "yes", nie: "unknown", passportOnly: "no" },
       noteEs:
-        "Cuenta Sabadell Primera de 0 a 17 años: la abre el representante legal, cliente de Sabadell, en oficina o con formulario web. Es una cuenta de ahorro: no admite pagos a terceros ni domiciliaciones. Su web pide DNI en vigor y no menciona NIE ni pasaporte para menores extranjeros.",
+        "Cuenta Sabadell Primera de 0 a 17 años: la abre el representante legal, cliente de Sabadell, en oficina o con formulario web. Es una cuenta de ahorro: no admite pagos a terceros ni domiciliaciones. Pide DNI en vigor del menor y del representante, sin alternativa oficial con pasaporte; la cuenta de no residente del tutor exige además prueba de domicilio y cita presencial en España.",
       noteEn:
-        "Cuenta Sabadell Primera for ages 0-17: opened by the legal representative, a Sabadell customer, in branch or via web form. It is a savings account: no third-party payments or direct debits. Its site asks for a valid DNI and does not mention NIE or passport for foreign minors.",
+        "Cuenta Sabadell Primera for ages 0-17: opened by the legal representative, a Sabadell customer, in branch or via web form. It is a savings account: no third-party payments or direct debits. It requires a valid DNI for minor and representative, with no official passport alternative; the guardian's non-resident account also requires proof of domicile and an in-person appointment in Spain.",
       sources: [
         "https://www.bancsabadell.com/bsnacional/es/particulares/cuentas-bancarias/cuenta-sabadell-primera/",
       ],
@@ -524,12 +536,12 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       maxAge: 17,
       guardianRequired: "yes",
       guardianMustBeCustomer: "unknown",
-      residence: { es: "yes", eu: "unknown", uk: "unknown", world: "unknown" },
-      id: { dni: "yes", nie: "unknown", passportOnly: "unknown" },
+      residence: { es: "yes", eu: "no", uk: "no", world: "no" },
+      id: { dni: "yes", nie: "unknown", passportOnly: "no" },
       noteEs:
-        "Su cuenta infantil Netclub llega hasta los 15 años; con 16-17 años la vía oficial es abrir cuenta y tarjeta en oficina acompañado del padre, madre o tutor legal, dentro del nivel Joven (16-29) del Programa Servicios ABANCA. Pide DNI del menor y del representante; no menciona NIE ni pasaporte.",
+        "Su cuenta infantil Netclub llega hasta los 15 años; con 16-17 años la vía oficial es abrir cuenta y tarjeta en una oficina en España acompañado del padre, madre o tutor legal, con DNI del menor y del representante. La vía de no residente de ABANCA exige prueba de domicilio y residencia fiscal, y no consta para cuentas de menores.",
       noteEn:
-        "Its Netclub child account runs to age 15; at 16-17 the official route is opening an account and card in branch accompanied by a parent or legal guardian, under the Joven level (16-29) of the Programa Servicios ABANCA. It asks for DNI of minor and representative; NIE and passport are not mentioned.",
+        "Its Netclub child account runs to age 15; at 16-17 the official route is opening an account and card in a branch in Spain accompanied by a parent or legal guardian, with DNI for minor and representative. ABANCA's non-resident route requires proof of domicile and tax residence, and is not documented for minor accounts.",
       sources: [
         "https://www.abanca.com/es/cuentas-bancarias/cuentas-bancarias-tarjetas-menores-edad/",
         "https://www.abanca.com/es/cuentas-bancarias/cuenta-bancaria-infantil-netclub/",
@@ -551,7 +563,7 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
     id: { dni: "yes", nie: "yes", passportOnly: "no" },
     spanishMobileRequired: "yes",
     proofOfAddressRequired: "no",
-    minAge: null,
+    minAge: 18,
     noteEs:
       "Cuenta Online: mayor de edad, vivir en España, solo DNI o NIE y móvil español. Sin NIF/NIE/TIE te derivan a una oficina. Su web actual no lista cuenta para menores, aunque documentos oficiales anteriores contemplaban una Cuenta Menores: confírmalo en oficina.",
     noteEn:
@@ -571,12 +583,12 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       maxAge: 17,
       guardianRequired: "yes",
       guardianMustBeCustomer: "unknown",
-      residence: { es: "yes", eu: "unknown", uk: "unknown", world: "unknown" },
-      id: { dni: "yes", nie: "unknown", passportOnly: "unknown" },
+      residence: { es: "yes", eu: "no", uk: "no", world: "no" },
+      id: { dni: "yes", nie: "unknown", passportOnly: "no" },
       noteEs:
-        "Cuenta Menores de ahorro hasta los 18 años, gestionada por el padre, madre o representante legal; al cumplir la mayoría de edad pasa a Cuenta Joven. Alta por Banca Electrónica si el tutor ya es cliente, o en oficina. Pide identificación oficial del menor y Libro de Familia o certificado literal de nacimiento; no menciona NIE ni pasaporte.",
+        "Cuenta Menores de ahorro hasta los 18 años, gestionada por el padre, madre o representante legal cliente de Cajamar; al cumplir la mayoría de edad pasa a Cuenta Joven. El alta de un menor se hace en sucursal, con DNI o NIF del menor y Libro de Familia o certificado literal de nacimiento; no consta una vía con solo pasaporte para menores residentes fuera de España.",
       noteEn:
-        "Cuenta Menores savings account until age 18, managed by a parent or legal representative; at majority it becomes a Cuenta Joven. Opened via online banking if the guardian is already a customer, or in branch. It asks for the minor's official ID plus Libro de Familia or literal birth certificate; NIE and passport are not mentioned.",
+        "Cuenta Menores savings account until age 18, managed by a parent or legal representative who is a Cajamar customer; at majority it becomes a Cuenta Joven. A minor is registered in branch, with the minor's DNI or NIF plus Libro de Familia or literal birth certificate; no passport-only route is documented for minors resident outside Spain.",
       sources: [
         "https://www.cajamar.es/es/particulares/productos-y-servicios/cuentas/cuenta-menores/",
       ],
@@ -620,12 +632,12 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
       maxAge: 17,
       guardianRequired: "yes",
       guardianMustBeCustomer: "no",
-      residence: { es: "yes", eu: "unknown", uk: "unknown", world: "unknown" },
-      id: { dni: "yes", nie: "unknown", passportOnly: "unknown" },
+      residence: { es: "yes", eu: "unknown", uk: "unknown", world: "no" },
+      id: { dni: "yes", nie: "unknown", passportOnly: "no" },
       noteEs:
-        "Cuenta MyInvestor Junior para menores: la abre y opera el representante legal, que no necesita ser cliente de MyInvestor. Pide DNI o NIF del menor y Libro de Familia o documento del Registro Civil. El menor no puede operar ni tener tarjetas hasta los 18 años: es ahorro e inversión, no cuenta de gasto.",
+        "Cuenta MyInvestor Junior para menores: la abre y opera el representante legal, que no necesita ser cliente de MyInvestor. Pide DNI o NIF del menor y Libro de Familia o documento del Registro Civil. Solo pueden abrir cuenta los residentes en España y los españoles residentes en la UE o Reino Unido; fuera de Europa no es posible. El menor no puede operar ni tener tarjetas hasta los 18 años.",
       noteEn:
-        "Cuenta MyInvestor Junior for minors: opened and operated by the legal representative, who does not need to be a MyInvestor customer. It asks for the minor's DNI or NIF plus Libro de Familia or civil-registry document. The minor cannot operate it or hold cards until 18: it is savings and investing, not a spending account.",
+        "Cuenta MyInvestor Junior for minors: opened and operated by the legal representative, who does not need to be a MyInvestor customer. It asks for the minor's DNI or NIF plus Libro de Familia or civil-registry document. Only residents in Spain and Spanish nationals resident in the EU or UK can open an account; outside Europe it is not possible. The minor cannot operate it or hold cards until 18.",
       sources: ["https://myinvestor.es/ayuda/preguntas-frecuentes/cuentas/"],
     },
     noteEs:
@@ -642,12 +654,28 @@ export const BANK_ACCEPTANCE: Record<string, BankAcceptance> = {
     spanishMobileRequired: "unknown",
     proofOfAddressRequired: "unknown",
     minAge: null,
+    youth: {
+      productName: "Cuenta Infantil Triodos",
+      maxAge: 17,
+      guardianRequired: "yes",
+      guardianMustBeCustomer: "yes",
+      residence: { es: "yes", eu: "no", uk: "no", world: "no" },
+      id: { dni: "yes", nie: "unknown", passportOnly: "no" },
+      noteEs:
+        "Cuenta Infantil Triodos hasta los 18 años: el padre, madre o tutor debe tener antes una Cuenta Corriente Triodos y aportar el DNI del menor o el Libro de Familia; firma con código SMS. No consta una vía con solo pasaporte ni para menores residentes fuera de España.",
+      noteEn:
+        "Cuenta Infantil Triodos until age 18: the parent or guardian must first hold a Triodos current account and provide the minor's DNI or Libro de Familia; signing is by SMS code. No passport-only route, and none for minors resident outside Spain, is documented.",
+      sources: [
+        "https://www.triodos.es/es/how-to/como-abrir-una-cuenta-infantil-en-triodos-bank?id=b1f96b00842c",
+      ],
+    },
     noteEs:
-      "Permite hacerse cliente online, pero sus páginas oficiales no detallan los requisitos de alta de la cuenta corriente estándar.",
+      "Permite hacerse cliente online, pero sus páginas oficiales no detallan edad mínima ni residencia para la cuenta corriente estándar. Para menores existe la Cuenta Infantil, con el tutor ya cliente.",
     noteEn:
-      "You can become a client online, but its official pages do not detail the standard current account's opening requirements.",
+      "You can become a client online, but its official pages do not detail minimum age or residence for the standard current account. For minors there is the Cuenta Infantil, with the guardian already a customer.",
     sources: [
-      "https://www.triodos.es/es/how-to/unirte-a-triodos-bank-es-muy-sencillo",
+      "https://www.triodos.es/es/how-to/como-abrir-una-cuenta-corriente-en-triodos-bank?id=8f385bb69149",
+      "https://www.triodos.es/es/how-to/como-abrir-una-cuenta-infantil-en-triodos-bank?id=b1f96b00842c",
     ],
     checkedAt: CHECKED,
   },
