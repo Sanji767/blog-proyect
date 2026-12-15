@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { ToolChart, useUrlSync } from "@/components/tools/toolShared";
 
 type RateType = "variable" | "fixed";
 
@@ -95,7 +96,7 @@ export default function MortgageCalculator() {
           titleSuffix: "(Euribor + spread)",
           desc:
             "Work out your monthly mortgage payment with a variable rate (12-month Euribor + spread) or a fixed rate, and see what changes at your next reset.",
-          copyLink: "Copy link",
+          copyLink: "Copy link with my calculation",
           reset: "Reset",
           linkCopied: "Link copied.",
           resetDone: "Values reset.",
@@ -130,7 +131,7 @@ export default function MortgageCalculator() {
           titleSuffix: "(euríbor + diferencial)",
           desc:
             "Calcula tu cuota mensual con tipo variable (euríbor a 12 meses + diferencial) o tipo fijo, y simula cuánto cambiará en la próxima revisión.",
-          copyLink: "Copiar enlace",
+          copyLink: "Copiar enlace con mi cálculo",
           reset: "Reset",
           linkCopied: "Enlace copiado.",
           resetDone: "Valores restablecidos.",
@@ -179,6 +180,16 @@ export default function MortgageCalculator() {
     if (r) setNewEuribor(r);
   }, []);
 
+  useUrlSync({
+    p: principal,
+    y: years,
+    t: rateType,
+    e: euribor,
+    d: differential,
+    f: fixedRate,
+    r: newEuribor,
+  });
+
   const computed = useMemo(() => {
     const principalValue = clampNumber(parseNumber(principal, 0), 0, 100_000_000);
     const yearsValue = clampNumber(parseNumber(years, 0), 0, 50);
@@ -193,6 +204,22 @@ export default function MortgageCalculator() {
     const payment = monthlyPayment(principalValue, annualRate, months);
     const totalPaid = payment * months;
     const totalInterest = Math.max(0, totalPaid - principalValue);
+
+    // Yearly amortization schedule for the chart (same French system).
+    const schedule: { year: number; remaining: number; interestPaid: number }[] = [];
+    {
+      const monthlyRate = annualRate / 100 / 12;
+      let balance = principalValue;
+      let interestPaid = 0;
+      for (let month = 1; month <= months; month += 1) {
+        const interest = balance * monthlyRate;
+        interestPaid += interest;
+        balance = Math.max(0, balance + interest - payment);
+        if (month % 12 === 0 || month === months) {
+          schedule.push({ year: Math.ceil(month / 12), remaining: balance, interestPaid });
+        }
+      }
+    }
 
     const resetRate = newEuriborValue + differentialValue;
     const resetPayment = monthlyPayment(principalValue, resetRate, months);
@@ -209,6 +236,7 @@ export default function MortgageCalculator() {
       resetRate,
       resetPayment,
       monthlyChange,
+      schedule,
     };
   }, [differential, euribor, fixedRate, newEuribor, principal, rateType, years]);
 
@@ -460,6 +488,48 @@ export default function MortgageCalculator() {
           </p>
         </Card>
       ) : null}
+
+      <Card className="p-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          {locale === "en" ? "How the loan amortises" : "Cómo se amortiza el préstamo"}
+        </p>
+        <div className="mt-4">
+          <ToolChart
+            ariaLabel={
+              locale === "en"
+                ? "Remaining balance falling and cumulative interest rising over the loan term"
+                : "Capital pendiente bajando e intereses acumulados subiendo durante el préstamo"
+            }
+            formatValue={formatCurrency}
+            xLabels={[
+              locale === "en" ? "Year 0" : "Año 0",
+              `${locale === "en" ? "Year" : "Año"} ${computed.yearsValue}`,
+            ]}
+            series={[
+              {
+                label: locale === "en" ? "Remaining balance" : "Capital pendiente",
+                tone: "primary",
+                area: true,
+                values: [
+                  computed.principalValue,
+                  ...computed.schedule.map((p) => p.remaining),
+                ],
+              },
+              {
+                label: locale === "en" ? "Interest paid" : "Intereses pagados",
+                tone: "mid",
+                dashed: true,
+                values: [0, ...computed.schedule.map((p) => p.interestPaid)],
+              },
+            ]}
+          />
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">
+          {locale === "en"
+            ? "At the start most of each payment is interest; the balance falls faster towards the end."
+            : "Al principio casi toda la cuota son intereses; el capital baja más rápido hacia el final."}
+        </p>
+      </Card>
 
       <Card className="p-7">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">

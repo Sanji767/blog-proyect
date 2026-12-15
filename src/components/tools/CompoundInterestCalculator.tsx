@@ -9,6 +9,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { cn } from "@/lib/utils";
+import {
+  BestRateNote,
+  ToolChart,
+  bestTrackedRate,
+  useUrlSync,
+} from "@/components/tools/toolShared";
 
 type ContributionTiming = "start" | "end";
 
@@ -36,55 +42,6 @@ function buildShareUrl(params: Record<string, string>): string {
     else url.searchParams.set(key, val);
   });
   return url.toString();
-}
-
-function Sparkline({
-  values,
-  className,
-}: {
-  values: number[];
-  className?: string;
-}) {
-  const max = Math.max(1, ...values);
-  const points = values.map((v, i) => {
-    const x = values.length === 1 ? 0 : (i / (values.length - 1)) * 100;
-    const y = 100 - (v / max) * 100;
-    return `${x.toFixed(2)},${y.toFixed(2)}`;
-  });
-
-  const path = points.length > 0 ? `M${points.join(" L")}` : "";
-
-  return (
-    <svg
-      viewBox="0 0 100 100"
-      preserveAspectRatio="none"
-      aria-hidden="true"
-      className={cn("h-20 w-full", className)}
-    >
-      <defs>
-        <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor="rgb(var(--primary))" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="rgb(var(--primary))" stopOpacity="0" />
-        </linearGradient>
-      </defs>
-      {path ? (
-        <>
-          <path
-            d={`${path} L100,100 L0,100 Z`}
-            fill="url(#sparkFill)"
-            stroke="none"
-          />
-          <path
-            d={path}
-            fill="none"
-            stroke="rgb(var(--primary))"
-            strokeWidth="2.6"
-            vectorEffect="non-scaling-stroke"
-          />
-        </>
-      ) : null}
-    </svg>
-  );
 }
 
 export default function CompoundInterestCalculator() {
@@ -135,7 +92,7 @@ export default function CompoundInterestCalculator() {
           annual: "Annual return",
           horizon: "Horizon",
           years: "years",
-          copyLink: "Copy link",
+          copyLink: "Copy link with my calculation",
           reset: "Reset",
           linkCopied: "Link copied.",
           resetDone: "Values reset.",
@@ -170,7 +127,7 @@ export default function CompoundInterestCalculator() {
           annual: "Rentabilidad anual",
           horizon: "Horizonte",
           years: "años",
-          copyLink: "Copiar enlace",
+          copyLink: "Copiar enlace con mi cálculo",
           reset: "Reset",
           linkCopied: "Enlace copiado.",
           resetDone: "Valores restablecidos.",
@@ -211,6 +168,15 @@ export default function CompoundInterestCalculator() {
     if (i) setInflation(i);
     if (t === "start" || t === "end") setTiming(t);
   }, []);
+
+  useUrlSync({
+    p: principal,
+    m: monthlyContribution,
+    r: annualReturn,
+    y: years,
+    i: inflation,
+    t: timing,
+  });
 
   const computed = useMemo(() => {
     const principalValue = clampNumber(parseNumber(principal, 0), 0, 10_000_000);
@@ -273,7 +239,18 @@ export default function CompoundInterestCalculator() {
     };
   }, [annualReturn, inflation, monthlyContribution, principal, timing, years]);
 
-  const chartValues = computed.schedule.map((p) => p.balance);
+  const best = bestTrackedRate(locale);
+  const bestFinal = (() => {
+    const months = Math.round(computed.yearsValue * 12);
+    const monthlyRate = best.ratePct / 100 / 12;
+    let balance = computed.principalValue;
+    for (let month = 1; month <= months; month += 1) {
+      if (timing === "start") balance += computed.monthlyValue;
+      balance *= 1 + monthlyRate;
+      if (timing === "end") balance += computed.monthlyValue;
+    }
+    return balance;
+  })();
   const summaryRows = [
     { label: copy.initial, value: formatCurrency(computed.principalValue) },
     { label: copy.monthly, value: formatCurrency(computed.monthlyValue) },
@@ -464,7 +441,7 @@ export default function CompoundInterestCalculator() {
         </div>
       </Card>
 
-      <div className="grid gap-6 lg:grid-cols-3">
+      <div className="grid gap-6 lg:grid-cols-2">
         <Card className="p-7">
           <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
             {copy.nominalResult}
@@ -495,18 +472,50 @@ export default function CompoundInterestCalculator() {
           </p>
         </Card>
 
-        <Card className="p-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
-            {copy.evolution}
-          </p>
-          <div className="mt-4">
-            <Sparkline values={chartValues.length ? chartValues : [computed.finalBalance]} />
-          </div>
-          <p className="mt-2 text-xs text-muted-foreground">
-            {copy.curveNote}
-          </p>
-        </Card>
       </div>
+
+      <Card className="p-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          {copy.evolution}
+        </p>
+        <div className="mt-4">
+          <ToolChart
+            ariaLabel={copy.curveNote}
+            formatValue={formatCurrency}
+            xLabels={[
+              locale === "en" ? "Year 0" : "Año 0",
+              `${locale === "en" ? "Year" : "Año"} ${computed.yearsValue}`,
+            ]}
+            series={[
+              {
+                label: copy.balance,
+                tone: "primary",
+                area: true,
+                values: [
+                  computed.principalValue,
+                  ...computed.schedule.map((p) => p.balance),
+                ],
+              },
+              {
+                label: copy.contributed,
+                tone: "mid",
+                dashed: true,
+                values: [
+                  computed.principalValue,
+                  ...computed.schedule.map((p) => p.contributed),
+                ],
+              },
+            ]}
+          />
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">{copy.curveNote}</p>
+      </Card>
+
+      <BestRateNote locale={locale}>
+        {locale === "en"
+          ? `With the best rate we track today (${best.name}, ${best.rateLabel} a year), the same plan would end with ${formatCurrency(bestFinal)} in ${computed.yearsValue} years, instead of ${formatCurrency(computed.finalBalance)} at your ${formatPercent(computed.annualReturnValue)} return.`
+          : `Con la mejor tasa que seguimos hoy (${best.name}, ${best.rateLabel} anual), tu mismo plan terminaría con ${formatCurrency(bestFinal)} en ${computed.yearsValue} años, frente a ${formatCurrency(computed.finalBalance)} con tu rentabilidad del ${formatPercent(computed.annualReturnValue)}.`}
+      </BestRateNote>
 
       <Card className="overflow-hidden">
         <div className="border-b border-border/60 p-6">

@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { ToolChart, useUrlSync } from "@/components/tools/toolShared";
 
 function clampNumber(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min;
@@ -69,7 +70,7 @@ export default function InflationCalculator() {
           titleAccent: "purchasing power",
           desc:
             "Estimate how much you’ll need in the future to keep the same purchasing power (and how much your money “loses” today if it doesn’t grow).",
-          copyLink: "Copy link",
+          copyLink: "Copy link with my calculation",
           linkCopied: "Link copied.",
           amount: "Amount (€)",
           years: "Years",
@@ -95,7 +96,7 @@ export default function InflationCalculator() {
           titleAccent: "poder adquisitivo",
           desc:
             "Calcula cuánto necesitas en el futuro para mantener el mismo poder adquisitivo (y cuánto “pierde” hoy tu dinero si no crece).",
-          copyLink: "Copiar enlace",
+          copyLink: "Copiar enlace con mi cálculo",
           linkCopied: "Enlace copiado.",
           amount: "Cantidad (€)",
           years: "Años",
@@ -126,6 +127,8 @@ export default function InflationCalculator() {
     if (y) setYears(y);
     if (i) setInflation(i);
   }, []);
+
+  useUrlSync({ a: amount, y: years, i: inflation });
 
   const computed = useMemo(() => {
     const amountValue = clampNumber(parseNumber(amount, 0), 0, 100_000_000);
@@ -293,6 +296,46 @@ export default function InflationCalculator() {
           </p>
         </Card>
       </div>
+
+      <Card className="p-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          {locale === "en" ? "Purchasing power over time" : "Poder adquisitivo con el tiempo"}
+        </p>
+        <div className="mt-4">
+          <ToolChart
+            ariaLabel={
+              locale === "en"
+                ? "Real value of your money falling while the future equivalent rises"
+                : "Valor real de tu dinero bajando mientras el equivalente futuro sube"
+            }
+            formatValue={formatCurrency}
+            xLabels={[
+              locale === "en" ? "Today" : "Hoy",
+              `${locale === "en" ? "Year" : "Año"} ${computed.yearsValue}`,
+            ]}
+            series={[
+              {
+                label: copy.realValue,
+                tone: "primary",
+                area: true,
+                values: [
+                  computed.amountValue,
+                  ...computed.timeline.map((row) => row.real),
+                ],
+              },
+              {
+                label: copy.futureEquivalent,
+                tone: "mid",
+                dashed: true,
+                values: [
+                  computed.amountValue,
+                  ...computed.timeline.map((row) => row.future),
+                ],
+              },
+            ]}
+          />
+        </div>
+      </Card>
 
       <Card className="overflow-hidden">
         <div className="border-b border-border/60 p-6">

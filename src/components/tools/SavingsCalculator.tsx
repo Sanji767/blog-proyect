@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import type { Locale } from "@/lib/i18n";
 import { banks } from "@/lib/banks";
+import { ToolChart } from "@/components/tools/toolShared";
 
 type YieldItem = {
   slug: string;
@@ -242,6 +243,48 @@ export default function SavingsCalculator() {
                   {item.label}
                 </button>
               ))}
+            </div>
+          </div>
+
+          {/* Growth chart: top option vs traditional bank */}
+          <div className="rounded-2xl border border-border bg-muted/40 p-6 shadow-sm">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              {locale === "en" ? "How your money grows" : "Cómo crece tu dinero"}
+            </p>
+            <div className="mt-3">
+              <ToolChart
+                ariaLabel={
+                  locale === "en"
+                    ? "Balance growth at the top rate versus a traditional bank"
+                    : "Crecimiento del saldo con la mejor tasa frente a un banco tradicional"
+                }
+                formatValue={formatEur}
+                xLabels={[
+                  locale === "en" ? "Today" : "Hoy",
+                  `${years} ${locale === "en" ? (years === 1 ? "year" : "years") : years === 1 ? "año" : "años"}`,
+                ]}
+                series={[
+                  {
+                    label: `${topOption.name} (${topOption.rate.toLocaleString(intlLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%)`,
+                    tone: "primary",
+                    area: true,
+                    values: Array.from({ length: years * 12 + 1 }, (_, m) =>
+                      amount * Math.pow(1 + topOption.rate / 100, m / 12),
+                    ),
+                  },
+                  {
+                    label:
+                      locale === "en"
+                        ? "Traditional bank (0.05%)"
+                        : "Banco tradicional (0,05%)",
+                    tone: "muted",
+                    dashed: true,
+                    values: Array.from({ length: years * 12 + 1 }, (_, m) =>
+                      amount * Math.pow(1 + 0.05 / 100, m / 12),
+                    ),
+                  },
+                ]}
+              />
             </div>
           </div>
 

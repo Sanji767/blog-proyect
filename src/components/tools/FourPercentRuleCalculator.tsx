@@ -8,6 +8,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import { ToolChart, useUrlSync } from "@/components/tools/toolShared";
 
 function clampNumber(value: number, min: number, max: number): number {
   if (!Number.isFinite(value)) return min;
@@ -68,7 +69,7 @@ export default function FourPercentRuleCalculator() {
           titleSuffix: "(target portfolio)",
           desc:
             "Quick estimate of the portfolio needed to sustain an annual spend based on a withdrawal rate (“safe withdrawal rate”).",
-          copyLink: "Copy link",
+          copyLink: "Copy link with my calculation",
           reset: "Reset",
           linkCopied: "Link copied.",
           resetDone: "Values reset.",
@@ -88,7 +89,7 @@ export default function FourPercentRuleCalculator() {
           titleSuffix: "(capital objetivo)",
           desc:
             "Estimación rápida de capital necesario para sostener un gasto anual según un porcentaje de retirada (“safe withdrawal rate”).",
-          copyLink: "Copiar enlace",
+          copyLink: "Copiar enlace con mi cálculo",
           reset: "Reset",
           linkCopied: "Enlace copiado.",
           resetDone: "Valores restablecidos.",
@@ -111,6 +112,8 @@ export default function FourPercentRuleCalculator() {
     if (s) setSwr(s);
   }, []);
 
+  useUrlSync({ m: monthly, s: swr });
+
   const computed = useMemo(() => {
     const monthlyValue = clampNumber(parseNumber(monthly, 0), 0, 1_000_000);
     const swrValue = clampNumber(parseNumber(swr, 4), 0.5, 10);
@@ -126,6 +129,18 @@ export default function FourPercentRuleCalculator() {
       requiredCapital,
     };
   }, [monthly, swr]);
+
+  // Portfolio path over 30 retirement years if returns come in one point
+  // below, at, or above the withdrawal rate (withdrawal at each year end).
+  const portfolioPath = (returnPct: number) => {
+    const values = [computed.requiredCapital];
+    let balance = computed.requiredCapital;
+    for (let year = 1; year <= 30; year += 1) {
+      balance = Math.max(0, balance * (1 + returnPct / 100) - computed.annual);
+      values.push(balance);
+    }
+    return values;
+  };
 
   const copyShareLink = async () => {
     const shareUrl = buildShareUrl({ m: monthly, s: swr });
@@ -248,6 +263,53 @@ export default function FourPercentRuleCalculator() {
           </p>
         </Card>
       </div>
+
+      <Card className="p-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          {locale === "en"
+            ? "Your portfolio over 30 retirement years"
+            : "Tu cartera durante 30 años de jubilación"}
+        </p>
+        <div className="mt-4">
+          <ToolChart
+            ariaLabel={
+              locale === "en"
+                ? "Portfolio value over 30 years at three return scenarios"
+                : "Valor de la cartera durante 30 años en tres escenarios de rentabilidad"
+            }
+            formatValue={formatCurrency}
+            xLabels={[
+              locale === "en" ? "Retirement" : "Jubilación",
+              locale === "en" ? "Year 30" : "Año 30",
+            ]}
+            series={[
+              {
+                label: `${locale === "en" ? "Return" : "Rentabilidad"} ${formatPercent(computed.swrValue + 1)}`,
+                tone: "primary",
+                area: true,
+                values: portfolioPath(computed.swrValue + 1),
+              },
+              {
+                label: `${locale === "en" ? "Return" : "Rentabilidad"} ${formatPercent(computed.swrValue)}`,
+                tone: "mid",
+                dashed: true,
+                values: portfolioPath(computed.swrValue),
+              },
+              {
+                label: `${locale === "en" ? "Return" : "Rentabilidad"} ${formatPercent(Math.max(0, computed.swrValue - 1))}`,
+                tone: "muted",
+                dashed: true,
+                values: portfolioPath(Math.max(0, computed.swrValue - 1)),
+              },
+            ]}
+          />
+        </div>
+        <p className="mt-2 text-xs text-muted-foreground">
+          {locale === "en"
+            ? "Withdrawing the same amount every year: one point of return more or less than your withdrawal rate changes everything over 30 years. Illustrative, not a forecast."
+            : "Retirando la misma cantidad cada año: un punto de rentabilidad por encima o por debajo de tu tasa de retirada lo cambia todo en 30 años. Ilustrativo, no es una previsión."}
+        </p>
+      </Card>
     </div>
   );
 }

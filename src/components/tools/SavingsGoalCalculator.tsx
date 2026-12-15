@@ -9,6 +9,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
 import { cn } from "@/lib/utils";
+import {
+  BestRateNote,
+  ToolChart,
+  bestTrackedRate,
+  useUrlSync,
+} from "@/components/tools/toolShared";
 
 type ContributionTiming = "start" | "end";
 
@@ -81,7 +87,7 @@ export default function SavingsGoalCalculator() {
           titleSuffix: "to reach your goal?",
           desc:
             "Estimate the monthly contribution needed to reach a target (with or without an initial balance) and an expected return.",
-          copyLink: "Copy link",
+          copyLink: "Copy link with my calculation",
           reset: "Reset",
           linkCopied: "Link copied.",
           resetDone: "Values reset.",
@@ -115,7 +121,7 @@ export default function SavingsGoalCalculator() {
           titleSuffix: "para llegar a tu meta?",
           desc:
             "Calcula la aportación mensual aproximada para alcanzar un objetivo (con o sin capital inicial) y una rentabilidad esperada.",
-          copyLink: "Copiar enlace",
+          copyLink: "Copiar enlace con mi cálculo",
           reset: "Reset",
           linkCopied: "Enlace copiado.",
           resetDone: "Valores restablecidos.",
@@ -157,6 +163,8 @@ export default function SavingsGoalCalculator() {
     if (y) setYears(y);
     if (ti === "start" || ti === "end") setTiming(ti);
   }, []);
+
+  useUrlSync({ t: target, p: principal, r: annualReturn, y: years, ti: timing });
 
   const computed = useMemo(() => {
     const targetValue = clampNumber(parseNumber(target, 0), 0, 100_000_000);
@@ -232,6 +240,19 @@ export default function SavingsGoalCalculator() {
       progressPct,
     };
   }, [annualReturn, principal, target, timing, years]);
+
+  const best = bestTrackedRate(locale);
+  const bestMonthlyNeeded = (() => {
+    const months = computed.months;
+    if (months <= 0) return 0;
+    const monthlyRate = best.ratePct / 100 / 12;
+    const growthFactor = Math.pow(1 + monthlyRate, months);
+    const required = computed.targetValue - computed.principalValue * growthFactor;
+    if (required <= 0) return 0;
+    const annuityBase = (growthFactor - 1) / monthlyRate;
+    const annuity = timing === "start" ? annuityBase * (1 + monthlyRate) : annuityBase;
+    return annuity !== 0 ? required / annuity : 0;
+  })();
 
   const copyShareLink = async () => {
     const shareUrl = buildShareUrl({
@@ -441,6 +462,61 @@ export default function SavingsGoalCalculator() {
           </p>
         </Card>
       </div>
+
+      <Card className="p-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          {locale === "en" ? "Progress toward your goal" : "Progreso hacia tu meta"}
+        </p>
+        <div className="mt-4">
+          <ToolChart
+            ariaLabel={
+              locale === "en"
+                ? "Balance growing toward the target amount"
+                : "Balance creciendo hacia el objetivo"
+            }
+            formatValue={formatCurrency}
+            xLabels={[
+              locale === "en" ? "Year 0" : "Año 0",
+              `${locale === "en" ? "Year" : "Año"} ${computed.yearsValue}`,
+            ]}
+            series={[
+              {
+                label: copy.balance,
+                tone: "primary",
+                area: true,
+                values: [
+                  computed.principalValue,
+                  ...computed.schedule.map((p) => p.balance),
+                ],
+              },
+              {
+                label: copy.contributed,
+                tone: "mid",
+                dashed: true,
+                values: [
+                  computed.principalValue,
+                  ...computed.schedule.map((p) => p.contributed),
+                ],
+              },
+              {
+                label: locale === "en" ? "Goal" : "Objetivo",
+                tone: "muted",
+                dashed: true,
+                values: [
+                  computed.targetValue,
+                  ...computed.schedule.map(() => computed.targetValue),
+                ],
+              },
+            ]}
+          />
+        </div>
+      </Card>
+
+      <BestRateNote locale={locale}>
+        {locale === "en"
+          ? `With the best rate we track today (${best.name}, ${best.rateLabel} a year), you would need to contribute ${formatCurrency(bestMonthlyNeeded)} a month to reach ${formatCurrency(computed.targetValue)} in ${computed.yearsValue} years, instead of ${formatCurrency(computed.monthlyNeeded)} at your ${formatPercent(computed.annualReturnValue)} return.`
+          : `Con la mejor tasa que seguimos hoy (${best.name}, ${best.rateLabel} anual), necesitarías aportar ${formatCurrency(bestMonthlyNeeded)} al mes para llegar a ${formatCurrency(computed.targetValue)} en ${computed.yearsValue} años, frente a ${formatCurrency(computed.monthlyNeeded)} con tu rentabilidad del ${formatPercent(computed.annualReturnValue)}.`}
+      </BestRateNote>
 
       <Card className="overflow-hidden">
         <div className="border-b border-border/60 p-6">

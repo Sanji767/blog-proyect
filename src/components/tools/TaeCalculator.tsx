@@ -8,6 +8,12 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLocale } from "@/components/i18n/LocaleProvider";
+import {
+  BestRateNote,
+  ToolBars,
+  bestTrackedRate,
+  useUrlSync,
+} from "@/components/tools/toolShared";
 
 type Compounding = "monthly" | "quarterly" | "yearly";
 
@@ -83,7 +89,7 @@ export default function TaeCalculator() {
           titleSuffix: "(from nominal rate)",
           desc:
             "Convert nominal rate to an effective annual rate based on compounding and estimate yearly interest (with an optional fixed fee).",
-          copyLink: "Copy link",
+          copyLink: "Copy link with my calculation",
           reset: "Reset",
           linkCopied: "Link copied.",
           resetDone: "Values reset.",
@@ -109,7 +115,7 @@ export default function TaeCalculator() {
           titleSuffix: "(desde TIN)",
           desc:
             "Convierte TIN a TAE según la frecuencia de capitalización y estima el interés anual (con comisión fija opcional).",
-          copyLink: "Copiar enlace",
+          copyLink: "Copiar enlace con mi cálculo",
           reset: "Reset",
           linkCopied: "Enlace copiado.",
           resetDone: "Valores restablecidos.",
@@ -143,6 +149,8 @@ export default function TaeCalculator() {
     if (f) setAnnualFee(f);
   }, []);
 
+  useUrlSync({ t: tin, c: compounding, a: amount, f: annualFee });
+
   const computed = useMemo(() => {
     const tinValue = clampNumber(parseNumber(tin, 0), -50, 80);
     const amountValue = clampNumber(parseNumber(amount, 0), 0, 100_000_000);
@@ -167,6 +175,8 @@ export default function TaeCalculator() {
       breakEven,
     };
   }, [amount, annualFee, compounding, tin]);
+
+  const best = bestTrackedRate(locale);
 
   const copyShareLink = async () => {
     const shareUrl = buildShareUrl({
@@ -342,6 +352,32 @@ export default function TaeCalculator() {
           </p>
         </Card>
       </div>
+
+      <Card className="p-7">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
+          {locale === "en" ? "TIN vs APR vs the best rate we track" : "TIN frente a TAE y la mejor tasa que seguimos"}
+        </p>
+        <div className="mt-5">
+          <ToolBars
+            formatValue={formatPercent}
+            bars={[
+              { label: "TIN", value: computed.tinValue, tone: "muted" },
+              { label: locale === "en" ? "APR (TAE)" : "TAE", value: computed.tae, tone: "primary" },
+              {
+                label: `${best.name} (${locale === "en" ? "best we track" : "la mejor que seguimos"})`,
+                value: best.ratePct,
+                tone: "mid",
+              },
+            ]}
+          />
+        </div>
+      </Card>
+
+      <BestRateNote locale={locale}>
+        {locale === "en"
+          ? `On ${formatCurrency(computed.amountValue)}, your ${formatPercent(computed.tae)} APR earns ${formatCurrency(computed.grossInterest)} a year before fees. At the best rate we track today (${best.name}, ${best.rateLabel}), the same amount would earn ${formatCurrency((computed.amountValue * best.ratePct) / 100)} a year.`
+          : `Con ${formatCurrency(computed.amountValue)}, tu TAE del ${formatPercent(computed.tae)} genera ${formatCurrency(computed.grossInterest)} al año antes de comisiones. Con la mejor tasa que seguimos hoy (${best.name}, ${best.rateLabel}), la misma cantidad generaría ${formatCurrency((computed.amountValue * best.ratePct) / 100)} al año.`}
+      </BestRateNote>
 
       <Card className="p-7">
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-muted-foreground">
