@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import Container from "@/components/layout/Container";
+import FreshnessNote from "@/components/trust/FreshnessNote";
+import { ACCEPTANCE_CHECKED_AT } from "@/lib/bankAcceptance";
+import { SAVINGS_RATES_AS_OF } from "@/lib/savingsRates";
 import ExchangeRatesWidget from "@/components/tools/ExchangeRatesWidget";
 import { withLocale } from "@/lib/i18n";
 import { SITE_URL, toJsonLd } from "@/lib/seo";
@@ -177,6 +180,10 @@ export default function HerramientasPageEn() {
             Less noise, more numbers. These tools are free and built for
             readers who want to make better decisions.
           </p>
+          <div className="space-y-1">
+            <FreshnessNote locale="en" label="Savings rates" dateIso={SAVINGS_RATES_AS_OF} />
+            <FreshnessNote locale="en" label="Opening requirements" dateIso={ACCEPTANCE_CHECKED_AT} />
+          </div>
           <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             {[
               { href: "/", label: "Home" },

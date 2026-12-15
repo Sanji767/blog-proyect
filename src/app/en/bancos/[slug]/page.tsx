@@ -9,6 +9,8 @@ import { CURATED_COMPARISON_SLUGS } from "@/lib/curatedComparisons";
 import { getBankEn } from "@/lib/banks-en";
 import Container from "@/components/layout/Container";
 import BankHeroPanel from "@/components/bancos/BankHeroPanel";
+import FreshnessNote from "@/components/trust/FreshnessNote";
+import { BANK_ACCEPTANCE } from "@/lib/bankAcceptance";
 import { formatIsoYmdToEnDate, toJsonLd } from "@/lib/seo";
 
 import {
@@ -348,6 +350,12 @@ export default async function BancoPageEn(
             )}
 
             <h2 className="mb-3 text-sm font-semibold text-muted-foreground">At a glance</h2>
+            <FreshnessNote
+              locale="en"
+              label="Opening requirements"
+              dateIso={BANK_ACCEPTANCE[bank.slug]?.checkedAt}
+              className="mb-4"
+            />
             <dl className="grid grid-cols-1 gap-3 text-sm">
               <InfoRow label="Monthly Fee" value={monthlyFee} />
               <InfoRow label="Card Type" value={cardType} />

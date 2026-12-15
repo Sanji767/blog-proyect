@@ -8,6 +8,8 @@ import { banks, ibanDisplayLabel, type Bank } from "@/lib/banks";
 import { CURATED_COMPARISON_SLUGS } from "@/lib/curatedComparisons";
 import Container from "@/components/layout/Container";
 import BankHeroPanel from "@/components/bancos/BankHeroPanel";
+import FreshnessNote from "@/components/trust/FreshnessNote";
+import { BANK_ACCEPTANCE } from "@/lib/bankAcceptance";
 import { formatIsoYmdToEsDate, toJsonLd } from "@/lib/seo";
 
 import {
@@ -485,6 +487,12 @@ export default async function BancoPage(
             <h2 className="mb-3 text-sm font-semibold text-muted-foreground">
               Resumen rápido
             </h2>
+            <FreshnessNote
+              locale="es"
+              label="Requisitos de apertura"
+              dateIso={BANK_ACCEPTANCE[bank.slug]?.checkedAt}
+              className="mb-4"
+            />
             <dl className="grid grid-cols-1 gap-3 text-sm">
               <InfoRow label="Cuota mensual" value={monthlyFee} />
               <InfoRow label="Tipo de tarjeta" value={cardType} />

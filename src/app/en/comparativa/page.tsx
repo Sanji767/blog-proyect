@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Container from "@/components/layout/Container";
+import FreshnessNote from "@/components/trust/FreshnessNote";
+import { SAVINGS_RATES_AS_OF } from "@/lib/savingsRates";
 import ComparisonHubClient from "@/components/sections/comparar/ComparisonHubClient";
 import { SITE_NAME, SITE_URL, toJsonLd } from "@/lib/seo";
 
@@ -46,6 +48,7 @@ export default function ComparativaPageEn() {
         dangerouslySetInnerHTML={{ __html: toJsonLd(breadcrumbJsonLd) }}
       />
       <Container>
+        <FreshnessNote locale="en" label="Savings ranking rates" dateIso={SAVINGS_RATES_AS_OF} className="mb-6" />
         <ComparisonHubClient />
       </Container>
     </main>

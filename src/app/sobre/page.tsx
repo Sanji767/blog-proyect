@@ -159,6 +159,11 @@ export default function SobrePage() {
           <p className="mt-6 text-xs text-muted-foreground">
             Nota: la información puede cambiar. Revisa siempre la web oficial antes de abrir una cuenta.
           </p>
+          <p className="mt-4 text-sm">
+            <Link href="/metodologia" className="font-semibold text-primary underline-offset-4 hover:underline">
+              Metodología completa: fuentes, auditorías y correcciones
+            </Link>
+          </p>
         </section>
 
         <section className="rounded-2xl border border-border bg-card p-8 text-center shadow-soft md:p-10">

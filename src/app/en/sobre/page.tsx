@@ -153,6 +153,11 @@ export default function SobrePageEn() {
             Note: information can change. Always verify on the official website
             before opening an account.
           </p>
+          <p className="mt-4 text-sm">
+            <Link href="/en/metodologia" className="font-semibold text-primary underline-offset-4 hover:underline">
+              Full methodology: sources, audits and corrections
+            </Link>
+          </p>
         </section>
 
         <section className="rounded-2xl border border-border bg-card p-8 text-center shadow-soft md:p-10">

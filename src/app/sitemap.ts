@@ -39,6 +39,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/privacidad",
     "/cookies",
     "/aviso-afiliados",
+    "/metodologia",
+    "/correcciones",
   ];
 
   const urls: MetadataRoute.Sitemap = [];

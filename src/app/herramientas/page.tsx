@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import Container from "@/components/layout/Container";
+import FreshnessNote from "@/components/trust/FreshnessNote";
+import { ACCEPTANCE_CHECKED_AT } from "@/lib/bankAcceptance";
+import { SAVINGS_RATES_AS_OF } from "@/lib/savingsRates";
 import ExchangeRatesWidget from "@/components/tools/ExchangeRatesWidget";
 import { TOOLS as tools, type Tool } from "@/lib/tools";
 import { SITE_URL, toJsonLd } from "@/lib/seo";
@@ -96,6 +99,10 @@ export default function HerramientasPage() {
             Menos marketing, más números claros. Estas herramientas son gratuitas
             y están pensadas para lectores de FinanzasEU.
           </p>
+          <div className="space-y-1">
+            <FreshnessNote locale="es" label="Tipos de ahorro" dateIso={SAVINGS_RATES_AS_OF} />
+            <FreshnessNote locale="es" label="Requisitos de apertura" dateIso={ACCEPTANCE_CHECKED_AT} />
+          </div>
           <nav className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             {[
               { href: "/", label: "Inicio" },

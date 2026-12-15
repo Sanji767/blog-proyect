@@ -21,7 +21,8 @@ const LINKS_BY_LOCALE = {
     ],
     legal: [
       { label: "Sobre", href: "/sobre" },
-      { label: "Metodología", href: "/sobre#metodologia" },
+      { label: "Metodología", href: "/metodologia" },
+      { label: "Correcciones", href: "/correcciones" },
       { label: "Aviso de afiliados", href: "/aviso-afiliados" },
       { label: "Privacidad", href: "/privacidad" },
       { label: "Términos", href: "/terminos" },
@@ -49,7 +50,8 @@ const LINKS_BY_LOCALE = {
     ],
     legal: [
       { label: "About", href: "/sobre" },
-      { label: "Methodology", href: "/sobre#metodologia" },
+      { label: "Methodology", href: "/metodologia" },
+      { label: "Corrections", href: "/correcciones" },
       { label: "Affiliate disclosure", href: "/aviso-afiliados" },
       { label: "Privacy", href: "/privacidad" },
       { label: "Terms", href: "/terminos" },
