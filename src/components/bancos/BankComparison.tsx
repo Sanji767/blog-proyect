@@ -252,12 +252,12 @@ export default function BankComparison({
             ) : null}
           </p>
           <label className="flex shrink-0 items-center gap-1.5">
-            <span>{copy.sortLabel}:</span>
+            <span className="hidden sm:inline">{copy.sortLabel}:</span>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
               aria-label={copy.sortLabel}
-              className="h-8 max-w-[10.5rem] rounded-full border border-border bg-card px-2.5 text-xs font-medium text-foreground outline-none focus:border-primary-accent sm:max-w-none"
+              className="h-8 max-w-[9.5rem] rounded-full border border-border bg-card px-2.5 text-xs font-medium text-foreground outline-none focus:border-primary-accent sm:max-w-none"
             >
               {(Object.keys(copy.sorts) as SortKey[]).map((key) => (
                 <option key={key} value={key}>
