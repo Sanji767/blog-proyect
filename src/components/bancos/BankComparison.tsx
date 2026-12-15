@@ -195,25 +195,69 @@ export default function BankComparison({
 
   return (
     <div>
-      <div className="sticky top-14 z-30 -mx-4 border-b border-border bg-background/95 px-4 py-3 backdrop-blur md:top-16 md:mx-0 md:rounded-2xl md:border md:px-4">
-        <div className="flex items-center gap-2">
-          <label className="relative min-w-0 flex-1">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              type="search"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={copy.searchPlaceholder}
-              className="h-10 w-full rounded-full border border-border bg-card pl-9 pr-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary-accent"
-            />
-          </label>
-          <label className="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
-            <span className="hidden sm:inline">{copy.sortLabel}:</span>
+      <div className="sticky top-14 z-30 -mx-4 border-b border-border bg-background/95 px-4 py-2.5 backdrop-blur md:top-16 md:mx-0 md:rounded-2xl md:border md:p-4">
+        <label className="relative block">
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={copy.searchPlaceholder}
+            className="h-10 w-full rounded-full border border-border bg-card pl-10 pr-3 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary-accent"
+          />
+        </label>
+        <div className="relative mt-2">
+          <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:flex-wrap md:overflow-visible md:px-0">
+            {FILTER_KEYS.map((key) => {
+              const on = active.has(key);
+              return (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => toggle(key)}
+                  aria-pressed={on}
+                  className={
+                    on
+                      ? "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
+                      : "inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:border-primary-accent"
+                  }
+                >
+                  {on ? <Check className="h-3 w-3" /> : null}
+                  {copy.filters[key]}
+                </button>
+              );
+            })}
+          </div>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 -right-4 w-10 bg-gradient-to-l from-background to-transparent md:hidden"
+          />
+        </div>
+        <div className="mt-2 flex items-center justify-between gap-3 text-xs text-muted-foreground">
+          <p className="flex min-w-0 items-center gap-2.5">
+            <span className="whitespace-nowrap font-medium text-foreground">
+              {copy.results(visible.length, banks.length)}
+            </span>
+            {active.size > 0 || query ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setActive(new Set());
+                  setQuery("");
+                }}
+                className="whitespace-nowrap font-semibold text-primary-text underline underline-offset-2"
+              >
+                {copy.clear}
+              </button>
+            ) : null}
+          </p>
+          <label className="flex shrink-0 items-center gap-1.5">
+            <span>{copy.sortLabel}:</span>
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value as SortKey)}
               aria-label={copy.sortLabel}
-              className="h-10 max-w-[9.5rem] rounded-full border border-border bg-card px-2.5 text-xs font-medium text-foreground outline-none focus:border-primary-accent sm:max-w-none"
+              className="h-8 max-w-[10.5rem] rounded-full border border-border bg-card px-2.5 text-xs font-medium text-foreground outline-none focus:border-primary-accent sm:max-w-none"
             >
               {(Object.keys(copy.sorts) as SortKey[]).map((key) => (
                 <option key={key} value={key}>
@@ -223,47 +267,7 @@ export default function BankComparison({
             </select>
           </label>
         </div>
-        <div className="mt-2.5 flex flex-wrap gap-1.5">
-          {FILTER_KEYS.map((key) => {
-            const on = active.has(key);
-            return (
-              <button
-                key={key}
-                type="button"
-                onClick={() => toggle(key)}
-                aria-pressed={on}
-                className={
-                  on
-                    ? "inline-flex items-center gap-1 rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
-                    : "inline-flex items-center gap-1 rounded-full border border-border bg-card px-3 py-1.5 text-xs font-medium text-foreground hover:border-primary-accent"
-                }
-              >
-                {on ? <Check className="h-3 w-3" /> : null}
-                {copy.filters[key]}
-              </button>
-            );
-          })}
-        </div>
       </div>
-
-      <p className="mt-4 flex items-center gap-3 text-xs text-muted-foreground">
-        <span>
-          {copy.results(visible.length, banks.length)} · {copy.sortLabel}:{" "}
-          {copy.sorts[sort].toLowerCase()}
-        </span>
-        {active.size > 0 || query ? (
-          <button
-            type="button"
-            onClick={() => {
-              setActive(new Set());
-              setQuery("");
-            }}
-            className="font-semibold text-primary-text underline underline-offset-2"
-          >
-            {copy.clear}
-          </button>
-        ) : null}
-      </p>
 
       {visible.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-border bg-card p-6 text-center text-sm text-muted-foreground">
