@@ -510,7 +510,7 @@ export default function IbanClient() {
               transition={{ duration: 0.35, ease: "easeOut" }}
               className="mt-8 overflow-hidden rounded-2xl border border-border bg-card shadow-soft"
             >
-              <div className="flex flex-wrap items-center gap-6 border-b-2 border-border p-6 md:p-8">
+              <div className="flex flex-col gap-5 border-b-2 border-border p-6 sm:flex-row sm:flex-wrap sm:items-center sm:gap-6 md:p-8">
                 <div
                   aria-hidden
                   className="flex h-16 w-20 shrink-0 items-center justify-center rounded-xl bg-secondary font-mono text-2xl font-black tracking-widest text-accent"
@@ -534,7 +534,7 @@ export default function IbanClient() {
                     </span>
                   </p>
                 </div>
-                <div className="flex items-center gap-2 rounded-2xl bg-accent px-5 py-3 text-accent-foreground">
+                <div className="flex w-fit items-center gap-2 rounded-2xl bg-accent px-5 py-3 text-accent-foreground">
                   <Check className="h-6 w-6" />
                   <span className="text-sm font-black uppercase tracking-[0.14em]">
                     {copy.valid}
