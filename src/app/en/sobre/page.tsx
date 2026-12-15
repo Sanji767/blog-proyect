@@ -155,6 +155,33 @@ export default function SobrePageEn() {
           </p>
         </section>
 
+        <section className="rounded-2xl border border-border bg-card p-8 text-center shadow-soft md:p-10">
+          <h2 className="text-2xl font-black tracking-tight">Built by Mohamed Elabyad</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            FinanzasEU is designed, built and maintained by Mohamed Elabyad, a
+            frontend developer working with React and Next.js. Need a fast,
+            elegant website — or a bug fixed in yours? You can hire him on{" "}
+            <a
+              href="https://www.fiverr.com/mohamedel872"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Fiverr
+            </a>{" "}
+            or{" "}
+            <a
+              href="https://contra.com/mohamedelabyad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Contra
+            </a>
+            .
+          </p>
+        </section>
+
         <section className="flex flex-col items-center gap-3 text-center">
           <Button asChild variant="outline" className="gap-2">
             <Link href={withLocale("/aviso-afiliados", locale)}>

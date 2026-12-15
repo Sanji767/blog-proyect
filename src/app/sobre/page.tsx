@@ -161,6 +161,34 @@ export default function SobrePage() {
           </p>
         </section>
 
+        <section className="rounded-2xl border border-border bg-card p-8 text-center shadow-soft md:p-10">
+          <h2 className="text-2xl font-black tracking-tight">Creado por Mohamed Elabyad</h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            FinanzasEU está diseñado, construido y mantenido por Mohamed
+            Elabyad, desarrollador frontend especializado en React y Next.js.
+            ¿Necesitas una web rápida y elegante, o arreglar un fallo en la
+            tuya? Puedes contratarle en{" "}
+            <a
+              href="https://www.fiverr.com/mohamedel872"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Fiverr
+            </a>{" "}
+            o en{" "}
+            <a
+              href="https://contra.com/mohamedelabyad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary underline-offset-4 hover:underline"
+            >
+              Contra
+            </a>
+            .
+          </p>
+        </section>
+
         <section className="flex flex-col items-center gap-3 text-center">
           <Button asChild variant="outline" className="gap-2">
             <Link href="/aviso-afiliados">

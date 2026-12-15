@@ -35,6 +35,7 @@ const LINKS_BY_LOCALE = {
       legal: "Legal",
       follow: "Síguenos",
       affiliateNote: "Algunos enlaces pueden ser de afiliados. No cambia el análisis.",
+      hire: "Creado por Mohamed Elabyad · Contrátame — desarrollo React y Next.js:",
     },
   },
   en: {
@@ -62,6 +63,7 @@ const LINKS_BY_LOCALE = {
       legal: "Legal",
       follow: "Follow us",
       affiliateNote: "Some links may be affiliate links. It doesn’t change the analysis.",
+      hire: "Built by Mohamed Elabyad · Hire me — React & Next.js development:",
     },
   },
 } as const;
@@ -152,6 +154,26 @@ export default function Footer() {
         <div className="mt-14 border-t-2 border-secondary-foreground/10 pt-8 text-sm text-secondary-foreground/70 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <p>
             © {year} <span className="font-semibold text-secondary-foreground">{siteName}</span>
+          </p>
+          <p className="text-xs">
+            {content.copy.hire}{" "}
+            <a
+              href="https://www.fiverr.com/mohamedel872"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary-light hover:text-accent transition-colors"
+            >
+              Fiverr
+            </a>
+            {" · "}
+            <a
+              href="https://contra.com/mohamedelabyad"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-primary-light hover:text-accent transition-colors"
+            >
+              Contra
+            </a>
           </p>
           <p className="text-xs">
             {content.copy.affiliateNote}
