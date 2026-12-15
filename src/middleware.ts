@@ -32,6 +32,13 @@ const BOT_PATTERN =
 export function middleware(request: NextRequest) {
   const response = NextResponse.next();
 
+  // Embed routes (/embed/iban, /en/embed/iban) run in third-party iframes
+  // with a no-cookies promise: never set the language-suggestion cookie.
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith("/embed/") || pathname.startsWith("/en/embed/")) {
+    return response;
+  }
+
   // Crawlers never get the language prompt.
   const userAgent = request.headers.get("user-agent") ?? "";
   if (BOT_PATTERN.test(userAgent)) return response;
