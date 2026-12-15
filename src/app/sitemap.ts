@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-import { banks } from "@/lib/banks";
+import { banks, publishedBanks } from "@/lib/banks";
 import { getAllPostPreviews, getCategories } from "@/lib/blog";
 import { CURATED_COMPARISON_SLUGS } from "@/lib/curatedComparisons";
 import { ebooks } from "@/lib/ebooks-data";
@@ -85,6 +85,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     urls.push({ url: toUrl(pair.es), lastModified: now, alternates });
     urls.push({ url: toUrl(pair.en), lastModified: now, alternates });
+  }
+
+  // BIC/SWIFT pages (/bic, /bic/[bank], /en/bic, /en/bic/[bank]).
+  urls.push(
+    {
+      url: toUrl("/bic"),
+      lastModified: now,
+      alternates: { languages: { es: toUrl("/bic"), en: toUrl("/en/bic") } },
+    },
+    {
+      url: toUrl("/en/bic"),
+      lastModified: now,
+      alternates: { languages: { es: toUrl("/bic"), en: toUrl("/en/bic") } },
+    },
+  );
+  for (const bank of publishedBanks) {
+    const alternates = {
+      languages: {
+        es: toUrl(`/bic/${bank.slug}`),
+        en: toUrl(`/en/bic/${bank.slug}`),
+      },
+    } satisfies NonNullable<MetadataRoute.Sitemap[number]["alternates"]>;
+    urls.push({ url: toUrl(`/bic/${bank.slug}`), lastModified: now, alternates });
+    urls.push({ url: toUrl(`/en/bic/${bank.slug}`), lastModified: now, alternates });
   }
 
   // IBAN-per-country pages (/iban/es, /en/iban/es, ...), static content.

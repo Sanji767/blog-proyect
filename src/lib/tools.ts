@@ -38,6 +38,13 @@ export const TOOLS: Tool[] = [
     featured: true,
   },
   {
+    href: "/bic",
+    label: "Códigos BIC/SWIFT",
+    meta: "Verificados en webs oficiales",
+    desc: "El BIC/SWIFT de cada banco que comparamos, con fecha de comprobación. Dentro de SEPA basta el IBAN; el BIC es para transferencias internacionales.",
+    category: "Banca",
+  },
+  {
     href: "/herramientas/tae",
     label: "Calculadora TAE",
     meta: "Desde TIN + capitalización",
