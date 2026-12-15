@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 
 import IbanClient from "@/app/iban/IbanClient";
 import IbanCountryLinks from "@/components/iban/IbanCountryLinks";
+import IbanGuideContent, { IBAN_FAQ } from "@/components/iban/IbanGuideContent";
 import { DEFAULT_OG_IMAGE_URL, SITE_LOGO_URL, SITE_NAME, SITE_URL, toJsonLd } from "@/lib/seo";
 
-const TITLE = "SEPA IBAN Scanner (free)";
+const TITLE = "Free IBAN validator: check country, bank and SEPA";
 const DESCRIPTION =
-  "Validate an IBAN in seconds: length, country, SEPA and (when available) the bank. Includes bulk mode, history and a share link/QR.";
+  "Check whether an IBAN is valid and why: country, length, check digits, SEPA and issuing bank. 100% in your browser, the IBAN is never sent to a server. Bulk mode included.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -37,7 +38,7 @@ export default function IbanPageEn() {
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/en` },
-      { "@type": "ListItem", position: 2, name: "IBAN Scanner", item: pageUrl },
+      { "@type": "ListItem", position: 2, name: "IBAN validator", item: pageUrl },
     ],
   };
 
@@ -45,7 +46,7 @@ export default function IbanPageEn() {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "@id": `${pageUrl}#app`,
-    name: "IBAN Scanner",
+    name: "IBAN validator",
     applicationCategory: "FinanceApplication",
     operatingSystem: "Web",
     url: pageUrl,
@@ -63,33 +64,11 @@ export default function IbanPageEn() {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    inLanguage: "en-US",
-    mainEntity: [
-      {
-        "@type": "Question",
-        name: "Does this validator move money or access my bank account?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "No. It only validates the IBAN format and shows public information (country, length, SEPA and, when available, the bank).",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "What does it mean for an IBAN to be SEPA?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "It means the IBAN belongs to the SEPA area and can be used for SEPA transfers, as long as the bank supports the service and the account is active.",
-        },
-      },
-      {
-        "@type": "Question",
-        name: "Can I validate multiple IBANs at once?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Enable bulk mode and paste one IBAN per line to validate several at once.",
-        },
-      },
-    ],
+    mainEntity: IBAN_FAQ.en.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
   };
 
   return (
@@ -109,6 +88,7 @@ export default function IbanPageEn() {
 
       <IbanClient />
       <IbanCountryLinks locale="en" />
+      <IbanGuideContent locale="en" />
     </section>
   );
 }
