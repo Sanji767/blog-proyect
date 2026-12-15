@@ -270,7 +270,7 @@ export default function BankComparison({
           {copy.empty}
         </p>
       ) : (
-        <section className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((bank) => (
             <BankCard key={bank.slug} bank={bank} locale={locale} />
           ))}
@@ -299,7 +299,7 @@ function BankCard({
   ];
 
   return (
-    <article className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-soft">
+    <article className="flex min-w-0 flex-col rounded-2xl border border-border bg-card p-5 shadow-soft">
       <header className="flex items-center gap-3">
         <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-border bg-white">
           <Image
@@ -384,7 +384,7 @@ function Fact({
     <div className="flex items-baseline justify-between gap-3">
       <dt className="shrink-0 text-xs text-muted-foreground">{label}</dt>
       <dd
-        className={`text-right text-[13px] ${
+        className={`min-w-0 break-words text-right text-[13px] ${
           highlight
             ? "font-semibold text-primary-text"
             : "font-medium text-foreground"
