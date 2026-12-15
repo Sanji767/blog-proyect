@@ -13,8 +13,12 @@ import { LocaleProvider } from "@/components/i18n/LocaleProvider";
 export default function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isStudio = pathname?.startsWith("/studio");
+  // Embed routes (/embed/iban, /en/embed/iban) render inside third-party
+  // iframes: no header, footer, cookie banner or prompts — just the widget.
+  const isEmbed =
+    pathname?.startsWith("/embed/") || pathname?.startsWith("/en/embed/");
 
-  if (isStudio) {
+  if (isStudio || isEmbed) {
     return <main className="min-h-screen">{children}</main>;
   }
 

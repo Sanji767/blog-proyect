@@ -34,6 +34,31 @@ export default function IbanCountryLinks({ locale }: { locale: "es" | "en" }) {
           );
         })}
       </ul>
+      <p className="mt-8 max-w-3xl leading-relaxed text-muted-foreground">
+        {es ? (
+          <>
+            ¿Tienes una web o un blog?{" "}
+            <Link
+              href="/herramientas/widget-iban"
+              className="font-semibold text-foreground underline-offset-4 hover:underline"
+            >
+              Incrusta este comprobador de IBAN gratis
+            </Link>{" "}
+            con un iframe, sin cookies ni rastreo para tus visitantes.
+          </>
+        ) : (
+          <>
+            Run a website or blog?{" "}
+            <Link
+              href="/en/herramientas/iban-widget"
+              className="font-semibold text-foreground underline-offset-4 hover:underline"
+            >
+              Embed this IBAN checker for free
+            </Link>{" "}
+            with an iframe, no cookies or tracking for your visitors.
+          </>
+        )}
+      </p>
     </Container>
   );
 }

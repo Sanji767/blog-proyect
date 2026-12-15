@@ -67,6 +67,13 @@ const tools: Tool[] = [
     featured: true,
   },
   {
+    href: "/herramientas/iban-widget",
+    label: "IBAN widget for your website",
+    meta: "Free · no cookies, no tracking",
+    desc: "Embed the IBAN checker on your website or blog with an iframe: country, length, mod-97 and SEPA for 51 countries.",
+    category: "Banking",
+  },
+  {
     href: "/herramientas/tae",
     label: "APR/APY calculator",
     meta: "From nominal rate + compounding",

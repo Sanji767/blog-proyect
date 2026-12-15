@@ -6,24 +6,14 @@
 
 import { useMemo, useState } from "react";
 
+import { mod97 } from "@/lib/ibanValidate";
+
 type Props = {
   code: string;
   length: number;
   countryName: string;
   locale: "es" | "en";
 };
-
-function mod97(value: string): number {
-  let remainder = 0;
-  for (const ch of value) {
-    const digits =
-      ch >= "0" && ch <= "9" ? ch : String(ch.charCodeAt(0) - 55);
-    for (const d of digits) {
-      remainder = (remainder * 10 + (d.charCodeAt(0) - 48)) % 97;
-    }
-  }
-  return remainder;
-}
 
 export default function IbanCountryChecker({
   code,

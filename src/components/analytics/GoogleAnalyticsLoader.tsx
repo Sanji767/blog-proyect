@@ -23,7 +23,16 @@ export default function GoogleAnalyticsLoader({ gaId }: { gaId: string }) {
   const [enabled, setEnabled] = useState(false);
   const didInitRef = useRef(false);
 
+  // Embed routes never load analytics, even with prior consent on this
+  // domain: the widget promise is no tracking, no cookies.
+  const isEmbed =
+    pathname?.startsWith("/embed/") || pathname?.startsWith("/en/embed/");
+
   useEffect(() => {
+    if (isEmbed) {
+      setEnabled(false);
+      return;
+    }
     const sync = () => {
       // Opt-in (GDPR/ePrivacy): GA4 solo se activa tras consentimiento
       // explícito (true). En la primera visita el consentimiento es null y
@@ -40,7 +49,7 @@ export default function GoogleAnalyticsLoader({ gaId }: { gaId: string }) {
       window.removeEventListener(COOKIE_ANALYTICS_CONSENT_KEY, sync);
       window.removeEventListener(COOKIE_CONSENT_EVENT, sync);
     };
-  }, [gaId]);
+  }, [gaId, isEmbed]);
 
   const pagePath = useMemo(() => {
     const query = searchParams?.toString();
@@ -64,7 +73,7 @@ export default function GoogleAnalyticsLoader({ gaId }: { gaId: string }) {
     });
   }, [enabled, gaId, pagePath]);
 
-  if (!enabled) return null;
+  if (isEmbed || !enabled) return null;
   return (
     <>
       <GoogleAnalytics gaId={gaId} />

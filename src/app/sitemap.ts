@@ -73,6 +73,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       es: "/herramientas/que-banco-me-acepta",
       en: "/en/herramientas/which-bank-will-accept-me",
     },
+    {
+      es: "/herramientas/widget-iban",
+      en: "/en/herramientas/iban-widget",
+    },
   ];
 
   for (const pair of localizedSlugPaths) {

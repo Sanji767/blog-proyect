@@ -250,6 +250,23 @@ const nextConfig = {
       "upgrade-insecure-requests",
     ].join("; ");
 
+    // CSP para las rutas embed (/embed/iban, /en/embed/iban): el widget
+    // está pensado para iframes de terceros, así que frame-ancestors es
+    // abierto SOLO aquí; sin dominios de analítica (no carga GA ni cookies).
+    const cspEmbed = [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "style-src 'self' 'unsafe-inline'",
+      "img-src 'self' data:",
+      "font-src 'self'",
+      "connect-src 'self'",
+      "object-src 'none'",
+      "base-uri 'self'",
+      "form-action 'self'",
+      "frame-ancestors *",
+      "upgrade-insecure-requests",
+    ].join("; ");
+
     const common = [
       { key: "X-Content-Type-Options", value: "nosniff" },
       { key: "X-Frame-Options", value: "DENY" },
@@ -284,6 +301,26 @@ const nextConfig = {
         headers: [
           ...common,
           { key: "Content-Security-Policy", value: cspStudio },
+        ],
+      },
+      // Embed: última regla para ganar a la general. X-Frame-Options no
+      // tiene valor "permitir todo" estándar; ALLOWALL es ignorado por los
+      // navegadores modernos, que aplican frame-ancestors * de la CSP
+      // (la CSP prevalece sobre X-Frame-Options cuando ambas existen).
+      {
+        source: "/embed/:path*",
+        headers: [
+          ...common,
+          { key: "X-Frame-Options", value: "ALLOWALL" },
+          { key: "Content-Security-Policy", value: cspEmbed },
+        ],
+      },
+      {
+        source: "/en/embed/:path*",
+        headers: [
+          ...common,
+          { key: "X-Frame-Options", value: "ALLOWALL" },
+          { key: "Content-Security-Policy", value: cspEmbed },
         ],
       },
     ];
