@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import IbanClient from "./IbanClient";
+import IbanCountryLinks from "@/components/iban/IbanCountryLinks";
 import { DEFAULT_OG_IMAGE_URL, SITE_LOGO_URL, SITE_NAME, SITE_URL, toJsonLd } from "@/lib/seo";
 
 const TITLE = "IBAN Scanner SEPA (gratis)";
@@ -106,6 +107,7 @@ export default function IbanPage() {
       />
 
       <IbanClient />
+      <IbanCountryLinks locale="es" />
     </section>
   );
 }

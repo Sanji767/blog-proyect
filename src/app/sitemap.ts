@@ -4,6 +4,7 @@ import { banks } from "@/lib/banks";
 import { getAllPostPreviews, getCategories } from "@/lib/blog";
 import { CURATED_COMPARISON_SLUGS } from "@/lib/curatedComparisons";
 import { ebooks } from "@/lib/ebooks-data";
+import { IBAN_COUNTRIES } from "@/lib/ibanCountries";
 import { type Locale, withLocale } from "@/lib/i18n";
 import { vlogPreviews } from "@/lib/vlogs";
 
@@ -82,6 +83,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     urls.push({ url: toUrl(pair.es), lastModified: now, alternates });
     urls.push({ url: toUrl(pair.en), lastModified: now, alternates });
+  }
+
+  // IBAN-per-country pages (/iban/es, /en/iban/es, ...), static content.
+  for (const country of IBAN_COUNTRIES) {
+    const slug = country.code.toLowerCase();
+    const alternates = {
+      languages: {
+        es: toUrl(`/iban/${slug}`),
+        en: toUrl(`/en/iban/${slug}`),
+      },
+    } satisfies NonNullable<MetadataRoute.Sitemap[number]["alternates"]>;
+
+    urls.push({ url: toUrl(`/iban/${slug}`), lastModified: now, alternates });
+    urls.push({ url: toUrl(`/en/iban/${slug}`), lastModified: now, alternates });
   }
 
   const postsEs = await getAllPostPreviews("es");
