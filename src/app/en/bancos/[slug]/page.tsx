@@ -8,6 +8,7 @@ import { banks, ibanDisplayLabel, type Bank } from "@/lib/banks";
 import { CURATED_COMPARISON_SLUGS } from "@/lib/curatedComparisons";
 import { getBankEn } from "@/lib/banks-en";
 import Container from "@/components/layout/Container";
+import BankHeroPanel from "@/components/bancos/BankHeroPanel";
 import { formatIsoYmdToEnDate, toJsonLd } from "@/lib/seo";
 
 import {
@@ -337,7 +338,13 @@ export default async function BancoPageEn(
                 <Image src={heroImage} alt={name} fill className="object-cover" />
               </div>
             ) : (
-              <div className="mb-4 h-40 rounded-2xl border border-border bg-muted/40" />
+              <BankHeroPanel
+                name={name}
+                logo={logo}
+                subtitle={`${country}${
+                  ibanDisplayLabel(bank) ? ` · IBAN ${ibanDisplayLabel(bank)}` : ""
+                }`}
+              />
             )}
 
             <h2 className="mb-3 text-sm font-semibold text-muted-foreground">At a glance</h2>

@@ -7,6 +7,7 @@ import type React from "react";
 import { banks, ibanDisplayLabel, type Bank } from "@/lib/banks";
 import { CURATED_COMPARISON_SLUGS } from "@/lib/curatedComparisons";
 import Container from "@/components/layout/Container";
+import BankHeroPanel from "@/components/bancos/BankHeroPanel";
 import { formatIsoYmdToEsDate, toJsonLd } from "@/lib/seo";
 
 import {
@@ -472,7 +473,13 @@ export default async function BancoPage(
                 />
               </div>
             ) : (
-              <div className="mb-4 h-40 rounded-2xl border border-border bg-muted/40" />
+              <BankHeroPanel
+                name={name}
+                logo={logoSrc}
+                subtitle={`${country}${
+                  ibanDisplayLabel(bank) ? ` · IBAN ${ibanDisplayLabel(bank)}` : ""
+                }`}
+              />
             )}
 
             <h2 className="mb-3 text-sm font-semibold text-muted-foreground">
