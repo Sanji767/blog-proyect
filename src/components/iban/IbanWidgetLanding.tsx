@@ -158,7 +158,7 @@ export default function IbanWidgetLanding({
       </header>
 
       <section className="grid items-start gap-8 lg:grid-cols-2">
-        <div className="space-y-3">
+        <div className="min-w-0 space-y-3">
           <h2 className="text-xl font-black tracking-tight">
             {copy.previewTitle}
           </h2>
@@ -175,7 +175,7 @@ export default function IbanWidgetLanding({
           </div>
         </div>
 
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <h2 className="text-xl font-black tracking-tight">
             {copy.snippetTitle}
           </h2>
@@ -203,7 +203,7 @@ export default function IbanWidgetLanding({
               </button>
             ))}
           </div>
-          <pre className="overflow-x-auto rounded-2xl bg-secondary p-5 text-[13px] leading-relaxed text-secondary-foreground shadow-soft">
+          <pre className="max-w-full overflow-x-auto rounded-2xl bg-secondary p-5 text-[13px] leading-relaxed text-secondary-foreground shadow-soft">
             <code>{snippet}</code>
           </pre>
           <button
