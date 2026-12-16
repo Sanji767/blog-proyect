@@ -81,6 +81,7 @@ export const CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
   tarjetas: { es: "Tarjetas", en: "Cards" },
   ahorro: { es: "Ahorro", en: "Savings" },
   inversion: { es: "Inversión", en: "Investing" },
+  acciones: { es: "Acciones", en: "Stocks" },
   fiscalidad: { es: "Fiscalidad", en: "Taxes" },
   vivienda: { es: "Vivienda", en: "Housing" },
   accounts: { es: "Cuentas", en: "Accounts" },
@@ -88,6 +89,7 @@ export const CATEGORY_LABELS: Record<string, Record<Locale, string>> = {
   cards: { es: "Tarjetas", en: "Cards" },
   savings: { es: "Ahorro", en: "Savings" },
   investing: { es: "Inversión", en: "Investing" },
+  stocks: { es: "Acciones", en: "Stocks" },
   taxes: { es: "Fiscalidad", en: "Taxes" },
   housing: { es: "Vivienda", en: "Housing" },
 };

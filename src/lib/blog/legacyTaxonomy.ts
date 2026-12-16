@@ -42,10 +42,12 @@ export const LEGACY_CATEGORIES: Record<Locale, Record<string, string>> = {
     "planificación financiera": "finanzas",
     "seguridad bancaria": "bancos",
     "seguridad y tarjetas": "tarjetas",
+    "stocks": "acciones",
     "tarjetas de viaje": "tarjetas",
     "tarjetas y recompensas": "tarjetas",
   },
   en: {
+    "acciones": "stocks",
     "ahorro": "savings",
     "bancos": "banking",
     "banking security": "banking",
