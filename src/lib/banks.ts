@@ -1106,7 +1106,7 @@ export const banks: Bank[] = [
     logo: "/logos/trade-republic.svg",
     tagline: "Banco alemán con cuenta remunerada, inversión y tarjeta en una sola app",
     description:
-      "Banco alemán con licencia completa (BaFin) y sucursal en España, con IBAN español y Bizum. Remunera el efectivo al tipo del BCE (2,50%; nuevos clientes 4% hasta 20.000 € hasta el 1 de marzo de 2027). Planes de ahorro en ETF sin comisiones, órdenes a 1 € y tarjeta con 1% de Saveback.",
+      "Banco alemán con licencia completa (BaFin) y sucursal en España, con IBAN español y Bizum. Remunera el efectivo al tipo del BCE (2,75% desde el 23 de diciembre de 2026; nuevos clientes 4% hasta 20.000 € hasta el 1 de marzo de 2027). Planes de ahorro en ETF sin comisiones, órdenes a 1 € y tarjeta con 1% de Saveback.",
     country: "Alemania",
     headquarters: "Berlín",
     ibanCountry: "España",
@@ -1469,7 +1469,7 @@ export const banks: Bank[] = [
     shortName: "Trading 212",
     logo: "/logos/trading212.svg",
     tagline: "Cuenta con remuneración diaria en efectivo e inversión sin comisiones",
-    description: "Plataforma de inversión británica y europea con licencia FCA, CySEC y BaFin. Intereses diarios sobre el saldo no invertido (2,80% anual en EUR en Trading 212 EU GmbH hasta 100.000 € por cuenta y 2,50% en Trading 212 Markets Ltd; variable) y tarjeta de débito Mastercard sin comisión de cambio de divisa.",
+    description: "Plataforma de inversión británica y europea con licencia FCA, CySEC y BaFin. Intereses diarios sobre el saldo no invertido (2,80% anual en EUR en Trading 212 EU GmbH hasta 100.000 € por cuenta y 2,75% en Trading 212 Markets Ltd desde el 23 de diciembre de 2026; variable) y tarjeta de débito Mastercard sin comisión de cambio de divisa.",
     country: "Reino Unido / Chipre",
     headquarters: "Londres",
     ibanCountry: "No aplica",

@@ -21,12 +21,12 @@ export const SAVINGS_RANKING: RankedBank[] = [
   {
     slug: "trading-212",
     rate: "2.80%",
-    rateNote: { es: "Trading 212 EU GmbH, hasta 100.000 € por cuenta; 2,50% en Trading 212 Markets Ltd", en: "Trading 212 EU GmbH, up to €100,000 per account; 2.50% at Trading 212 Markets Ltd" },
+    rateNote: { es: "Trading 212 EU GmbH, hasta 100.000 € por cuenta; 2,75% en Trading 212 Markets Ltd", en: "Trading 212 EU GmbH, up to €100,000 per account; 2.75% at Trading 212 Markets Ltd" },
     productType: { es: "Efectivo en bróker", en: "Cash at broker" },
   },
   {
     slug: "trade-republic",
-    rate: "2.50%",
+    rate: "2.75%",
     rateNote: { es: "Promo: 4% nuevos clientes hasta 20.000 €, hasta 1 mar 2027", en: "Promo: 4% for new clients up to €20,000 until 1 Mar 2027" },
     productType: { es: "Efectivo en bróker-banco", en: "Cash at broker-bank" },
   },

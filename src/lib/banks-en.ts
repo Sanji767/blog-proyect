@@ -638,7 +638,7 @@ export const BANK_EN_OVERRIDES: Record<string, BankEnOverride> = {
   "trade-republic": {
     tagline: "German bank with an interest-bearing account, investing and card in one app",
     description:
-      "German bank with a full licence (BaFin) and a branch in Spain, with Spanish IBAN and Bizum. Pays interest on cash at the ECB rate (2.50%; new clients 4% up to €20,000 until 1 March 2027). Commission-free ETF savings plans, €1 orders and a card with 1% Saveback.",
+      "German bank with a full licence (BaFin) and a branch in Spain, with Spanish IBAN and Bizum. Pays interest on cash at the ECB rate (2.75% since 23 December 2026; new clients 4% up to €20,000 until 1 March 2027). Commission-free ETF savings plans, €1 orders and a card with 1% Saveback.",
     country: "Germany",
     headquarters: "Berlin",
     ibanCountry: "Spain",
@@ -806,7 +806,7 @@ export const BANK_EN_OVERRIDES: Record<string, BankEnOverride> = {
   "trading-212": {
     tagline: "Account with daily interest on cash and commission-free investing",
     description:
-      "British and European investment platform licensed by the FCA, CySEC and BaFin. Daily interest on uninvested cash (2.80% a year in EUR at Trading 212 EU GmbH on up to €100,000 per account and 2.50% at Trading 212 Markets Ltd; variable) and a Mastercard debit card with no FX fee.",
+      "British and European investment platform licensed by the FCA, CySEC and BaFin. Daily interest on uninvested cash (2.80% a year in EUR at Trading 212 EU GmbH on up to €100,000 per account and 2.75% at Trading 212 Markets Ltd since 23 December 2026; variable) and a Mastercard debit card with no FX fee.",
     country: "United Kingdom / Cyprus",
     headquarters: "London",
     ibanCountry: "Not applicable",
