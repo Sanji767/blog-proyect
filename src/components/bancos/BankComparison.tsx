@@ -195,7 +195,7 @@ export default function BankComparison({
 
   return (
     <div>
-      <div className="sticky top-14 z-30 -mx-4 border-b border-border bg-background/95 px-4 py-2.5 backdrop-blur md:top-16 md:mx-0 md:rounded-2xl md:border md:p-4">
+      <div className="sticky top-20 z-30 -mx-4 border-b border-border bg-background/95 px-4 py-2.5 backdrop-blur md:top-[5.5rem] md:mx-0 md:rounded-2xl md:border md:p-4">
         <label className="relative block">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <input

@@ -19,11 +19,14 @@ type YieldItem = {
   note?: { es: string; en: string };
 };
 
-// Date the rates below were last verified against each provider's official
-// terms. Rates are variable — update this const (and the numbers) monthly.
-const RATES_AS_OF = "2026-11-20";
-
-// Rates verified 2026-11-20 against official sources (see CHANGES.md).
+// Date the rates below were last updated. Rates are variable — update
+// this const (and the numbers) monthly. Trade Republic (2.75% from
+// 2026-12-23, ECB deposit rate), MyInvestor new-client note (2.75% TAE,
+// official release 2026-12-22) and N26 Standard/Metal checked 2026-12-28;
+// Revolut note still from the 2026-11-20 verification — its official pages
+// currently conflict (1.15% vs up to 2.75% Standard), re-verify before
+// changing it.
+const RATES_AS_OF = "2026-12-28";
 // Single number per bank = the unconditional rate a new free-plan customer
 // actually earns on the bulk of the balance; promos/tiers live in `note`.
 // Order matters: index 0 is the "top option" (highest rate, highlighted).
@@ -31,12 +34,12 @@ const INTEREST_RATES: YieldItem[] = [
   {
     slug: "trade-republic",
     name: "Trade Republic",
-    rate: 2.5,
+    rate: 2.75,
     color: "bg-primary",
     highlight: true,
     note: {
-      es: "Tipo estándar sin límite de saldo. Nuevos clientes: 4% hasta 20.000 € hasta el 1 mar 2027.",
-      en: "Standard rate, no balance cap. New clients: 4% up to €20,000 until 1 Mar 2027.",
+      es: "Tipo estándar sin límite de saldo, ligado al BCE desde el 23 dic 2026. Nuevos clientes: 4% hasta 20.000 € hasta el 1 mar 2027.",
+      en: "Standard rate, no balance cap, ECB-linked since 23 Dec 2026. New clients: 4% up to €20,000 until 1 Mar 2027.",
     },
   },
   {
@@ -55,8 +58,8 @@ const INTEREST_RATES: YieldItem[] = [
     rate: 0.5,
     color: "bg-primary-accent",
     note: {
-      es: "Planes Standard, Smart y Go en España. 1,30% TAE con Metal (16,90 €/mes).",
-      en: "Standard, Smart and Go plans in Spain. 1.30% APR with Metal (€16.90/mo).",
+      es: "Plan Standard en España. 1,30% TAE con Metal (16,90 €/mes).",
+      en: "Standard plan in Spain. 1.30% APR with Metal (€16.90/mo).",
     },
   },
   {
@@ -65,8 +68,8 @@ const INTEREST_RATES: YieldItem[] = [
     rate: 0.3,
     color: "bg-primary/60",
     note: {
-      es: "Tipo sin condiciones desde el 7.º mes. 2,50% TAE los 6 primeros meses para nuevos clientes.",
-      en: "No-conditions rate from month 7. 2.50% APR for the first 6 months for new clients.",
+      es: "Tipo sin condiciones desde el 7.º mes. 2,75% TAE los 6 primeros meses para nuevos clientes.",
+      en: "No-conditions rate from month 7. 2.75% APR for the first 6 months for new clients.",
     },
   },
   { slug: "tradicional", name: "Banco Tradicional", rate: 0.05, color: "bg-muted-foreground" },
@@ -106,7 +109,7 @@ const UI_COPY: Record<Locale, {
     traditionalBankLoss: "Estás dejando de ganar hasta",
     topRecommendation: "Mejor opción",
     ratesAsOf: (date) =>
-      `Tipos verificados el ${date}. Los tipos son variables y pueden cambiar; verifica siempre el tipo vigente en la web oficial de cada entidad.`,
+      `Tipos actualizados el ${date}. Los tipos son variables y pueden cambiar; verifica siempre el tipo vigente en la web oficial de cada entidad.`,
     badge: "Herramienta Interactiva",
     inactiveFor: (years) =>
       `en ${years} ${years === 1 ? "año" : "años"} por mantener tu dinero inactivo.`,
@@ -127,7 +130,7 @@ const UI_COPY: Record<Locale, {
     traditionalBankLoss: "You are missing out on up to",
     topRecommendation: "Best Value",
     ratesAsOf: (date) =>
-      `Rates verified on ${date}. Rates are variable and may change; always check the current rate on each provider's official website.`,
+      `Rates updated on ${date}. Rates are variable and may change; always check the current rate on each provider's official website.`,
     badge: "Interactive Tool",
     inactiveFor: (years) =>
       `over ${years} ${years === 1 ? "year" : "years"} of leaving your money idle.`,
