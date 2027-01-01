@@ -41,7 +41,7 @@ export const TOOLS: Tool[] = [
     href: "/herramientas/widget-iban",
     label: "Widget IBAN para tu web",
     meta: "Gratis · sin cookies ni rastreo",
-    desc: "Incrusta el comprobador de IBAN en tu web o blog con un iframe: país, longitud, mod-97 y SEPA de 51 países.",
+    desc: "Incrusta el comprobador de IBAN en tu web o blog con un iframe: país, longitud, mod-97 y SEPA de 52 países.",
     category: "Banca",
   },
   {

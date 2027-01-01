@@ -37,8 +37,7 @@
 //   banks with custom ES seo get hand-written EN seo in the overrides.
 //
 // DATA NOTES (2026-11-23, verified against src/lib/banks.ts)
-// - Revolut savings rate is kept at 1.15% TAE exactly as banks.ts states
-//   it (keyPros). See CHANGES.md §1.7: the SavingsCalculator verified
+// - Revolut savings rate 2.75% AER Standard Spain, verified on revolut.com 2027-01-01.
 //   table says 1.25% (Netherlands, Standard) and the ES review says up to
 //   2.27% TAE on higher plans — banks.ts needs a correction, not this file.
 // - "FGD España" is rendered "Spanish DGS" (Deposit Guarantee Scheme);
@@ -280,7 +279,7 @@ export const BANK_EN_OVERRIDES: Record<string, BankEnOverride> = {
       "Fee-free currency exchange up to €1,000/month on weekdays (Standard)",
       "Up to 20 virtual cards and 1 single-use disposable card",
       "Multi-currency account with 25+ currencies",
-      "Savings account in Spain from 1.15% APR on the Standard plan",
+      "Savings account in Spain from 2.75% AER on the Standard plan (up to €100,000)",
       "Full-featured app with analytics and spending controls",
     ],
     keyCons: [
@@ -379,7 +378,7 @@ export const BANK_EN_OVERRIDES: Record<string, BankEnOverride> = {
       "Real exchange rate with no hidden margin",
       "Local bank details in 10+ currencies",
       "Very useful for receiving and paying in several currencies",
-      "Wise Interest: ~2.30% in EUR (variable, capital at risk)",
+      "Wise Interest: ~2.32% in EUR after the 0.26% fee (official figure 10 Nov 2026; variable, capital at risk)",
     ],
     keyCons: [
       "Not a full bank for salary",
@@ -828,7 +827,7 @@ export const BANK_EN_OVERRIDES: Record<string, BankEnOverride> = {
   freedom24: {
     tagline: "European broker listed on NASDAQ with a high-yield D Account",
     description:
-      "Investment and savings platform regulated by CySEC. Offers the cumulative D Account with daily interest (2.42% a year in EUR and 3.92% in USD, variable with EURIBOR and SOFR) and term deposits at higher rates.",
+      "Investment and savings platform regulated by CySEC. Offers the cumulative D Account with daily interest, variable with EURIBOR and SOFR (the current rate is only shown inside the platform; not verified on its official website as of 1 Jan 2027) and term deposits.",
     country: "Cyprus",
     headquarters: "Limassol",
     ibanCountry: "Cyprus",
@@ -848,7 +847,7 @@ export const BANK_EN_OVERRIDES: Record<string, BankEnOverride> = {
   plum: {
     tagline: "Smart app for automatic saving and interest-bearing pockets",
     description:
-      "Financial app that automates saving with AI, lets you invest in stocks, ETFs and crypto, and offers Plum Interest, a money-market fund paying up to 1.12% a year on the free plan (varies by plan).",
+      "Financial app that automates saving with AI, lets you invest in stocks, ETFs and crypto, and offers Plum Interest, a money-market fund its official website advertises at up to 2.64% a year, with no published per-plan breakdown (checked 1 Jan 2027; capital at risk).",
     country: "United Kingdom / Greece",
     headquarters: "London",
     ibanCountry: "Not applicable",

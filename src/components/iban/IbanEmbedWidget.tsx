@@ -44,7 +44,7 @@ const COPY = {
       prefix:
         "Un IBAN empieza por el código de país (2 letras) y 2 dígitos de control, por ejemplo ES91…",
       "unknown-country":
-        "Ese código de país no está en nuestra lista de 51 países con IBAN. Revisa las dos primeras letras.",
+        "Ese código de país no está en los 52 países que cubre nuestro validador. Revisa las dos primeras letras.",
       length: (name: string, expected: number, actual: number) =>
         `Un IBAN de ${name} tiene ${expected} caracteres y este tiene ${actual}.`,
       "check-digits":
@@ -73,7 +73,7 @@ const COPY = {
       prefix:
         "An IBAN starts with the country code (2 letters) and 2 check digits, for example GB29…",
       "unknown-country":
-        "That country code is not in our list of 51 IBAN countries. Check the first two letters.",
+        "That country code is not among the 52 countries our validator covers. Check the first two letters.",
       length: (name: string, expected: number, actual: number) =>
         `A ${name} IBAN has ${expected} characters and this one has ${actual}.`,
       "check-digits":

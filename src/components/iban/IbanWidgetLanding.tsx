@@ -23,7 +23,7 @@ const COPY = {
     h1accent: "gratis",
     h1b: "en tu web",
     intro:
-      "Un widget elegante y ligero para que tus lectores validen un IBAN sin salir de tu página: país, longitud oficial y dígito de control mod-97 de 51 países, con resultado SEPA al instante. Sin registro, sin claves de API y sin scripts: solo un iframe.",
+      "Un widget elegante y ligero para que tus lectores validen un IBAN sin salir de tu página: país, longitud oficial y dígito de control mod-97 de 52 países, con resultado SEPA al instante. Sin registro, sin claves de API y sin scripts: solo un iframe.",
     previewTitle: "Vista previa en vivo",
     previewNote: "Pruébalo: escribe un IBAN y valida al instante.",
     snippetTitle: "Código para copiar y pegar",
@@ -72,7 +72,7 @@ const COPY = {
     h1accent: "free",
     h1b: "on your website",
     intro:
-      "An elegant, lightweight widget so your readers can validate an IBAN without leaving your page: country, official length and mod-97 check digits for 51 countries, with an instant SEPA result. No sign-up, no API keys and no scripts: just an iframe.",
+      "An elegant, lightweight widget so your readers can validate an IBAN without leaving your page: country, official length and mod-97 check digits for 52 countries, with an instant SEPA result. No sign-up, no API keys and no scripts: just an iframe.",
     previewTitle: "Live preview",
     previewNote: "Try it: type an IBAN and it validates instantly.",
     snippetTitle: "Copy-paste code",

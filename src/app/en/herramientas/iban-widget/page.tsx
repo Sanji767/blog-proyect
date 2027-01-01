@@ -6,7 +6,7 @@ import { SITE_LOGO_URL, SITE_NAME, SITE_URL, toJsonLd } from "@/lib/seo";
 
 const TITLE = "Free embeddable IBAN checker widget for your website";
 const DESCRIPTION =
-  "Embed a free IBAN checker on your website or blog: validate country, length and mod-97 check digits for 51 countries with an instant SEPA result. No cookies, no tracking, no sign-up.";
+  "Embed a free IBAN checker on your website or blog: validate country, length and mod-97 check digits for 52 countries with an instant SEPA result. No cookies, no tracking, no sign-up.";
 
 export const metadata: Metadata = {
   title: TITLE,

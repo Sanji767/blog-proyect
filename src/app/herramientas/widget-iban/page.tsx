@@ -6,7 +6,7 @@ import { SITE_LOGO_URL, SITE_NAME, SITE_URL, toJsonLd } from "@/lib/seo";
 
 const TITLE = "Widget comprobador de IBAN gratis para tu web";
 const DESCRIPTION =
-  "Incrusta gratis un comprobador de IBAN en tu web o blog: valida país, longitud y mod-97 de 51 países con resultado SEPA. Sin cookies, sin rastreo y sin registro.";
+  "Incrusta gratis un comprobador de IBAN en tu web o blog: valida país, longitud y mod-97 de 52 países con resultado SEPA. Sin cookies, sin rastreo y sin registro.";
 
 export const metadata: Metadata = {
   title: TITLE,

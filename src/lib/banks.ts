@@ -368,7 +368,7 @@ export const banks: Bank[] = [
       "Cambio de divisa sin comisiones hasta 1.000 €/mes en días laborables (Estándar)",
       "Hasta 20 tarjetas virtuales y 1 tarjeta desechable de un solo uso",
       "Cuenta multidivisa con +25 monedas",
-      "Cuenta Remunerada en España desde 1,15% TAE en el plan Estándar",
+      "Cuenta Remunerada en España desde 2,75% TAE en el plan Estándar (hasta 100.000 €)",
       "App completa con analíticas y control de gastos",
     ],
     keyCons: [
@@ -569,7 +569,7 @@ export const banks: Bank[] = [
       "Tipo de cambio real sin margen oculto",
       "Datos bancarios locales en más de 10 divisas",
       "Muy útil para cobrar y pagar en varias divisas",
-      "Wise Interest: ~2,30% en EUR (variable, capital en riesgo)",
+      "Wise Interest: ~2,32% en EUR tras comisión del 0,26% (dato oficial 10 nov 2026; variable, capital en riesgo)",
     ],
     keyCons: [
       "No es un banco completo para nómina",
@@ -1156,7 +1156,7 @@ export const banks: Bank[] = [
     category: "tradicional",
     tags: ["tarjeta-fisica", "seguro-depositos"],
     website: "https://group.bnpparibas",
-    acceptedCountries: ["Francia", "UE (según producto)"],
+    acceptedCountries: ["Francia y Mónaco (solo residentes, alta online)"],
     _priority: 980,
   }),
 
@@ -1173,7 +1173,7 @@ export const banks: Bank[] = [
     category: "tradicional",
     tags: ["tarjeta-fisica", "seguro-depositos"],
     website: "https://www.credit-agricole.com",
-    acceptedCountries: ["Francia", "UE (según producto)"],
+    acceptedCountries: ["Francia (solo residentes fiscales, alta online)"],
     _priority: 981,
   }),
 
@@ -1190,7 +1190,7 @@ export const banks: Bank[] = [
     category: "tradicional",
     tags: ["tarjeta-fisica", "seguro-depositos"],
     website: "https://www.societegenerale.com",
-    acceptedCountries: ["Francia", "UE (según producto)"],
+    acceptedCountries: ["Francia (solo residentes, alta online)"],
     _priority: 982,
   }),
 
@@ -1207,7 +1207,7 @@ export const banks: Bank[] = [
     category: "tradicional",
     tags: ["tarjeta-fisica", "seguro-depositos"],
     website: "https://www.unicreditgroup.eu",
-    acceptedCountries: ["Italia", "UE (según producto)"],
+    acceptedCountries: ["Italia (solo residentes)"],
     _priority: 983,
   }),
 
@@ -1224,7 +1224,7 @@ export const banks: Bank[] = [
     category: "tradicional",
     tags: ["tarjeta-fisica", "seguro-depositos"],
     website: "https://group.intesasanpaolo.com",
-    acceptedCountries: ["Italia", "UE (según producto)"],
+    acceptedCountries: ["Italia (no residentes solo con codice fiscale italiano)"],
     _priority: 984,
   }),
 
@@ -1241,7 +1241,7 @@ export const banks: Bank[] = [
     category: "tradicional",
     tags: ["tarjeta-fisica", "seguro-depositos"],
     website: "https://www.abnamro.com",
-    acceptedCountries: ["Países Bajos", "UE (según producto)"],
+    acceptedCountries: ["Países Bajos (solo residentes, con BSN)"],
     _priority: 985,
   }),
 
@@ -1360,7 +1360,7 @@ export const banks: Bank[] = [
     category: "tradicional",
     tags: ["tarjeta-fisica"],
     website: "https://www.ubs.com",
-    acceptedCountries: ["Suiza", "UE (según producto)"],
+    acceptedCountries: ["Suiza (solo residentes fiscales suizos)"],
     compliance: {
       license: "Consulta la licencia en la web oficial",
       depositGuarantee: "Hasta 100.000 CHF (esisuisse)",
@@ -1382,7 +1382,7 @@ export const banks: Bank[] = [
     category: "tradicional",
     tags: ["tarjeta-fisica", "seguro-depositos"],
     website: "https://www.nordea.com",
-    acceptedCountries: ["Países nórdicos", "UE (según producto)"],
+    acceptedCountries: ["Finlandia (solo residentes)"],
     _priority: 993,
   }),
 
@@ -1438,7 +1438,7 @@ export const banks: Bank[] = [
     category: "tradicional",
     tags: ["tarjeta-fisica", "seguro-depositos"],
     website: "https://www.millenniumbcp.pt",
-    acceptedCountries: ["Portugal", "UE (según producto)"],
+    acceptedCountries: ["Portugal (no residentes solo con NIF portugués)"],
     _priority: 996,
   }),
 
@@ -1505,7 +1505,7 @@ export const banks: Bank[] = [
     shortName: "Freedom24",
     logo: "/logos/freedom24.svg",
     tagline: "Broker europeo cotizado en NASDAQ con cuenta D de alta rentabilidad",
-    description: "Plataforma de inversión y ahorro regulada por CySEC. Ofrece la Cuenta D acumulativa con interés diario (2,42% anual en EUR y 3,92% en USD, variable según euríbor y SOFR) y depósitos a plazo con tipos superiores.",
+    description: "Plataforma de inversión y ahorro regulada por CySEC. Ofrece la Cuenta D acumulativa con interés diario, variable según euríbor y SOFR (el tipo vigente solo se muestra dentro de la plataforma; no verificado en su web oficial a 1 ene 2027) y depósitos a plazo.",
     country: "Chipre",
     headquarters: "Limasol",
     ibanCountry: "Chipre",
@@ -1536,7 +1536,7 @@ export const banks: Bank[] = [
     shortName: "Plum",
     logo: "/logos/plum.svg",
     tagline: "App inteligente de ahorro automático y bolsillos con interés",
-    description: "Aplicación financiera que automatiza el ahorro mediante IA, permite invertir en acciones, ETF y criptomonedas, y ofrece Plum Interest, un fondo del mercado monetario con hasta un 1,12% anual en el plan gratuito (variable según el plan).",
+    description: "Aplicación financiera que automatiza el ahorro mediante IA, permite invertir en acciones, ETF y criptomonedas, y ofrece Plum Interest, un fondo del mercado monetario que su web oficial anuncia con hasta un 2,64% anual, sin publicar el desglose por plan (verificado 1 ene 2027; capital en riesgo).",
     country: "Reino Unido / Grecia",
     headquarters: "Londres",
     ibanCountry: "No aplica",

@@ -85,7 +85,7 @@ const COPY: Record<Locale, Copy> = {
     reasonPrefix:
       "No empieza como un IBAN: debe empezar con 2 letras de país y 2 dígitos de control (por ejemplo ES21…).",
     reasonUnknownCountry:
-      "El código de país no está en nuestra lista de 51 países con IBAN. Comprueba las dos primeras letras.",
+      "El código de país no está en los 52 países que cubre nuestro validador. Comprueba las dos primeras letras.",
     reasonLength: "Longitud incorrecta para este país.",
     reasonLengthDetail: "Un IBAN de {country} tiene {expected} caracteres y este tiene {actual}.",
     reasonCheck:
@@ -140,7 +140,7 @@ const COPY: Record<Locale, Copy> = {
     reasonPrefix:
       "It does not start like an IBAN: it must begin with a 2-letter country code and 2 check digits (for example ES21…).",
     reasonUnknownCountry:
-      "The country code is not in our list of 51 IBAN countries. Check the first two letters.",
+      "The country code is not among the 52 countries our validator covers. Check the first two letters.",
     reasonLength: "Wrong length for this country.",
     reasonLengthDetail: "An IBAN from {country} has {expected} characters and this one has {actual}.",
     reasonCheck:

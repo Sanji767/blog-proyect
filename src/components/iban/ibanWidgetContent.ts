@@ -63,7 +63,7 @@ export const WIDGET_FAQ: Record<
     },
     {
       q: "¿Qué comprueba exactamente?",
-      a: "El código de país (51 países con IBAN), la longitud oficial de ese país y el dígito de control matemático mod-97 de la norma ISO 13616. Si es válido muestra el país, si pertenece a la zona SEPA y el IBAN formateado. Un formato válido no garantiza que la cuenta exista o esté activa.",
+      a: "El código de país (los 52 países que cubrimos), la longitud oficial de ese país y el dígito de control matemático mod-97 de la norma ISO 13616. Si es válido muestra el país, si pertenece a la zona SEPA y el IBAN formateado. Un formato válido no garantiza que la cuenta exista o esté activa.",
     },
     {
       q: "¿Puedo cambiar el tamaño o el idioma?",
@@ -85,7 +85,7 @@ export const WIDGET_FAQ: Record<
     },
     {
       q: "What exactly does it check?",
-      a: "The country code (51 IBAN countries), that country's official length and the ISO 13616 mod-97 check digits. If valid, it shows the country, whether it belongs to the SEPA area and the formatted IBAN. A valid format does not guarantee the account exists or is active.",
+      a: "The country code (52 countries covered), that country's official length and the ISO 13616 mod-97 check digits. If valid, it shows the country, whether it belongs to the SEPA area and the formatted IBAN. A valid format does not guarantee the account exists or is active.",
     },
     {
       q: "Can I change the size or language?",

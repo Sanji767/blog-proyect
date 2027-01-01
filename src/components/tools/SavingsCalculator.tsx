@@ -23,10 +23,9 @@ type YieldItem = {
 // this const (and the numbers) monthly. Trade Republic (2.75% from
 // 2026-12-23, ECB deposit rate), MyInvestor new-client note (2.75% TAE,
 // official release 2026-12-22) and N26 Standard/Metal checked 2026-12-28;
-// Revolut note still from the 2026-11-20 verification — its official pages
-// currently conflict (1.15% vs up to 2.75% Standard), re-verify before
-// changing it.
-const RATES_AS_OF = "2026-12-28";
+// Revolut Standard Spain 2.75% AER verified on revolut.com 2027-01-01
+// (monthly audit; older 1.15% pages are stale).
+const RATES_AS_OF = "2027-01-01";
 // Single number per bank = the unconditional rate a new free-plan customer
 // actually earns on the bulk of the balance; promos/tiers live in `note`.
 // Order matters: index 0 is the "top option" (highest rate, highlighted).
@@ -38,18 +37,18 @@ const INTEREST_RATES: YieldItem[] = [
     color: "bg-primary",
     highlight: true,
     note: {
-      es: "Tipo estándar sin límite de saldo, ligado al BCE desde el 23 dic 2026. Nuevos clientes: 4% hasta 20.000 € hasta el 1 mar 2027.",
-      en: "Standard rate, no balance cap, ECB-linked since 23 Dec 2026. New clients: 4% up to €20,000 until 1 Mar 2027.",
+      es: "Tipo estándar 2,75% TIN sin límite de saldo, ligado al BCE desde el 23 dic 2026. Nuevos clientes: 4,07% TAE hasta 20.000 € hasta el 1 mar 2027.",
+      en: "Standard rate 2.75% nominal, no balance cap, ECB-linked since 23 Dec 2026. New clients: 4.07% AER up to €20,000 until 1 Mar 2027.",
     },
   },
   {
     slug: "revolut",
     name: "Revolut",
-    rate: 1.15,
+    rate: 2.75,
     color: "bg-primary/40",
     note: {
-      es: "Plan Standard en España: 1,15% TAE. En Países Bajos: 2,50% hasta 2.500 € y 1,25% por encima. Los planes superiores pagan más.",
-      en: "Standard plan in Spain: 1.15% APR. In the Netherlands: 2.50% up to €2,500 and 1.25% above. Higher plans pay more.",
+      es: "Plan Standard en España: 2,75% TAE hasta 100.000 €. En Países Bajos: 2,50% hasta 2.500 € y 1,25% por encima. Ultra paga 3% TAE.",
+      en: "Standard plan in Spain: 2.75% AER up to €100,000. In the Netherlands: 2.50% up to €2,500 and 1.25% above. Ultra pays 3% AER.",
     },
   },
   {

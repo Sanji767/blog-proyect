@@ -2,11 +2,12 @@
 import type { Metadata } from "next";
 
 import BankComparisonPage from "@/components/bancos/BankComparisonPage";
+import { PUBLISHED_BANK_COUNT } from "@/lib/banks";
 
 export const metadata: Metadata = {
   title: "European banks comparison 2026",
   description:
-    "Compare 41 European banks like Revolut, N26, Wise or bunq. Filter by confirmed €0 fee, Spanish IBAN, Spanish support and multi-currency, with verified data and a checked date.",
+    `Compare ${PUBLISHED_BANK_COUNT} European banks like Revolut, N26, Wise or bunq. Filter by confirmed €0 fee, Spanish IBAN, Spanish support and multi-currency, with verified data and a checked date.`,
   alternates: {
     canonical: "https://finanzaseu.com/en/bancos",
     languages: {
